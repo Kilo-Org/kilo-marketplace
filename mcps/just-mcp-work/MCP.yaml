@@ -1,0 +1,20 @@
+id: just-mcp-work
+name: Just MCP Work
+description: Discover and run project tasks in a local workspace. Check run status and read bounded output from builds, tests, and other tasks.
+author: palchukovsky
+url: https://github.com/palchukovsky/just-mcp-work
+category: development
+prerequisites:
+  - Install the native just-mcp-work executable from GitHub Releases and put it on PATH.
+  - Run `just-mcp-work init` in the workspace and choose its runner and shell permissions.
+content:
+  - name: Local executable
+    content: |
+      {
+        "command": "just-mcp-work",
+        "args": ["serve", "--root", "{{WORKSPACE_PATH}}"]
+      }
+parameters:
+  - name: Absolute path to the initialized workspace
+    key: WORKSPACE_PATH
+    placeholder: /path/to/workspace
