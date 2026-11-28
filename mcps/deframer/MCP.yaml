@@ -1,0 +1,16 @@
+id: deframer
+name: Deframer
+description: Converts a published Framer website into a TypeScript code project (Next.js, TanStack Start, Astro,
+  React Router, Vite, Nuxt or static HTML) with its pages, components, CMS content, fonts and animations.
+author: Designify101
+url: https://github.com/Designify101/deframer-claude-plugin
+category: development
+prerequisites:
+  - Deframer account (free; sign in through OAuth on first use)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://deframer.co/mcp"
+      }
