@@ -1,0 +1,29 @@
+id: evidence
+name: Evidence
+description: Official public and licensed data on companies, health, jobs and the economy, with cost-guarded SQL. Search the catalog,
+  read what each table means, plan joins, estimate and run read-only SQL at the source, and download results as CSV or Parquet.
+author: Evidence
+url: https://github.com/evidencehq/evidence-mcp
+category: data
+prerequisites:
+  - An Evidence account (sign in with Google) or an Evidence API key; searching and describing datasets is free
+content:
+  - name: Remote Server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.evidence.so/mcp"
+      }
+  - name: Remote Server (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.evidence.so/mcp",
+        "headers": {
+          "Authorization": "Bearer {{EVIDENCE_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Evidence API key
+        key: EVIDENCE_API_KEY
+        placeholder: your_evidence_api_key
