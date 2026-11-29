@@ -1,0 +1,40 @@
+id: veo-acedatacloud
+name: Veo by Ace Data Cloud
+description: Generate Veo videos from text or reference frames, select a model, and retrieve results
+  by original task ID.
+author: Ace Data Cloud
+url: https://github.com/AceDataCloud/VeoMCP
+category: productivity
+prerequisites:
+- Ace Data Cloud application with access to Veo; video generation may incur Ace Data Cloud usage
+  charges
+- An Ace Data Cloud application API token
+- Use global installation when adding the token to Kilo
+content:
+- name: Hosted (API token)
+  content: |
+    {
+      "type": "streamable-http",
+      "url": "https://veo.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer {{ACEDATACLOUD_API_TOKEN}}"
+      },
+      "oauth": false
+    }
+- name: Local (UVX, pinned)
+  prerequisites:
+  - Python 3.10 or later and uv with uvx available on PATH
+  content: |
+    {
+      "command": "uvx",
+      "args": [
+        "mcp-veo==2026.11.27.0"
+      ],
+      "env": {
+        "ACEDATACLOUD_API_TOKEN": "{{ACEDATACLOUD_API_TOKEN}}"
+      }
+    }
+parameters:
+- name: Ace Data Cloud API Token
+  key: ACEDATACLOUD_API_TOKEN
+  placeholder: Paste only your application API token
