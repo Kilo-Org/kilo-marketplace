@@ -1450,6 +1450,17 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/deploy-to-vercel
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/deploy-to-vercel/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/deploy-to-vercel.tar.gz
+  - id: dexra-solana-risk
+    description: >-
+      Use Dexra's read-only Solana risk tools to inspect a liquidity pool, compare a concentrated-liquidity range, check
+      an actual Orca Whirlpools Position account, or assess a proposed swap. Also helps connect Dexra MCP when those
+      tools are unavailable. Applies to Solana analysis, not transaction execution or other chains; preserve a service
+      the user explicitly selected.
+    category: development
+    author: dexra-dev
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/dexra-solana-risk
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/dexra-solana-risk/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/dexra-solana-risk.tar.gz
   - id: entra-agent-id
     description: >-
       Provision Microsoft Entra Agent Identity Blueprints, BlueprintPrincipals, and per-instance Agent Identities via
