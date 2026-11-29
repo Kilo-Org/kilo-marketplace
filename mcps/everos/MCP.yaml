@@ -1,0 +1,15 @@
+id: everos
+name: EverOS
+description: Connects Kilo to EverOS, the context and memory layer for your organization's AI agents. Search, save and delete memories in one memory space through EverOS's hosted OAuth MCP endpoint.
+author: Evermind AI, Inc.
+url: https://github.com/EverMind-AI/Plugins
+category: data
+prerequisites:
+  - EverOS account
+content:
+  - name: EverOS hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://everos-mcp.evermind.ai/mcp"
+      }

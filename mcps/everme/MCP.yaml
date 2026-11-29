@@ -1,0 +1,15 @@
+id: everme
+name: EverMe
+description: One memory for all your AI tools. Search your past decisions and fixes, read your profile, and save what you ask to keep, through EverMe's hosted OAuth MCP endpoint.
+author: Evermind AI, Inc.
+url: https://github.com/EverMind-AI/EverMe
+category: productivity
+prerequisites:
+  - EverMe account
+content:
+  - name: EverMe hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.everme.evermind.ai/mcp"
+      }
