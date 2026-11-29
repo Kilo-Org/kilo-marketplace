@@ -1,0 +1,24 @@
+id: everyinfra
+name: EveryInfra
+description: Reads public data from 110 platforms through one hosted MCP server, including Xiaohongshu (RedNote), Douyin,
+  Weibo, Zhihu, Bilibili, TikTok, Instagram, YouTube, Reddit and Amazon, plus web search. Calls are billed per request and
+  failed or empty results are not charged.
+author: EveryInfra
+url: https://github.com/everyinfra/xiaohongshu-mcp
+category: data
+prerequisites:
+  - EveryInfra API key
+content:
+  - name: Remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.everyinfra.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{EVERYINFRA_API_KEY}}"
+        }
+      }
+parameters:
+  - name: EveryInfra API key
+    key: EVERYINFRA_API_KEY
+    placeholder: your_everyinfra_api_key
