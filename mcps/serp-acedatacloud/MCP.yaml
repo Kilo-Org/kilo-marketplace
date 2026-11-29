@@ -1,0 +1,40 @@
+id: serp-acedatacloud
+name: Google SERP by Ace Data Cloud
+description: Search Google for web, image, news, video, place, or map results with locale and
+  pagination controls.
+author: Ace Data Cloud
+url: https://github.com/AceDataCloud/SerpMCP
+category: search
+prerequisites:
+- Ace Data Cloud application with access to Google SERP; search requests may incur Ace Data Cloud
+  usage charges
+- An Ace Data Cloud application API token
+- Use global installation when adding the token to Kilo
+content:
+- name: Hosted (API token)
+  content: |
+    {
+      "type": "streamable-http",
+      "url": "https://serp.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer {{ACEDATACLOUD_API_TOKEN}}"
+      },
+      "oauth": false
+    }
+- name: Local (UVX, pinned)
+  prerequisites:
+  - Python 3.10 or later and uv with uvx available on PATH
+  content: |
+    {
+      "command": "uvx",
+      "args": [
+        "mcp-serp==2026.11.27.1"
+      ],
+      "env": {
+        "ACEDATACLOUD_API_TOKEN": "{{ACEDATACLOUD_API_TOKEN}}"
+      }
+    }
+parameters:
+- name: Ace Data Cloud API Token
+  key: ACEDATACLOUD_API_TOKEN
+  placeholder: Paste only your application API token
