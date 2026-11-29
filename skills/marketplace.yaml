@@ -1853,6 +1853,19 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/microsoft-docs
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/microsoft-docs/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/microsoft-docs.tar.gz
+  - id: opendata-best
+    description: >-
+      Collect live, structured public web data through the OpenData Best MCP server (114 sources across ecommerce,
+      travel, jobs, real estate, food delivery, events, local businesses, app stores and more). Use when the user wants
+      current product prices or listings from marketplaces such as Amazon, eBay, Walmart or Shopee; hotel and rental
+      prices from Booking, Airbnb or Agoda; job postings from Indeed or Glassdoor; property listings from Zillow,
+      Rightmove or Idealista; restaurants and menus from DoorDash or Uber Eats; event tickets; Google Maps places; or
+      reviews, and wants the result as rows or a table rather than a web search summary. Also use when the user asks how
+      to connect opendata.best to their coding agent.
+    category: search
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/opendata-best
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/opendata-best/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/opendata-best.tar.gz
   - id: searching-mlflow-docs
     description: >-
       Searches and retrieves MLflow documentation from the official docs site. Use when the user asks about MLflow

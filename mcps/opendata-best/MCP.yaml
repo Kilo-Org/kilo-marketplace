@@ -1,0 +1,31 @@
+id: opendata-best
+name: OpenData Best
+description: Live structured data from 114 public websites (product search and prices, hotels and flights, job postings, property listings, food delivery menus, events and local business places), one row per entity, through one hosted MCP server. Catalog tools are free; collection is billed per delivered row.
+author: OpenData Best
+url: https://github.com/kaneliu120/opendata-best-mcp
+category: search
+prerequisites:
+  - OpenData Best account (created at sign-in; new accounts include a small trial credit)
+  - MCP client with OAuth support, or an API key for the API key option
+skills:
+  - opendata-best
+content:
+  - name: OpenData Best hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://ai.opendata.best/mcp"
+      }
+  - name: OpenData Best hosted server with API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://ai.opendata.best/mcp",
+        "headers": {
+          "Authorization": "Bearer {{OPENDATA_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: OpenData Best API key
+        key: OPENDATA_API_KEY
+        placeholder: odk_your_api_key
