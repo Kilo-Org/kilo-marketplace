@@ -4,7 +4,6 @@ description: >-
   Order a private phone number in any country over the API, receive the SMS verification
   code, and hand the number back. Use when an agent has to pass a phone check during
   signup, login or account recovery, or needs a TOTP second factor computed locally.
-license: MIT
 compatibility: >-
   Needs outbound HTTPS to sms-verification-number.com and an API key in SVN_API_KEY.
   The account balance must be funded, except for the SVFREE start number.
@@ -399,7 +398,9 @@ environment, so it never appears in a command line or shell history:
 }
 ```
 
-If your runner does not expand `${SVN_API_KEY}`, set the variable in the runner's own secret store.
+If your runner does not expand `${SVN_API_KEY}`, drop the `env` entry: the server then inherits
+SVN_API_KEY from the runner's process environment. Or put the runner's own secret-reference
+syntax in place of `${SVN_API_KEY}`.
 Source and configuration for other runners: https://github.com/sv-number/mcp-server
 
 ## Ready-made scripts
