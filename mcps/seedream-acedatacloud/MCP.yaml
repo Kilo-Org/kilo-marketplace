@@ -1,0 +1,40 @@
+id: seedream-acedatacloud
+name: Seedream by Ace Data Cloud
+description: Generate or edit Seedream images from text and references, and recover results by
+  original task ID.
+author: Ace Data Cloud
+url: https://github.com/AceDataCloud/SeedreamMCP
+category: productivity
+prerequisites:
+- Ace Data Cloud application with access to Seedream; image generation or editing may incur Ace
+  Data Cloud usage charges
+- An Ace Data Cloud application API token
+- Use global installation when adding the token to Kilo
+content:
+- name: Hosted (API token)
+  content: |
+    {
+      "type": "streamable-http",
+      "url": "https://seedream.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer {{ACEDATACLOUD_API_TOKEN}}"
+      },
+      "oauth": false
+    }
+- name: Local (UVX, pinned)
+  prerequisites:
+  - Python 3.10 or later and uv with uvx available on PATH
+  content: |
+    {
+      "command": "uvx",
+      "args": [
+        "mcp-seedream-pro==2026.11.27.0"
+      ],
+      "env": {
+        "ACEDATACLOUD_API_TOKEN": "{{ACEDATACLOUD_API_TOKEN}}"
+      }
+    }
+parameters:
+- name: Ace Data Cloud API Token
+  key: ACEDATACLOUD_API_TOKEN
+  placeholder: Paste only your application API token
