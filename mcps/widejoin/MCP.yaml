@@ -1,0 +1,32 @@
+id: widejoin
+name: Widejoin
+description: WordPress MCP server with typed tools for 8 page builders, WooCommerce and 4 SEO plugins. Every change is recorded and most can be undone in one call; deletes, plugin and theme changes, users and payment settings wait for a person by default. Hosted server; sign in with OAuth or use a console token. Needs the free Widejoin plugin on the WordPress site.
+author: DistroCode
+url: https://widejoin.com/docs/connect/
+category: development
+prerequisites:
+  - Widejoin account (free at https://widejoin.com/sign-up)
+  - WordPress site with the Widejoin plugin installed and connected
+content:
+  - name: Widejoin hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://widejoin.com/mcp"
+      }
+  - name: Widejoin hosted server with console token
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://widejoin.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{WIDEJOIN_TOKEN}}"
+        }
+      }
+    prerequisites:
+      - Token from the Tokens tab of Settings at https://widejoin.com
+parameters:
+  - name: Widejoin console token
+    key: WIDEJOIN_TOKEN
+    placeholder: your_widejoin_token
+    optional: true
