@@ -1,0 +1,34 @@
+id: seeu
+name: SeeU
+description: Background computer use for your own desktop. Lets the AI see app windows, click, type and scroll in
+  native apps, browsers, Electron apps and iPhone Mirroring without taking your mouse or switching the front window,
+  so you keep working while it does. Every step checks the screen and stops to tell you when an action did not take
+  effect. macOS, plus Windows and Linux (GNOME 45+) previews.
+author: Mr-Bingoo
+url: https://github.com/Mr-Bingoo/seeu-computeruse
+category: productivity
+content:
+  - name: macOS / Linux
+    prerequisites:
+      - "Download SeeU: git clone https://github.com/Mr-Bingoo/seeu-computeruse"
+      - "Python 3 (the system /usr/bin/python3; missing Python libraries are installed on first use)"
+      - "macOS: grant VS Code Accessibility and Screen & System Audio Recording, then restart VS Code"
+      - "Linux: GNOME 45+, run python3 -m seeu check --fix once inside the SeeU folder"
+    content: |
+      {
+        "command": "{{SEEU_DIR}}/launch/seeu-mcp",
+        "args": []
+      }
+  - name: Windows (preview)
+    prerequisites:
+      - "Download SeeU: git clone https://github.com/Mr-Bingoo/seeu-computeruse"
+      - "Python 3.10+"
+    content: |
+      {
+        "command": "cmd",
+        "args": ["/c", "{{SEEU_DIR}}\\launch\\seeu-mcp.cmd"]
+      }
+parameters:
+  - name: SeeU folder
+    key: SEEU_DIR
+    placeholder: /Users/username/seeu-computeruse
