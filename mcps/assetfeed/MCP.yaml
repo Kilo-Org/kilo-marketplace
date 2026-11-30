@@ -1,0 +1,31 @@
+id: assetfeed
+name: AssetFeed
+description: Market data for crypto, stocks, ETFs, forex and commodities, plus AI text detection. Hosted remote server; sign in with OAuth or use an API key. Free accounts get 100 credits a month.
+author: AssetFeed
+url: https://assetfeed.com/mcp
+category: business
+prerequisites:
+  - AssetFeed account (free plan available)
+content:
+  - name: AssetFeed hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.assetfeed.com/mcp"
+      }
+  - name: AssetFeed hosted server with API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.assetfeed.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{ASSETFEED_API_KEY}}"
+        }
+      }
+    prerequisites:
+      - API key from https://assetfeed.com/api-keys
+parameters:
+  - name: AssetFeed API key
+    key: ASSETFEED_API_KEY
+    placeholder: your_assetfeed_api_key
+    optional: true
