@@ -249,7 +249,7 @@ The pipeline is a chain of computed columns. Inserting a row into `agent` trigge
 
 ## Adapting This Recipe
 
-- **Swap providers**: Replace `messages` (Anthropic) with `chat_completions` (OpenAI/Together/etc.) — see [providers.md](providers.md#quick-reference) for import and output shapes
+- **Swap providers**: Replace `messages` (Anthropic) with `chat_completions` (OpenAI/Together/etc.). Import and output shapes: `pxt guide providers`.
 - **Add document RAG**: Add a `document_splitter` view and a `search_documents` query function to the tools list
-- **Use local models**: Replace OpenAI transcription with `transcribe()` (`from pixeltable.functions.whisper import transcribe`) and use `chat` (`from pixeltable.functions.ollama import chat`) for the LLM — see [providers.md](providers.md#quick-reference). Those local calls do not retry on their own.
-- **Serve via API**: Declare a `FastAPIRouter` in `app.py` — see [workflows.md](workflows.md)
+- **Use local models**: Replace OpenAI transcription with `transcribe()` (`from pixeltable.functions.whisper import transcribe`) and use `chat` (`from pixeltable.functions.ollama import chat`) for the LLM. Those local calls do not retry on their own. See `pxt guide providers`.
+- **Serve via API**: Declare a `FastAPIRouter` in `app.py`. See `pxt guide serving`.

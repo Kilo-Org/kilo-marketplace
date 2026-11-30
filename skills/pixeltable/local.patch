@@ -658,8 +658,8 @@ diff -rN -U0 --ignore-trailing-space a/pixeltable/references/agents-memory-mcp.m
 +
 +- **Add document RAG**: Create a document chunking view and add a `search_documents` query to the tools list
 +- **Add image memory**: Use CLIP embeddings on an image column for visual memory recall
-+- **Serve via API**: Declare a `FastAPIRouter` in `app.py` — see [workflows.md](workflows.md)
-+- **Use Anthropic instead**: Swap `chat_completions` → `messages` (`max_tokens=` stays a top-level argument) and `openai_invoke_tools` → `anthropic_invoke_tools` — see [providers.md → Quick reference](providers.md#quick-reference)
++- **Serve via API**: Declare a `FastAPIRouter` in `app.py`. See `pxt guide serving`.
++- **Use Anthropic instead**: Swap `chat_completions` → `messages` (`max_tokens=` stays a top-level argument) and `openai_invoke_tools` → `anthropic_invoke_tools`. See `pxt guide providers`.
 +
 +## Agent with Memory Checklist
 +
@@ -674,12 +674,6 @@ diff -rN -U0 --ignore-trailing-space a/pixeltable/references/agents-memory-mcp.m
 +- [ ] `invoke_tools()` import matches the LLM provider used
 +- [ ] Agent response saved to chat history after each interaction (both user and assistant turns)
 +- [ ] Tested with multiple user IDs to verify scoping works
-diff -rN -U0 --ignore-trailing-space a/pixeltable/references/core-api.md b/pixeltable/references/core-api.md
---- a/pixeltable/references/core-api.md	2000-01-01 00:00:00.000000000 +0000
-+++ b/pixeltable/references/core-api.md	2000-01-01 00:00:00.000000000 +0000
-@@ -118 +118 @@
--Every insert, update, delete, and schema change adds a version. `t.history()` lists them. `pxt.get_table('my_app.products:1')` is a read-only handle of that version. `pxt.create_snapshot('my_app.products_baseline', t, if_exists='ignore')` stores a named frozen copy; later inserts, updates, and deletes on `t` leave it unchanged. `t.revert()` and `pxt revert` permanently drop the latest version, so run `pxt history` first. Revert cannot pass version 0, and it refuses while a snapshot still references the current version. `is_snapshot=True` on `create_view` freezes a filtered view at creation; that is not a named snapshot.
-+Every insert, update, delete, and schema change adds a version. `t.history()` lists them. `pxt.get_table('my_app.products:1')` is a read-only handle of that version. `pxt.create_snapshot('my_app.products_baseline', t, if_exists='ignore')` stores a named frozen copy; later inserts, updates, and deletes on `t` leave it unchanged. `t.revert()` and `pxt revert` permanently drop the latest version, so run `pxt history` first. Revert cannot pass version 0, and it refuses while a snapshot still references the current version. `is_snapshot=True` on `create_view` is the same as `create_snapshot`: it freezes that view at creation.
 diff -rN -U0 --ignore-trailing-space a/pixeltable/references/ml-data-pipeline.md b/pixeltable/references/ml-data-pipeline.md
 --- a/pixeltable/references/ml-data-pipeline.md	1970-01-01 00:00:00.000000000 +0000
 +++ b/pixeltable/references/ml-data-pipeline.md	2000-01-01 00:00:00.000000000 +0000
@@ -967,16 +961,10 @@ diff -rN -U0 --ignore-trailing-space a/pixeltable/references/ml-data-pipeline.md
 +
 +## Adapting This Recipe
 +
-+- **Audio data**: Use `audio_splitter` and `transcriptions` to create labeled audio datasets — see [core-api.md → Built-in functions](core-api.md#built-in-functions)
-+- **Document data**: Use `document_splitter` to chunk PDFs into training examples — see [workflows.md](workflows.md)
++- **Audio data**: Use `audio_splitter` and `transcriptions` to create labeled audio datasets. See `pxt guide views`.
++- **Document data**: Use `document_splitter` to chunk PDFs into training examples. See `pxt guide views`.
 +- **Add human labels**: Export to Label Studio, annotate, then re-import
 +- **Multi-GPU training**: The PyTorch dataset supports `DistributedSampler` with standard PyTorch patterns
-diff -rN -U0 --ignore-trailing-space a/pixeltable/references/providers.md b/pixeltable/references/providers.md
---- a/pixeltable/references/providers.md	2000-01-01 00:00:00.000000000 +0000
-+++ b/pixeltable/references/providers.md	2000-01-01 00:00:00.000000000 +0000
-@@ -40 +40 @@
--A computed column that calls a provider retries on its own. OpenAI, Anthropic and Gemini models report their rate limits and retry up to 10 times; the other providers retry up to 3 times, paced by `rate_limit` in their config section (600 requests a minute when unset). HTTP 429, 503, 408 and 504, connection errors and timeouts are retried, with a backoff that honors `Retry-After`. A cell that still fails holds the error: `pxt errors PATH` lists it, and `pxt recompute PATH COLUMN --errors-only -f` runs it again. Do not add a retry loop, `tenacity`, or a second client around the call.
-+A computed column that calls a provider retries on its own when that provider has a scheduler. OpenAI `chat_completions`, `responses`, and `embeddings`, plus Anthropic and Gemini, report their rate limits and retry up to 10 times (`RateLimitsScheduler`). Other OpenAI calls (`decisions`, `speech`, `transcriptions`, `translations`, image calls, `moderations`), and Groq, Together, Mistral, Nebius, Fireworks, DeepSeek, OpenRouter, Fabric, Jina, Voyage, Twelve Labs, BFL, fal, Replicate, RunwayML, and Bedrock, retry up to 3 times, paced by `rate_limit` or per-model `rate_limits` (600 requests a minute when unset). Hugging Face, Whisper, Ollama, llama.cpp, and vLLM have no resource pool, so a failed cell stays failed until recompute. HTTP 429, 503, 408, and 504, connection errors, and timeouts are retried, with a backoff that honors `Retry-After`. A cell that still fails holds the error: `pxt errors PATH` lists it, and `pxt recompute PATH COLUMN --errors-only -f` runs it again. Do not add a retry loop, `tenacity`, or a second client around the call.
 diff -rN -U0 --ignore-trailing-space a/pixeltable/references/video-rag-agents.md b/pixeltable/references/video-rag-agents.md
 --- a/pixeltable/references/video-rag-agents.md	1970-01-01 00:00:00.000000000 +0000
 +++ b/pixeltable/references/video-rag-agents.md	2000-01-01 00:00:00.000000000 +0000
@@ -1232,35 +1220,36 @@ diff -rN -U0 --ignore-trailing-space a/pixeltable/references/video-rag-agents.md
 +
 +## Adapting This Recipe
 +
-+- **Swap providers**: Replace `messages` (Anthropic) with `chat_completions` (OpenAI/Together/etc.) — see [providers.md](providers.md#quick-reference) for import and output shapes
++- **Swap providers**: Replace `messages` (Anthropic) with `chat_completions` (OpenAI/Together/etc.). Import and output shapes: `pxt guide providers`.
 +- **Add document RAG**: Add a `document_splitter` view and a `search_documents` query function to the tools list
-+- **Use local models**: Replace OpenAI transcription with `transcribe()` (`from pixeltable.functions.whisper import transcribe`) and use `chat` (`from pixeltable.functions.ollama import chat`) for the LLM — see [providers.md](providers.md#quick-reference). Those local calls do not retry on their own.
-+- **Serve via API**: Declare a `FastAPIRouter` in `app.py` — see [workflows.md](workflows.md)
++- **Use local models**: Replace OpenAI transcription with `transcribe()` (`from pixeltable.functions.whisper import transcribe`) and use `chat` (`from pixeltable.functions.ollama import chat`) for the LLM. Those local calls do not retry on their own. See `pxt guide providers`.
++- **Serve via API**: Declare a `FastAPIRouter` in `app.py`. See `pxt guide serving`.
 diff -rN -U0 --ignore-trailing-space a/pixeltable/SKILL.md b/pixeltable/SKILL.md
 --- a/pixeltable/SKILL.md	2000-01-01 00:00:00.000000000 +0000
 +++ b/pixeltable/SKILL.md	2000-01-01 00:00:00.000000000 +0000
-@@ -3,12 +3,6 @@
+@@ -3,13 +3,6 @@
 -description: >-
--  Multimodal RAG over PDFs, web pages, Office files, images, and video; video
--  search; image similarity search; frames, detection, captions; embeddings and
--  vector search stored with your data; audio transcription, podcast summaries; a
--  multimodal agent with tools; agent memory; incremental ML and data pipelines;
--  dataset versioning. One Python backend: tables, computed columns that call
--  models, embedding indexes, incremental updates, versioning, and HTTP. Create
--  tables with pxt schema update. Serve with pxt service update. Use instead of
--  LangChain, pandas-as-store, or a separate vector DB. Use when building RAG or
--  a multimodal agent with tools, processing images/video/audio/documents, or
--  serving an API. Do NOT use for general Python or direct PostgreSQL
--  administration.
+-  Use for any work in a project that uses Pixeltable: code that imports
+-  pixeltable, an app.py with TableModel classes, or the pxt CLI, including
+-  reports, scripts and scheduled jobs over its tables. Multimodal RAG over PDFs,
+-  web pages, Office files, images, and video; video search; image similarity
+-  search; frames, detection, captions; embeddings and vector search stored with
+-  your data; audio transcription, podcast summaries; a multimodal agent with
+-  tools; agent memory; incremental ML and data pipelines; dataset versioning.
+-  One Python backend: tables, computed columns that call models, embedding
+-  indexes, incremental updates, versioning, and HTTP. Create tables with pxt
+-  schema update. Serve with pxt service update. Use instead of LangChain,
+-  pandas-as-store, or a separate vector DB. Do NOT use for Python outside a
+-  Pixeltable project.
 +description: >
 +  This skill should be used when the task imports pixeltable, runs the pxt CLI,
 +  edits TableModel classes, or changes pixeltable.toml. It documents Pixeltable
 +  tables, computed columns, views, embedding indexes, and the pxt schema update
 +  and pxt service update commands. Do not use it for general Python or direct
 +  PostgreSQL administration.
-@@ -16 +9,0 @@
+@@ -17 +9,0 @@
 -allowed-tools: []
-@@ -55,14 +48 @@
+@@ -56,14 +48 @@
 -      - multimodal rag
 -      - pdf rag
 -      - video search
@@ -1276,22 +1265,17 @@ diff -rN -U0 --ignore-trailing-space a/pixeltable/SKILL.md b/pixeltable/SKILL.md
 -      - embedding index
 -      - add_embedding_index
 +      - pxt
-@@ -70 +50,2 @@
+@@ -71 +50,2 @@
 -      - create_view
 +      - pixeltable.toml
 +      - add_embedding_index
-@@ -72 +52,0 @@
+@@ -73 +52,0 @@
 -      - invoke_tools
-@@ -135 +115 @@
--Provider calls retry on their own (rate limits, 503s, timeouts, with backoff) and reach a proxy through `OPENAI_BASE_URL`: do not wrap a model call in your own retry loop or client ([providers.md](references/providers.md#retries-and-proxies)). Under a coding agent, ask the user to run `pxt login` in their own terminal, and never ask for a secret's value in the chat.
-+OpenAI, Anthropic, Gemini, Bedrock, and the other request-rate providers retry on their own (rate limits, 503s, timeouts, with backoff). Local models do not. OpenAI-compatible calls reach a proxy through `OPENAI_BASE_URL`. Do not wrap a model call in your own retry loop or client ([providers.md](references/providers.md#retries-and-proxies)). Under a coding agent, ask the user to run `pxt login` in their own terminal, and never ask for a secret's value in the chat.
-@@ -197,0 +178,6 @@
-+| PDF documents: split and search | [workflows.md](references/workflows.md) |
+@@ -297,0 +277,4 @@
 +| Video frames, transcripts, and search | [video-rag-agents.md](references/video-rag-agents.md) |
 +| Image similarity, detection, captions, dataset snapshots | [ml-data-pipeline.md](references/ml-data-pipeline.md) |
 +| Agent memory (chat history and a memory bank) | [agents-memory-mcp.md](references/agents-memory-mcp.md) |
 +| Tool-calling agent patterns | [agentic-patterns.md](references/agentic-patterns.md) |
-+| Audio transcription | [providers.md](references/providers.md), [core-api.md](references/core-api.md#built-in-functions) |
-@@ -198,0 +185,2 @@
+@@ -304,0 +288,2 @@
 +
 +Notebook recipes kept in this copy: [agents-memory-mcp.md](references/agents-memory-mcp.md), [video-rag-agents.md](references/video-rag-agents.md), [ml-data-pipeline.md](references/ml-data-pipeline.md), [agentic-patterns.md](references/agentic-patterns.md). Apps still start from `app.py`.

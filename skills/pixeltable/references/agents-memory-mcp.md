@@ -272,8 +272,8 @@ To switch providers, change the import and the LLM call function. The `tools` ob
 
 - **Add document RAG**: Create a document chunking view and add a `search_documents` query to the tools list
 - **Add image memory**: Use CLIP embeddings on an image column for visual memory recall
-- **Serve via API**: Declare a `FastAPIRouter` in `app.py` — see [workflows.md](workflows.md)
-- **Use Anthropic instead**: Swap `chat_completions` → `messages` (`max_tokens=` stays a top-level argument) and `openai_invoke_tools` → `anthropic_invoke_tools` — see [providers.md → Quick reference](providers.md#quick-reference)
+- **Serve via API**: Declare a `FastAPIRouter` in `app.py`. See `pxt guide serving`.
+- **Use Anthropic instead**: Swap `chat_completions` → `messages` (`max_tokens=` stays a top-level argument) and `openai_invoke_tools` → `anthropic_invoke_tools`. See `pxt guide providers`.
 
 ## Agent with Memory Checklist
 

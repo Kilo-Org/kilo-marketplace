@@ -281,7 +281,7 @@ Data is cached to disk for efficient repeated loading. Use `num_workers > 0` in 
 
 ## Adapting This Recipe
 
-- **Audio data**: Use `audio_splitter` and `transcriptions` to create labeled audio datasets — see [core-api.md → Built-in functions](core-api.md#built-in-functions)
-- **Document data**: Use `document_splitter` to chunk PDFs into training examples — see [workflows.md](workflows.md)
+- **Audio data**: Use `audio_splitter` and `transcriptions` to create labeled audio datasets. See `pxt guide views`.
+- **Document data**: Use `document_splitter` to chunk PDFs into training examples. See `pxt guide views`.
 - **Add human labels**: Export to Label Studio, annotate, then re-import
 - **Multi-GPU training**: The PyTorch dataset supports `DistributedSampler` with standard PyTorch patterns
