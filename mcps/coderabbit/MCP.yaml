@@ -6,8 +6,7 @@ url: https://github.com/coderabbitai/skills
 category: development
 prerequisites:
   - CodeRabbit account with access to the repositories and features you want to use
-  - MCP client with native OAuth support; sign in to the selected CodeRabbit region
-  - For an EU organization, use https://mcp.eu.coderabbit.ai/ as the URL before sign-in; keep the CodeRabbit connection name
+  - MCP client with native OAuth support; sign in to CodeRabbit
   - Hosted MCP works with connected repository data; local CLI reviews require a separate CodeRabbit CLI installation and authentication
 content:
   - name: CodeRabbit
