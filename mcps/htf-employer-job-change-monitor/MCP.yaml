@@ -1,0 +1,26 @@
+id: htf-employer-job-change-monitor
+name: Employer Job Change Monitor | HTF Agentic
+description: Review public Lever jobs entering a saved search, changing or
+  needing a source check. Product and pricing
+  https://apify.com/apifmcpfactory/employer-job-change-monitor | HTF guide
+  https://howthtechnologyfactory.pro/products/employer-job-change-monitor.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: search
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/employer-job-change-monitor",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

@@ -1,0 +1,26 @@
+id: htf-instagram-discovery
+name: Instagram Content Test Planner | HTF Agentic
+description: Compare two public Instagram feeds, plan format tests and review
+  three post pairs after publishing. Product and pricing
+  https://apify.com/apifmcpfactory/htf-instagram-discovery | HTF guide
+  https://howthtechnologyfactory.pro/products/instagram-content-test-planner.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: web-automation
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/htf-instagram-discovery",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

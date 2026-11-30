@@ -1,0 +1,26 @@
+id: htf-iban-validator
+name: IBAN Validator | HTF Agentic
+description: Bulk-check IBAN checksums and country structures for customer or
+  supplier payment review. Product and pricing
+  https://apify.com/apifmcpfactory/iban-validator | HTF guide
+  https://howthtechnologyfactory.pro/products/iban-validator.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: business
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/iban-validator",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

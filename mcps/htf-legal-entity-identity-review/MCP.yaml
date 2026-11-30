@@ -1,0 +1,26 @@
+id: htf-legal-entity-identity-review
+name: Legal Entity Identity Review | HTF Agentic
+description: Review legal names and countries against LEI records, with
+  ambiguity flags and dated evidence. Product and pricing
+  https://apify.com/apifmcpfactory/legal-entity-identity-review | HTF guide
+  https://howthtechnologyfactory.pro/products/legal-entity-identity-review.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: business
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/legal-entity-identity-review",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

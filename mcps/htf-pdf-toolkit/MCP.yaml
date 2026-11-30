@@ -1,0 +1,26 @@
+id: htf-pdf-toolkit
+name: PDF Toolkit | HTF Agentic
+description: Merge, split, compress, convert, rotate and watermark PDFs,
+  including batch jobs. Product and pricing
+  https://apify.com/apifmcpfactory/pdf-toolkit | HTF guide
+  https://howthtechnologyfactory.pro/products/pdf-toolkit.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: productivity
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/pdf-toolkit",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

@@ -1,0 +1,26 @@
+id: htf-domain-health-audit
+name: Domain Health Audit | HTF Agentic
+description: Review DNS, WHOIS, TLS, HTTP and email-authentication problems,
+  with exportable reports. Product and pricing
+  https://apify.com/apifmcpfactory/domain-health-audit | HTF guide
+  https://howthtechnologyfactory.pro/products/domain-health-audit.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: observability
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/domain-health-audit",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token
