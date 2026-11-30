@@ -6,7 +6,8 @@ author: RoamSEO
 url: https://github.com/roamseo/roamseo-plugins
 category: search
 prerequisites:
-  - RoamSEO account (https://roamseo.com)
+  - RoamSEO account (https://roamseo.com); free to sign up, research tools use paid usage credits
+  - An MCP client that supports OAuth sign-in for remote servers
 content:
   - name: Remote OAuth
     content: |
