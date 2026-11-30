@@ -1,0 +1,33 @@
+id: memoreal
+name: Memoreal
+description: Deterministic long-term memory, Supersedes belief revision, and 32 polyglot code-intelligence tools across sessions with zero LLM write fees.
+author: Kolivri
+url: https://github.com/kolivritech/memoreal-mcp
+category: development
+prerequisites:
+  - Memoreal Cloud account (free starter tier includes 1,000 API calls and memories at https://memoreal.kolivri.com)
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@kolivri/memoreal-mcp"],
+        "env": {
+          "MEMOREAL_API_KEY": "{{MEMOREAL_API_KEY}}"
+        }
+      }
+  - name: Remote MCP - Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://memoreal.kolivri.com/v1/mcp",
+        "headers": {
+          "Authorization": "Bearer {{MEMOREAL_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Memoreal API Key
+    key: MEMOREAL_API_KEY
+    placeholder: mem_dev_your_api_key
