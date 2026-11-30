@@ -1,0 +1,31 @@
+id: groundsocial
+name: Groundsocial
+description: Public social and web data as JSON - Reddit threads with comments, X posts, TikTok, Instagram and YouTube videos, comments and transcripts, LinkedIn, Bluesky, Hacker News, Google results, Amazon products and 70+ more platforms. Hosted read-only server; sign in with OAuth or use an API key. Paid per call in prepaid credits, 100 free on signup.
+author: Groundsocial
+url: https://groundsocial.dev/docs/mcp
+category: data
+prerequisites:
+  - Groundsocial account (100 free credits, no card)
+content:
+  - name: Groundsocial hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.groundsocial.dev/mcp?platforms=reddit,x,tiktok,instagram,youtube,google,hackernews"
+      }
+  - name: Groundsocial hosted server with API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.groundsocial.dev/mcp?platforms=reddit,x,tiktok,instagram,youtube,google,hackernews",
+        "headers": {
+          "Authorization": "Bearer {{GROUNDSOCIAL_API_KEY}}"
+        }
+      }
+    prerequisites:
+      - API key from https://groundsocial.dev/app
+parameters:
+  - name: Groundsocial API key
+    key: GROUNDSOCIAL_API_KEY
+    placeholder: gs_live_...
+    optional: true
