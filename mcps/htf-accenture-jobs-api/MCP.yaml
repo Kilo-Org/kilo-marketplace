@@ -1,0 +1,26 @@
+id: htf-accenture-jobs-api
+name: Accenture Jobs API | HTF Agentic
+description: Collect Accenture job listings as JSON or CSV, with change
+  detection and hiring reports. Product and pricing
+  https://apify.com/apifmcpfactory/accenture-jobs-api | HTF guide
+  https://howthtechnologyfactory.pro/products/accenture-jobs-api.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: search
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/accenture-jobs-api",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

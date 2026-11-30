@@ -1,0 +1,26 @@
+id: htf-homedepot-jobs-api
+name: Home Depot Jobs API | HTF Agentic
+description: Collect Home Depot job listings as JSON or CSV, with change
+  detection and hiring reports. Product and pricing
+  https://apify.com/apifmcpfactory/homedepot-jobs-api | HTF guide
+  https://howthtechnologyfactory.pro/products/homedepot-jobs-api.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: search
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/homedepot-jobs-api",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

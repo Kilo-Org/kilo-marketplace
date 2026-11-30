@@ -1,0 +1,26 @@
+id: htf-website-business-contact-review
+name: Website Business Contact Review | HTF Agentic
+description: Find published organisation inboxes, telephone links and contact
+  forms with their source pages. Product and pricing
+  https://apify.com/apifmcpfactory/website-business-contact-review | HTF guide
+  https://howthtechnologyfactory.pro/products/website-business-contact-review.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: business
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/website-business-contact-review",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token
