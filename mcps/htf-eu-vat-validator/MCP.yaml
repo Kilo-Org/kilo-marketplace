@@ -1,0 +1,26 @@
+id: htf-eu-vat-validator
+name: EU VAT Validator (VIES) by HTF Agentic
+description: >-
+  Check EU VAT numbers against VIES for customer and supplier review.
+  Product and pricing: https://apify.com/apifmcpfactory/eu-vat-validator.
+  HTF guide: https://howthtechnologyfactory.pro/products/eu-vat-validator.html.
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: business
+prerequisites:
+  - An Apify account with access to the EU VAT Validator Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/eu-vat-validator",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token
