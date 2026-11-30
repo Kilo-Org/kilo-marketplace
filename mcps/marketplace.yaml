@@ -213,8 +213,8 @@ items:
         placeholder: your_apify_api_token
   - id: assetfeed
     name: AssetFeed
-    description: Market data for crypto, stocks, ETFs, forex and commodities. Hosted remote server; sign in with OAuth or
-      use an API key. Free accounts get 100 credits a month.
+    description: Market data for crypto, stocks, ETFs, forex and commodities, plus AI text detection. Hosted remote server;
+      sign in with OAuth or use an API key. Free accounts get 100 credits a month.
     author: AssetFeed
     url: https://assetfeed.com/mcp
     category: business
