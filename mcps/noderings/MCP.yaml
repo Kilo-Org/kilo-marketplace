@@ -1,0 +1,16 @@
+id: noderings
+name: NodeRings
+description: Search VPS plans on the NodeRings marketplace and manage VMs, DNS, GeoDNS and support tickets as the signed-in user.
+author: NodeRings
+url: https://github.com/noderings/mcp
+category: development
+prerequisites:
+  - A NodeRings account (https://noderings.com)
+  - An MCP client that supports Streamable HTTP and OAuth
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.noderings.com/mcp"
+      }
