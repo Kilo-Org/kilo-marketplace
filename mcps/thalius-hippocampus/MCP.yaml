@@ -1,0 +1,17 @@
+id: thalius-hippocampus
+name: Thalius Hippocampus
+description: Agentic memory for company documents. Find the exact passage with its page and link, answer questions across large document collections, and save notes back to the team's workspace.
+author: thalius-ai
+url: https://github.com/thalius-ai/hippocampus-plugin
+category: search
+prerequisites:
+  - A Thalius Hippocampus account (free plan available); sign-in is OAuth in the browser, no API key
+content:
+  - name: Remote MCP (OAuth via mcp-remote)
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "mcp-remote", "https://hippocampus.thalius.ai/mcp"]
+      }
