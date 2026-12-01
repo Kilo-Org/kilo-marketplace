@@ -1,0 +1,16 @@
+id: global-database
+name: Global Database
+description: Official hosted MCP server for company data from 400+ official registries — company profiles, financials,
+  ownership and group structure, directors, people search and contact enrichment, prospecting, and KYB/compliance checks.
+author: Global Database
+url: https://github.com/global-database/mcp-server
+category: data
+prerequisites:
+  - Global Database account (sign in through the browser with OAuth; free account available)
+content:
+  - name: Remote (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.globaldatabase.com/mcp"
+      }
