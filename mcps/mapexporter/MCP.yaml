@@ -1,0 +1,22 @@
+id: mapexporter
+name: MapExporter
+description: Hosted remote MCP server for Google Maps data: search places, read reviews and list public photos as structured JSON.
+author: MapExporter
+url: https://mapexporter.app/google-maps-scraper-mcp/
+category: data
+prerequisites:
+  - MapExporter API key (free tier of 20 requests per month)
+content:
+  - name: Remote MCP - Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mapexporter.app/mcp",
+        "headers": {
+          "Authorization": "Bearer {{MAPEXPORTER_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: MapExporter API Key
+        key: MAPEXPORTER_API_KEY
+        placeholder: your_mapexporter_api_key
