@@ -1,0 +1,17 @@
+id: lordevo-shop
+name: Lordevo Shop
+description: Pay-per-call SEO and website security checks over a hosted MCP. 64 tools (58 quick
+  checks, a site report, and 5 free helpers). Quick checks from $0.0021 per call via x402 in USDC
+  on Base; page-quality $0.0022; six checks $0.005; site report $0.005; SEO audit $1; safe scan
+  $0.50; deep scan $2.50. Free trial: 3 calls per IP per UTC day on tools up to $0.0022. No account
+  or API key.
+author: lordevo
+url: https://github.com/forbot26/lordevo-shop-mcp
+category: search
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://shop.lordevo.com/mcp"
+      }
