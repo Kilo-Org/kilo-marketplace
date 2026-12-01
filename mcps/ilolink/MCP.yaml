@@ -1,0 +1,16 @@
+id: ilolink
+name: ilolink
+description: Publish documents to shareable links with read analytics, and read or write a shared team registry of
+  skills, specs, plans and runbooks that every teammate's agent can use.
+author: ilolink
+url: https://ilolink.com/mcp
+category: productivity
+prerequisites:
+  - An ilolink account at https://ilolink.com (free for one person); signs in with OAuth in the browser
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.ilolink.com/mcp"
+      }
