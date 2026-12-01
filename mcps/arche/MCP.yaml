@@ -1,0 +1,29 @@
+id: arche
+name: Arche
+description: Provides SEC EDGAR fundamentals for US public companies, including filings, XBRL facts as reported, and normalized income statements, balance sheets and cash flows, point-in-time by filing acceptance.
+author: Arche
+url: https://github.com/arche-mcp-api/arche-mcp
+category: business
+prerequisites:
+  - Arche account (free tier, no card)
+  - MCP client with OAuth support, or an Arche API key
+content:
+  - name: Arche hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.arche.fi/mcp"
+      }
+  - name: Arche hosted server with API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.arche.fi/mcp",
+        "headers": {
+          "X-Api-Key": "{{ARCHE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Arche API key
+    key: ARCHE_API_KEY
+    placeholder: your_arche_api_key
