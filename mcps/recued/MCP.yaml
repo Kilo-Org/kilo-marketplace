@@ -23,7 +23,7 @@ content:
         placeholder: https://your-server.example.com/mcp
   - name: Local (stdio)
     prerequisites:
-      - Recued installed on this machine
+      - Recued installed and running on this machine (the recued start command starts it)
     content: |
       {
         "command": "recued",
