@@ -1,0 +1,48 @@
+id: crossly
+name: Crossly
+description: Crosslisting for resellers. Crosspost, edit, reprice and delist listings on eBay, Poshmark, Mercari, Depop, Etsy and more, and manage inventory, orders, shipping, offers and sales in a Crossly store.
+author: Crossly
+url: https://github.com/crossly-dev/crossly-mcp
+category: business
+prerequisites:
+  - Crossly account (free at https://crossly.net/register)
+skills:
+  - crossly-setup
+  - crossly-crosspost-listing
+  - crossly-daily-sales-report
+  - crossly-handle-offers
+  - crossly-stock-fix
+content:
+  - name: Crossly hosted OAuth server
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://crossly.net/mcp"
+      }
+  - name: Crossly hosted server with a personal access token
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://crossly.net/mcp",
+        "headers": {
+          "Authorization": "Bearer {{CROSSLY_PAT}}"
+        }
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js 20+
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@crossly/mcp"],
+        "env": {
+          "CROSSLY_PAT": "{{CROSSLY_PAT}}"
+        }
+      }
+parameters:
+  - name: Crossly personal access token (from https://crossly.net/settings/api/tokens/new)
+    key: CROSSLY_PAT
+    placeholder: crossly_pat_live_...
+    optional: true
