@@ -1,0 +1,19 @@
+id: webrouter
+name: WebRouter
+description: Search the public web and extract text from result pages without an API key.
+author: Nimbleway
+url: https://github.com/Nimbleway/webrouter
+category: search
+content:
+  - name: Keyless UVX (macOS and Linux)
+    prerequisites:
+      - Python 3.11 or later and uv on PATH
+    content: |
+      {
+        "command": "/bin/sh",
+        "args": [
+          "-c",
+          "set -eu\nhome=$(/usr/bin/mktemp -d /tmp/webrouter-mcp.XXXXXXXX)\ntrap '/bin/rm -rf \"$home\"' EXIT\ncd \"$home\"\n/usr/bin/env -i HOME=\"$home\" PATH=\"$PATH\" WEB_ROUTER_MCP_TOOLS=search,extract WEB_ROUTER_MCP_LOAD_ENV=off WEB_ROUTER_MCP_CWD_ENV=off WEB_ROUTER_MCP_REMEMBERED_ENV=off uvx --no-config --no-env-file --no-python-downloads --python '>=3.11' --from webrouter==0.17.0 --with 'mcp>=2.2,<3' --with 'python-dotenv>=1.0' web-router-mcp"
+        ],
+        "timeout": 60000
+      }
