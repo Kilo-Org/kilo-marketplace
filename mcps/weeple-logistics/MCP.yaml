@@ -1,0 +1,13 @@
+id: weeple-logistics
+name: Weeple Logistics Tools
+description: Runs 217 logistics calculators (CFT, CBM, volumetric and chargeable weight, truck and part-load freight, container loading, Indian customs duty, GST), searches Indian pincodes and returns prefilled transport quote links. Read-only, free, no account.
+author: Weeple Logistics
+url: https://github.com/peeyushx/weeple-mcp
+category: business
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.weeple.in/mcp"
+      }
