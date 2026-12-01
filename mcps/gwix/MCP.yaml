@@ -1,0 +1,16 @@
+id: gwix
+name: GWIX
+description: "Curated market intelligence for AI with citations: pay, hiring, workforce and government economic data for over 240 countries and major territories, from GWIX's official hosted server. All tools are read-only."
+author: GWIX
+url: https://gwix.ai/mcp
+category: data
+prerequisites:
+  - GWIX account (sign in with OAuth when your client connects; new accounts include evaluation credits)
+  - MCP client with OAuth support for remote servers
+content:
+  - name: GWIX Hosted Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.gwix.ai/mcp"
+      }
