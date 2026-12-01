@@ -1,0 +1,16 @@
+id: oncourse
+name: Oncourse
+description: Search course-specific exam practice questions, lessons, and flashcards through the hosted Oncourse MCP service.
+author: oncourse-tech
+url: https://github.com/oncourse-tech/oncourse-mcp
+category: search
+prerequisites:
+  - Internet access; limited guest previews are available without an account
+  - OAuth-capable client and an Oncourse account for authenticated features
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.getoncourse.ai/mcp"
+      }
