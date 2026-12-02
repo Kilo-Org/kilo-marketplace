@@ -1,0 +1,16 @@
+id: aymu
+name: Aymu
+description: Searches the Aymu library of Astro + Tailwind CSS website templates and standalone sections, shows previews, and authorizes installs that the Aymu CLI writes into your Astro project after a preflight and overwrite check.
+author: Aymu
+url: https://github.com/aymu-dev/aymu-agent-kit
+category: development
+prerequisites:
+  - Aymu account (sign in through OAuth when the server first connects)
+  - Node.js, for the `npx aymu` CLI that writes the files
+content:
+  - name: Hosted remote server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.aymu.dev/mcp"
+      }
