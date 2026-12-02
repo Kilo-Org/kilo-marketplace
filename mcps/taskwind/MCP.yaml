@@ -1,0 +1,30 @@
+id: taskwind
+name: Taskwind
+description: Publish and schedule social posts to Instagram, Facebook, LinkedIn, X, Threads, YouTube, TikTok, Bluesky and Telegram, check which posts went out, and read and reply to DMs and comments from the social accounts linked in a Taskwind workspace.
+author: Taskwind
+url: https://taskwind.ai
+category: productivity
+prerequisites:
+  - Taskwind account with at least one connected social account
+content:
+  - name: Taskwind hosted OAuth server
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://taskwind.ai/mcp"
+      }
+  - name: Taskwind hosted server with API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://taskwind.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{TASKWIND_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Taskwind API Key
+        key: TASKWIND_API_KEY
+        placeholder: tw_sk_your_api_key
