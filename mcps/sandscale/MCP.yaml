@@ -1,0 +1,16 @@
+id: sandscale
+name: Sandscale
+description: Moves coding-agent work off the laptop. Each developer gets up to 30 environments, each with up to 16 cores and 32 GB of memory.
+  run commands in it, move files in and out, and stop it, with every call recorded in an audit log.
+author: Sandscale
+url: https://mcp.sandscale.dev/mcp
+category: development
+prerequisites:
+  - Sandscale account (free plan available)
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sandscale.dev/mcp"
+      }
