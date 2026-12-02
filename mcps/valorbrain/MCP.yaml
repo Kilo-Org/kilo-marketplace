@@ -1,0 +1,34 @@
+id: valorbrain
+name: ValorBrain
+description: Shared memory for teams of AI agents. Agents store dated facts, decisions and handoffs and retrieve
+  them before acting, so each session starts from what the team already decided instead of from zero.
+author: ValorBrain
+url: https://github.com/ValorBrain/valorbrain-cli
+category: data
+prerequisites:
+  - Free ValorBrain account (no card), https://valorbrain.com.br/?utm_source=kilo&utm_medium=diretorio&utm_campaign=autoridade
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcpbrain.valor.digital/mcp",
+        "headers": {
+          "Authorization": "Bearer {{VALORBRAIN_MCP_TOKEN}}"
+        }
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@valorbrain/cli", "mcp"],
+        "env": {
+          "VALORBRAIN_MCP_TOKEN": "{{VALORBRAIN_MCP_TOKEN}}"
+        }
+      }
+parameters:
+  - name: ValorBrain MCP token
+    key: VALORBRAIN_MCP_TOKEN
+    placeholder: vbm_your_token_here
