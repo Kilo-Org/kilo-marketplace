@@ -1,0 +1,15 @@
+id: carsxe
+name: CarsXE
+description: Looks up vehicle data from the CarsXE API, including VIN and international VIN decoding, license plate decoding, market value, vehicle history, recalls, lien and theft checks, vehicle images, OBD code explanations, and reading VINs or plates from photos.
+author: CarsXE
+url: https://github.com/carsxe/carsxe-mcp-server
+category: data
+prerequisites:
+  - CarsXE account (https://api.carsxe.com)
+content:
+  - name: CarsXE hosted server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.carsxe.com/mcp?source=kilo"
+      }
