@@ -1,0 +1,13 @@
+id: launch-llama-tools-mcp
+name: Launch Llama Tools MCP
+description: Launches and distributes a product from the agent. Checks launch readiness, plans and logs submissions to up to 268 launch directories, opens a free Launch Llama Tools listing, and reaches 70,000+ founders through a newsletter network and social channels. Catalog tools need no account.
+author: Launch Llama Tools
+url: https://github.com/tom-otto-engineer/launch-llama-cursor-plugin
+category: business
+content:
+  - name: Launch Llama Tools hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tools.launchllama.co/mcp"
+      }
