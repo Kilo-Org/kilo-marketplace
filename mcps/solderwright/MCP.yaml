@@ -1,0 +1,13 @@
+id: solderwright
+name: Solderwright
+description: Hosted MCP for circuit design. Describe a circuit to your AI, then review, simulate and export KiCad and fab files. You remain responsible. No authentication.
+author: Solderwright
+url: https://github.com/solderwright/solderwright-mcp
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.solderwright.com/mcp"
+      }
