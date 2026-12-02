@@ -1,0 +1,45 @@
+id: semurg-memory
+name: Semurg Memory
+description: Memory your AI agents keep across sessions, shared by every agent you connect. Agents store facts,
+  relationships and documents in a knowledge graph with vector search, and every answer cites its source or says
+  nothing is stored. Run it on a Linux server you own (the first node is free) or use Semurg Cloud.
+author: One-Semurg
+url: https://github.com/One-Semurg/semurg-mcp
+category: data
+prerequisites:
+  - A Semurg node on a Linux server you run (one line from https://one.semurg.io/install), or a Semurg Cloud key from https://one.semurg.io/cloud
+content:
+  - name: Your own node
+    prerequisites:
+      - A Semurg node on Linux x86-64; its installer says where the API token is kept
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:4000/v1/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SEMURG_API_TOKEN}}",
+          "X-Semurg-Scope": "{{SEMURG_SCOPE}}"
+        }
+      }
+    parameters:
+      - name: Node API token or agent token
+        key: SEMURG_API_TOKEN
+        placeholder: your_semurg_token
+      - name: Memory space
+        key: SEMURG_SCOPE
+        placeholder: default
+  - name: Semurg Cloud
+    prerequisites:
+      - A Semurg Cloud key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://one.semurg.io/v1/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SEMURG_CLOUD_KEY}}"
+        }
+      }
+    parameters:
+      - name: Semurg Cloud key
+        key: SEMURG_CLOUD_KEY
+        placeholder: your_cloud_key
