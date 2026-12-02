@@ -1,0 +1,15 @@
+id: iquota-hotels
+name: iQuota Hotels
+description: Searches live availability and official rates of independent hotels, apartments and villas, re-checks the
+  final price and books direct with the property on the traveler's explicit confirmation. Payment is made at the
+  property; no account or API key is needed.
+author: iquota
+url: https://github.com/iquota/iquota-mcp
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://iquota.io/mcp"
+      }
