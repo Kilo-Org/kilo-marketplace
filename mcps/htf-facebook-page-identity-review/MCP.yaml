@@ -1,0 +1,26 @@
+id: htf-facebook-page-identity-review
+name: Facebook Page Identity Review | HTF Agentic
+description: Find source-backed Facebook Page links and compare dated Page
+  records for identity changes. Product and pricing
+  https://apify.com/apifmcpfactory/facebook-page-identity-review | HTF guide
+  https://howthtechnologyfactory.pro/products/facebook-page-identity-review.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: web-automation
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/facebook-page-identity-review",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

@@ -1,0 +1,27 @@
+id: htf-professional-people-evidence-search
+name: Professional People Evidence Search | HTF Agentic
+description: Find a bounded list of people with public employer evidence and a
+  source link for each match. Product and pricing
+  https://apify.com/apifmcpfactory/professional-people-evidence-search | HTF
+  guide
+  https://howthtechnologyfactory.pro/products/professional-people-evidence-search.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: search
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/professional-people-evidence-search",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

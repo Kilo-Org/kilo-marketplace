@@ -1,0 +1,26 @@
+id: htf-linkedin-post-topic-review
+name: LinkedIn Post Topic Review | HTF Agentic
+description: Review LinkedIn post leads with matching topics, original rank and
+  direct source links. Product and pricing
+  https://apify.com/apifmcpfactory/linkedin-post-topic-review | HTF guide
+  https://howthtechnologyfactory.pro/products/linkedin-post-topic-review.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: web-automation
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/linkedin-post-topic-review",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token
