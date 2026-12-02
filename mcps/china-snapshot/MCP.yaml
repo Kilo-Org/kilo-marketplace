@@ -1,0 +1,22 @@
+id: china-snapshot
+name: China Snapshot
+description: Hosted read-only MCP server for China government publications, official indicator prints and platform attention, bilingual, each record with a first-party source URL. Free tier plus a paid tier.
+author: China Snapshot Limited
+url: https://github.com/tristan-mcinnis/china-snapshot-mcp
+category: data
+prerequisites:
+  - Free API key from https://china-snapshot.com/api/key_signup (initialize and tools/list work without a key)
+content:
+  - name: China Snapshot remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://china-snapshot.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{CHINA_SNAPSHOT_API_KEY}}"
+        }
+      }
+parameters:
+  - name: China Snapshot API key
+    key: CHINA_SNAPSHOT_API_KEY
+    placeholder: cs_live_your_key_here
