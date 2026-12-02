@@ -1,0 +1,16 @@
+id: eventtia
+name: Eventtia
+description: Manage events, attendees, registrations, agendas, check-ins and payments on Eventtia. Official hosted server with 51 tools; users sign in with their Eventtia account over OAuth 2.1.
+author: Eventtia
+url: https://github.com/Eventtia/connect-mcp-server
+category: business
+prerequisites:
+  - Eventtia account
+  - MCP client with OAuth support
+content:
+  - name: Eventtia hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://connect-mcp.eventtia.com/mcp"
+      }
