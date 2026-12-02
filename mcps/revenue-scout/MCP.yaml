@@ -1,0 +1,16 @@
+id: revenue-scout
+name: Revenue Scout MCP
+description: Review saved sales leads from public social posts, check the original sources and prepare draft replies for a person to review and post.
+author: Akii Technologies
+url: https://github.com/akii-technologies/revenue-scout-plugins
+category: business
+prerequisites:
+  - Revenue Scout account with access to the selected brand
+  - MCP client with OAuth support
+content:
+  - name: Revenue Scout hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://revenuescout.ai/api/mcp"
+      }
