@@ -1,0 +1,16 @@
+id: autotouch-ai
+name: Autotouch AI
+description: "Outbound sales harness over MCP: find the accounts and prospects showing intent and run outreach on them. Read and build Research Tables (account and people lists, enrichment columns), view and create sequences across email, LinkedIn and calls and enroll leads, query and work tasks, act on intent signals, and run lead and CRM operations, all as the signed-in Autotouch user with their permissions and credits, via Autotouch's hosted OAuth server."
+author: Autotouch
+url: https://www.autotouch.ai/docs/api/connect-chatgpt-claude
+category: business
+prerequisites:
+  - Autotouch account
+  - MCP client with OAuth support
+content:
+  - name: Autotouch hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.autotouch.ai/api/connected-apps/mcp"
+      }
