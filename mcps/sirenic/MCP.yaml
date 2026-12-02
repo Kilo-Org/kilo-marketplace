@@ -1,0 +1,43 @@
+id: sirenic
+name: Sirenic
+description: Company data from the official French and European registers for AI agents. Search, profiles, filed accounts, KYB files, sanctions screening, VAT and IBAN checks, with the source register cited in each answer.
+author: Sirenic
+url: https://github.com/sirenic-eu/sirenic-mcp
+category: business
+prerequisites:
+  - "Sirenic account: OAuth sign-in, or a free API key by email without a card (150 calls a month), at https://api.sirenic.eu/compte"
+content:
+  - name: Remote Server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.sirenic.eu/mcp/connecteur"
+      }
+  - name: Remote Server (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.sirenic.eu/mcp/connecteur",
+        "headers": {
+          "X-Api-Key": "{{SIRENIC_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Sirenic API Key
+        key: SIRENIC_API_KEY
+        placeholder: srn_live_your_api_key
+  - name: NPX
+    prerequisites:
+      - Node.js 22 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "sirenic-mcp"],
+        "env": {
+          "SIRENIC_API_KEY": "{{SIRENIC_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Sirenic API Key
+        key: SIRENIC_API_KEY
+        placeholder: srn_live_your_api_key
