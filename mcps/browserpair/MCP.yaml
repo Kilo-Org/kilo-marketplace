@@ -1,0 +1,17 @@
+id: browserpair
+name: BrowserPair
+description: Use your own signed-in Chrome to navigate websites, read pages, and perform browser tasks with user-controlled permissions and verified outcomes.
+author: BrowserPair
+url: https://github.com/BrowserPair/browserpair-integrations
+category: web-automation
+prerequisites:
+  - BrowserPair account and paired Chrome extension (https://app.browserpair.com/)
+  - Approve OAuth access to the intended browser; review BrowserPair permissions before using signed-in websites.
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.browserpair.com/mcp",
+        "oauth": { "redirectUri": "http://127.0.0.1:27901/mcp/oauth/callback" }
+      }
