@@ -51,6 +51,15 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/meeting-insights-analyzer
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/meeting-insights-analyzer/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/meeting-insights-analyzer.tar.gz
+  - id: truckerfetch
+    description: >-
+      Research U.S. motor carriers, operating authorities and observed insurance filings using TruckerFetch; search
+      dated editions, follow carrier changes and export authorized selections. Use for TruckerFetch data workflows.
+    category: business
+    author: TruckerFetch
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/truckerfetch
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/truckerfetch/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/truckerfetch.tar.gz
   - id: canvas-design
     description: >-
       Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the
