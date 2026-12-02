@@ -1,6 +1,6 @@
 id: mrscraper
 name: MrScraper
-description: Fetches web pages as HTML, Markdown, or screenshots with optional browser rendering, proxies, and geo-targeting, searches the web for ranked results, and reports MrScraper plan usage.
+description: Seven MrScraper services - retrieve pages as HTML or Markdown, capture screenshots, extract brand data or prompt-driven JSON, search the web for ranked results, and return the raw account status.
 author: MrScraper
 url: https://github.com/mrscraper-com/mrscraper-mcp
 category: web-automation
@@ -35,7 +35,7 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@mrscraper/mcp@0.4.2"],
+        "args": ["-y", "@mrscraper/mcp@0.7.0"],
         "env": {
           "MRSCRAPER_API_KEY": "{{MRSCRAPER_API_KEY}}"
         }
