@@ -1,0 +1,40 @@
+id: midjourney-acedatacloud
+name: Midjourney by Ace Data Cloud
+description: Generate and transform Midjourney images and videos, and retrieve results by original
+  task ID. Requires existing Midjourney API access.
+author: Ace Data Cloud
+url: https://github.com/AceDataCloud/MidjourneyMCP
+category: productivity
+prerequisites:
+- Midjourney is currently outside the public Ace Data Cloud service catalog; only accounts with
+  existing Midjourney API access can use this integration
+- An Ace Data Cloud application API token with access to Midjourney; generation may incur usage charges
+- Use global installation when adding the token to Kilo
+content:
+- name: Hosted (API token)
+  content: |
+    {
+      "type": "streamable-http",
+      "url": "https://midjourney.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer {{ACEDATACLOUD_API_TOKEN}}"
+      },
+      "oauth": false
+    }
+- name: Local (UVX, pinned)
+  prerequisites:
+  - Python 3.10 or later and uv with uvx available on PATH
+  content: |
+    {
+      "command": "uvx",
+      "args": [
+        "mcp-midjourney==2026.12.3.0"
+      ],
+      "env": {
+        "ACEDATACLOUD_API_TOKEN": "{{ACEDATACLOUD_API_TOKEN}}"
+      }
+    }
+parameters:
+- name: Ace Data Cloud API Token
+  key: ACEDATACLOUD_API_TOKEN
+  placeholder: Paste only your application API token
