@@ -1,0 +1,17 @@
+id: frame
+name: Frame Security Scanner
+description: Finds vulnerabilities by following attacker data across files and proving each path with a solver. Scan
+  code, verify that a fix removed a finding, generate verified fixes, and query the engine for handlers, callers, data
+  flows and the guards on a line. Python, JavaScript/TypeScript, Java, C# and C/C++.
+author: lambdasec
+url: https://github.com/lambdasec/frame-mcp
+category: development
+content:
+  - name: UVX
+    prerequisites:
+      - Python and uv
+    content: |
+      {
+        "command": "uvx",
+        "args": ["frame-mcp"]
+      }
