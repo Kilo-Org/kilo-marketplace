@@ -1,0 +1,22 @@
+id: allai-api
+name: All AI Data API
+description: Hosted MCP server with over 1,100 tools for documents, PDFs, codes and data. Client configs + docs (MIT). 3 free calls a day.
+author: All AI LLC
+url: https://github.com/aifusionone/allai-mcp
+category: business
+prerequisites:
+  - An MCP client that can call a remote Streamable HTTP server
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "url": "https://allai-api.allaihq.workers.dev/mcp"
+      }
+  - name: Remote via mcp-remote
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "mcp-remote", "https://allai-api.allaihq.workers.dev/mcp"]
+      }
