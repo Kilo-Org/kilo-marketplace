@@ -1,0 +1,18 @@
+id: laravel-logs-mcp
+name: Laravel Logs MCP
+description: Read-only, paginated access to Laravel log files with level filters and secret redaction.
+author: Prajwal Hallale
+url: https://github.com/prajwal89/laravel-logs-mcp
+category: observability
+prerequisites:
+  - PHP 8.2 or newer
+  - Laravel 11 or newer
+content:
+  - name: Local stdio
+    prerequisites:
+      - The host Laravel application has its Composer dependencies installed
+    content: |
+      {
+        "command": "php",
+        "args": ["artisan", "mcp:start", "logs"]
+      }
