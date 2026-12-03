@@ -1,0 +1,25 @@
+id: graviola
+name: Graviola
+description: Search professional profiles for recruiting and B2B prospecting, review available contact data, build shortlists, and prepare authorized email outreach through a hosted MCP server. Requires an authenticated Graviola workspace; available tools and data depend on workspace permissions and plan.
+author: Heuv Technologies
+url: https://github.com/heuv-technologies/graviola
+category: business
+prerequisites:
+  - Graviola workspace with MCP access
+  - Workspace API key with the minimum required permissions
+content:
+  - name: Graviola hosted MCP server
+    prerequisites:
+      - Graviola workspace API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.graviola.dev/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{GRAVIOLA_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Graviola Workspace API Key
+    key: GRAVIOLA_API_KEY
+    placeholder: graviola_your_workspace_key
