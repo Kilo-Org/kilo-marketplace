@@ -1,0 +1,28 @@
+id: limrun
+name: Limrun
+description: Creates cloud iOS simulators and Android emulators, installs apps, and drives them through screenshots and the accessibility tree so agents can test mobile apps.
+author: Limrun
+url: https://github.com/limrun-inc/skills
+category: development
+prerequisites:
+  - Limrun account
+content:
+  - name: Limrun hosted remote server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.limrun.com/mcp"
+      }
+  - name: Limrun hosted remote server (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.limrun.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{LIM_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Limrun API key
+        key: LIM_API_KEY
+        placeholder: lim_your_api_key
