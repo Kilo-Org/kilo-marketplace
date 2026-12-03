@@ -1,0 +1,22 @@
+id: getyoutubetranscript
+name: GetYouTubeTranscript
+description: Read-only YouTube data for agents. Fetches the transcript of a YouTube video with optional timestamps, searches YouTube, and lists channel uploads and playlist videos, so an agent can summarize, quote or research what was said in videos. Hosted, so nothing to install locally.
+author: GetYouTubeTranscript
+url: https://github.com/tubeagentkit/youtube-mcp
+category: web-automation
+prerequisites:
+  - GetYouTubeTranscript account and API key (https://getyoutubetranscript.com/dashboard); 100 free credits on sign-up, then paid plans. Each successful tool call uses 1 credit (get_credits is free; failed calls are not charged). Transcripts made from audio for videos without captions cost 3 credits per minute of video.
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://getyoutubetranscript.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{GETYOUTUBETRANSCRIPT_API_KEY}}"
+        }
+      }
+parameters:
+  - name: GetYouTubeTranscript API Key
+    key: GETYOUTUBETRANSCRIPT_API_KEY
+    placeholder: your_getyoutubetranscript_api_key
