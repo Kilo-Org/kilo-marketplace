@@ -1,0 +1,31 @@
+id: zugferd-bereit
+name: ZUGFeRD-Bereit
+description: Validates and creates German ZUGFeRD 2.4 PDF/A-3 and XRechnung 3.0.2 e-invoices (EN 16931 Schematron, KoSIT 1.6.3, veraPDF). Hosted MCP endpoint with free e-invoice validation and draft preview; anonymous Single Orders (businesses only) cost EUR 1.00 net per generated e-invoice, or an optional ZUGFeRD-Bereit API key uses your plan quota.
+author: ZUGFeRD-Bereit
+url: https://github.com/lamcearber-spec/zugferd-bereit-mcp
+category: business
+prerequisites:
+  - No account needed for free validation and Single Orders (businesses only; EUR 1.00 net per generated e-invoice)
+content:
+  - name: Remote (Free validation & Single Orders)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://zugferd-bereit.de/api/mcp"
+      }
+  - name: Remote API Key (your ZUGFeRD-Bereit plan)
+    prerequisites:
+      - Paid ZUGFeRD-Bereit account (API key at https://zugferd-bereit.de/de/mcp)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://zugferd-bereit.de/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{ZUGFERD_BEREIT_API_KEY}}"
+        }
+      }
+parameters:
+  - name: ZUGFeRD-Bereit API Key
+    key: ZUGFERD_BEREIT_API_KEY
+    placeholder: zfb_live_...
+    optional: true
