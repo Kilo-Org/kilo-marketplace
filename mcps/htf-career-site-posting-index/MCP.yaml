@@ -1,0 +1,26 @@
+id: htf-career-site-posting-index
+name: Career Site Posting Index | HTF Agentic
+description: Find source-linked postings by employer domain and check whether
+  saved jobs were removed. Product and pricing
+  https://apify.com/apifmcpfactory/career-site-posting-index | HTF guide
+  https://howthtechnologyfactory.pro/products/career-site-posting-index.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: search
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/career-site-posting-index",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

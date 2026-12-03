@@ -1,0 +1,26 @@
+id: htf-meta-ad-change-review
+name: Meta Ad Library Change Review | HTF Agentic
+description: Compare two dated Meta Ad Library samples and review changes with
+  source evidence. Product and pricing
+  https://apify.com/apifmcpfactory/meta-ad-change-review | HTF guide
+  https://howthtechnologyfactory.pro/products/meta-ad-change-review.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: web-automation
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/meta-ad-change-review",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token
