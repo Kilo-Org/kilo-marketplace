@@ -1,0 +1,18 @@
+id: pincushion
+name: Pincushion
+description: Clients and teammates pin feedback on your live app. Your coding agent reads each pin over MCP (selector, screenshot, DOM, thread) and ships the fix.
+author: Pincushion
+url: https://github.com/jcooley8/pincushion-plugin
+category: development
+prerequisites:
+  - Node.js 22.22+ or 24
+  - A free Pincushion account for claiming and resolving pins (reading pins in the repo's .feedback folder works before sign-in)
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "pincushion-mcp@latest"]
+      }
