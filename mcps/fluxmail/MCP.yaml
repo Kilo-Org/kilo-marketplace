@@ -1,0 +1,16 @@
+id: fluxmail
+name: Fluxmail
+description: Search, read, draft, send and organize email across Gmail, Google Workspace, Outlook, Microsoft 365 and IMAP mailboxes, with the mailboxes and permissions you choose.
+author: Fluxmail
+url: https://fluxmail.ai/docs/cloud/mcp
+category: productivity
+prerequisites:
+  - Fluxmail Cloud account (https://cloud.fluxmail.ai)
+  - MCP client with OAuth support
+content:
+  - name: Fluxmail Cloud (hosted, OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://cloud.fluxmail.ai/mcp"
+      }
