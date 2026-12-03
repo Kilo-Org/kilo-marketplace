@@ -1,0 +1,13 @@
+id: aient-advisories
+name: Aient Security Advisories
+description: Look up public security advisories by dependency and version or by CVE and advisory ID. No authentication required.
+author: Aient
+url: https://aient.ai/api/v1/advisories/attribution.html
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://aient.ai/mcp/advisories"
+      }
