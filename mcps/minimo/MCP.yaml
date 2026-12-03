@@ -1,0 +1,30 @@
+id: minimo
+name: Minimo
+description: Runs email, WhatsApp and SMS campaigns, automations, contacts and the shared inbox of a Minimo workspace
+  through Minimo's official hosted MCP endpoint.
+author: Minimo
+url: https://github.com/thebareminimo/minimo-mcp
+category: business
+prerequisites:
+  - Minimo account (free sign-up on first authorization)
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.minimo.it/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.minimo.it/mcp",
+        "headers": {
+          "Authorization": "Bearer {{MINIMO_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Minimo API Key (mcp:invoke permission)
+    key: MINIMO_API_KEY
+    placeholder: mn-your_minimo_api_key
+    optional: true
