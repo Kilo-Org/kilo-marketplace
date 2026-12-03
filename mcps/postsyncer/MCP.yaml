@@ -1,0 +1,32 @@
+id: postsyncer
+name: PostSyncer
+description: Official PostSyncer MCP server for social media scheduling. Writes, schedules and publishes posts in your
+  brand voice to 14 networks (X, Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest,
+  Telegram, Google Business Profile, Slack and Discord), answers comments and Google reviews, and reads post and account
+  analytics.
+author: PostSyncer
+url: https://github.com/PostSyncer/claude-plugin
+category: productivity
+prerequisites:
+  - PostSyncer account (free plan available) with at least one social media account connected
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://postsyncer.com/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://postsyncer.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{POSTSYNCER_API_KEY}}"
+        }
+      }
+parameters:
+  - name: PostSyncer API Key
+    key: POSTSYNCER_API_KEY
+    placeholder: your_postsyncer_api_key
+    optional: true
