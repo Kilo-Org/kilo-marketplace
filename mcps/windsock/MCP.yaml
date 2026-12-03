@@ -1,0 +1,16 @@
+id: windsock
+name: Windsock
+description: Aircraft market values, comparables, FAA registry and records, airworthiness directives, STCs, flight
+  activity, cost of ownership and market research for general aviation aircraft, from a US tail number.
+author: Windsock
+url: https://github.com/team-windsock/windsock-mcp
+category: business
+prerequisites:
+  - A free Windsock account (created during OAuth sign-in); some tools need Windsock Pro
+content:
+  - name: Remote (Streamable HTTP, OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://windsock.ai/mcp"
+      }
