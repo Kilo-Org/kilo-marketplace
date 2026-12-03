@@ -1,0 +1,13 @@
+id: traceroot-docs
+name: traceroot docs
+description: Searches the traceroot documentation (setup guides, SDK and CLI reference, API reference) through traceroot's public hosted MCP endpoint. Docs only, no credentials required.
+author: traceroot
+url: https://github.com/traceroot-ai/traceroot
+category: observability
+content:
+  - name: traceroot hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://traceroot.ai/docs/mcp"
+      }
