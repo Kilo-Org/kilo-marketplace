@@ -1,0 +1,15 @@
+id: simple-photo-gallery
+name: "Simple Photo Gallery"
+description: "Organize photos and videos into galleries and publish reviewed photo stories. Sign in with OAuth when prompted."
+author: "Simple Photo Gallery"
+url: https://github.com/SimplePhotoGallery/mcp-plugin
+category: productivity
+prerequisites:
+  - Simple Photo Gallery account
+content:
+  - name: Hosted MCP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.simple.photo/api/mcp"
+      }

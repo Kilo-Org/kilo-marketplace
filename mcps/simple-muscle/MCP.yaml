@@ -1,0 +1,15 @@
+id: simple-muscle
+name: "Simple Muscle"
+description: "Create strength plans and use logged workouts to adapt your training. Sign in with OAuth when prompted."
+author: "Simple Muscle"
+url: https://github.com/SimpleMuscle/simplemuscle-claude-plugin
+category: productivity
+prerequisites:
+  - Simple Muscle account
+content:
+  - name: Hosted MCP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.simplemuscle.ai/mcp"
+      }

@@ -1,0 +1,15 @@
+id: simplelisten
+name: "SimpleListen"
+description: "Turn articles, notes, and AI answers into episodes in a personal podcast feed. Sign in with OAuth when prompted."
+author: "SimpleListen"
+url: https://github.com/CreafexLab/simplelisten-mcp-plugin
+category: productivity
+prerequisites:
+  - SimpleListen account
+content:
+  - name: Hosted MCP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://simplelisten.com/mcp"
+      }

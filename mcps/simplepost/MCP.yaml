@@ -1,0 +1,15 @@
+id: simplepost
+name: "SimplePost"
+description: "Preview, draft, and schedule posts across connected social accounts. Sign in with OAuth when prompted."
+author: "SimplePost"
+url: https://github.com/simple-post/core
+category: productivity
+prerequisites:
+  - SimplePost account
+content:
+  - name: Hosted MCP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.simplepost.social/mcp"
+      }
