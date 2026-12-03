@@ -7,7 +7,7 @@ category: business
 prerequisites:
   - An OutreachGenie account and workspace; MCP is available on Free, Pro, and Agency, with tool-specific plan, role, and scope limits.
   - Sign in through OAuth and review the requested scopes and workspace before approving the connection. Keep tool-use confirmations enabled.
-  - Setup and permissions guide at https://www.outreachgenie.ai/linkedin-mcp?utm_source=kilo_marketplace&utm_medium=mcp_directory&utm_campaign=mcp_distribution
+  - Setup and permissions guide at https://www.outreachgenie.ai/linkedin-mcp?utm_source=kilo-marketplace&utm_medium=mcp_directory&utm_campaign=mcp_distribution
 content:
   - name: Remote Server (OAuth)
     content: |
