@@ -1,0 +1,17 @@
+id: blackvault-commander
+name: BlackVault Remote Commander
+description: Connect an AI coding session to Windows computers explicitly paired to your Commander account. Inspect device status and, with authorization, work with files, the terminal, and the desktop.
+author: Liquidity Labs Studio
+url: https://github.com/theliquidationlab/blackvault-commander-mcp
+category: development
+prerequisites:
+  - A BlackVault Commander account and a Windows computer paired to that account
+  - Sign in through client-side OAuth; no API token or credentials belong in project configuration
+  - Start by checking device status; file writes, terminal commands, and desktop actions can change the device
+content:
+  - name: Hosted Streamable HTTP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://commander.liquiditylabsstudio.com/mcp"
+      }
