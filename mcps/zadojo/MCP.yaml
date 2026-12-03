@@ -7,7 +7,7 @@ category: search
 prerequisites:
   - A zaDojo account (free plan, no card; sign up at https://app.zadojo.com/sign-up)
   - Access to the Google Search Console property or Google Analytics 4 property you want to read
-  - A paid zaDojo plan for keyword, SERP, backlink, rank tracking and AI visibility data (100 trial credits included)
+  - Optional: a paid zaDojo plan for keyword, SERP, backlink, rank tracking and AI visibility data (Search Console and GA4 tools work on the Free plan)
 content:
   - name: zaDojo remote server
     content: |
