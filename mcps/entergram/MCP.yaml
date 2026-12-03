@@ -3,7 +3,7 @@ name: Entergram Telegram MCP
 description: Telegram CRM MCP for teams that run multiple personal Telegram accounts. One OAuth connection covers every Telegram account on your Entergram seat, so the agent can search and read chats, send messages to existing chats, create and update tickets, assign chats and update CRM fields, and analyze response times. Hosted server, no local installation required. Listed in the official MCP Registry as com.entergram/telegram-mcp.
 author: Entergram
 url: https://www.entergram.com/telegram-mcp
-category: communication
+category: business
 prerequisites:
   - An Entergram workspace (3-day trial at https://www.entergram.com)
   - At least one Telegram account connected to your Entergram seat
