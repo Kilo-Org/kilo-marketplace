@@ -1,0 +1,11 @@
+id: giky-api
+name: Giky API
+description: Browse image, video, music, and voice model schemas from https://gikyapi.com/ to choose a model and prepare structured inputs. Model discovery is public. Generation requires a Giky API key and may incur credit charges.
+author: Giky API
+url: https://github.com/shisan12323/giky-api-mcp
+category: development
+content: |
+  {
+    "type": "streamable-http",
+    "url": "https://gikyapi.com/mcp"
+  }
