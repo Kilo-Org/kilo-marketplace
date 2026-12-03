@@ -1,0 +1,13 @@
+id: mented
+name: Mented
+description: Checks whether a website is ready for AI agents and AI search (robots.txt rules for AI crawlers, sitemap, llms.txt, HTTPS, schema.org, pages that need JavaScript) and returns a score out of 100 with every fix to make; read-only, no account or API key.
+author: Mented
+url: https://app.trymented.com/mcp
+category: web-automation
+content:
+  - name: Mented hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.trymented.com/mcp"
+      }
