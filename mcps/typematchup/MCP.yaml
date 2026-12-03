@@ -1,0 +1,13 @@
+id: typematchup
+name: TypeMatchup
+description: Look up Pokémon and calculate attack multipliers, weaknesses, and resistances against single or dual types.
+author: lincyang720
+url: https://github.com/lincyang720/type-chart-calculator
+category: search
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.typematchup.org/api/mcp"
+      }
