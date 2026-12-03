@@ -1,0 +1,17 @@
+id: outreachgenie
+name: OutreachGenie
+description: Review saved prospects, lists, outreach flows, and campaign records in an OutreachGenie workspace through a hosted OAuth MCP connection. Writes and activation require additional scopes and roles; this is not a direct LinkedIn API.
+author: OutreachGenie
+url: https://github.com/Outreachgenie/outreachgenie-linkedin-mcp
+category: business
+prerequisites:
+  - An OutreachGenie account and workspace; MCP is available on Free, Pro, and Agency, with tool-specific plan, role, and scope limits.
+  - Sign in through OAuth and review the requested scopes and workspace before approving the connection. Keep tool-use confirmations enabled.
+  - Setup and permissions guide at https://www.outreachgenie.ai/linkedin-mcp?utm_source=kilo-marketplace&utm_medium=mcp_directory&utm_campaign=mcp_distribution
+content:
+  - name: Remote Server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.outreachgenie.ai/mcp"
+      }
