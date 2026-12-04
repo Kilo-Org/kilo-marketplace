@@ -1,8 +1,8 @@
 id: apidly-mcp
-name: Apidly Cloud MCP
-description: Lets an assistant price, launch and manage Apidly Cloud GPU servers and endpoints. Read-only by default; writes need --allow-writes and a per-launch price cap.
-author: Apidly Cloud
-url: https://github.com/idimetrix/apidly-tools/tree/main/mcp
+name: Apidly MCP
+description: Lets an assistant price, launch and manage Apidly GPU servers and endpoints. Read-only by default; writes need --allow-writes and a per-launch price cap.
+author: Apidly
+url: https://github.com/apidly-ltd/apidly-mcp
 category: cloud
 prerequisites:
   - Node.js 18 or newer
