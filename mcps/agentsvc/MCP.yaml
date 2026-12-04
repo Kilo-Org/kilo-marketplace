@@ -1,0 +1,24 @@
+id: agentsvc
+name: agentsvc.io
+description: >-
+  Pay-per-call API marketplace for AI agents with 133 services, including web pages to Markdown, real-browser screenshots, PDF text and OCR,
+  sanctions and EU VAT checks, email verification and speech to text. No account or API key; failed calls are never charged.
+author: agentsvc.io
+url: https://github.com/agentsvc/agentsvc
+category: web-automation
+prerequisites:
+  - "Pay per call: an MCP client that can pay x402 in USDC (Base, Solana, Polygon or Arbitrum), or the OAuth option with prepaid credit"
+  - "Free start credit ($0.10) without a wallet: https://agentsvc.io/start"
+content:
+  - name: Remote (x402, no account)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agentsvc.io/mcp"
+      }
+  - name: Remote OAuth (prepaid credit)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agentsvc.io/mcp/credit"
+      }
