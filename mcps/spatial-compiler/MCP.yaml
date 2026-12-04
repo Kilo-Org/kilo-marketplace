@@ -1,0 +1,40 @@
+id: spatial-compiler
+name: Spatial Compiler
+description: Your agent gets fully simulated, engine-ready 3D in seconds, from one call. Compiles a .spc.toml spec into assets for Godot, three.js, Unity, and Unreal, including games, robotics, and ecommerce.
+author: Applied Manifold
+url: https://github.com/applied-manifold/mcp-npm
+category: development
+prerequisites:
+  - Applied Manifold account (Get Free API Key at https://console.appliedmanifold.com)
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://spatialcompiler.dev/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://spatialcompiler.dev/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SPATIAL_API_KEY}}"
+        }
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@applied-manifold/spatial-compiler"],
+        "env": {
+          "SPATIAL_API_KEY": "{{SPATIAL_API_KEY}}"
+        }
+      }
+parameters:
+  - name: API Key
+    key: SPATIAL_API_KEY
+    placeholder: your_spatial_api_key
+    optional: true
