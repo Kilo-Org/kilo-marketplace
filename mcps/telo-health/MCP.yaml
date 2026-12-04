@@ -1,0 +1,16 @@
+id: telo-health
+name: Telo Health by BlynkAI
+description: Connects a compatible assistant to Apple Health sleep, activity, and workouts synced to Telo, as well as Telo readiness scores and health log entries.
+author: BlynkAI
+url: https://telo.blynkai.app/apple-health-mcp/
+category: data
+prerequisites:
+  - Telo on iPhone with Apple Health permissions for the records you want to sync
+  - A Telo pairing code from Settings > AI Assistant Access
+content:
+  - name: Hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.incubator.blynkai.app/v1/health/mcp"
+      }
