@@ -1,0 +1,16 @@
+id: wattyenergie
+name: WattyEnergie
+description: >-
+  Compare Dutch household energy contracts, calculate all-in costs, and retrieve
+  published energy data through WattyEnergie's hosted MCP service. Supplier
+  referrals are disclosed; users choose and sign contracts themselves.
+author: WattyEnergie
+url: https://github.com/BRDEV1990/wattyenergie-mcp
+category: business
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.wattyenergie.nl/mcp"
+      }
