@@ -1,0 +1,13 @@
+id: eu-bess-grid-mcp
+name: EU C&I BESS Grid Compliance & Datasheet Reference
+description: Read-only MCP server for European commercial & industrial battery energy storage (30 kW to 5 MWh) covering Germany VDE-AR-N 4105/4110 thresholds, DACH/DK rules, EU CN 2026/ADR codes, 36 commercial OEM specs, and inverter-battery pairing checks.
+author: Linker Technology GmbH
+url: https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp
+category: data
+content:
+  - name: Remote MCP - Streamable HTTP (Zero Auth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://eu-bess-grid-mcp.srchesterjohn.workers.dev/mcp"
+      }
