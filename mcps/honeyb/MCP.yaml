@@ -1,0 +1,22 @@
+id: honeyb
+name: Honeyb
+description: Turn any AI agent into an SEO and AI visibility expert. See what ChatGPT, Gemini, Claude and 9 more AI engines say about a brand and which sources they cite, plus Google rankings, SERP, keyword volume and difficulty, and backlinks. 16 tools on one API key.
+author: Honeyb-AI
+url: https://github.com/Honeyb-AI/honeyb-mcp
+category: search
+prerequisites:
+  - A Honeyb API key (self-serve at https://app.honeyb.ai/auth/developer)
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://platform.honeyb.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{HONEYB_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Honeyb API Key
+    key: HONEYB_API_KEY
+    placeholder: hb_live_...
