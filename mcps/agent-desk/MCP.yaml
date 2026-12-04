@@ -1,0 +1,21 @@
+id: agent-desk
+name: Agent Desk
+description: Checks U.S. insurance lead contact scenarios for consent, do-not-call status, and state calling hours, with cited results for manual calls, autodialed calls, and texts.
+author: Yellow Stake
+url: https://github.com/yellowstake/agent-desk
+category: business
+content:
+  - name: Hosted Agent Desk server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://yellowstake.com/mcp"
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@yellowstake/agent-desk"]
+      }
