@@ -1,0 +1,16 @@
+id: emisar
+name: Emisar
+description: Gives AI assistants scoped infrastructure tools through self-hosted runners, with policy checks, approval gates, and an audit trail.
+author: AndrewDryga
+url: https://github.com/AndrewDryga/emisar
+category: development
+prerequisites:
+  - Emisar account
+  - A configured Emisar runner for infrastructure operations
+content:
+  - name: Remote MCP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://emisar.dev/api/mcp/rpc"
+      }
