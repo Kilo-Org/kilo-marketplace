@@ -1,0 +1,15 @@
+id: weeny-cloud
+name: Weeny Cloud
+description: Deploy and manage apps on a persistent Linux server and share them with an HTTPS link.
+author: Weeny Cloud
+url: https://weeny.cloud/connect
+category: development
+prerequisites:
+  - Weeny Cloud account
+content:
+  - name: Weeny Cloud hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://weeny.cloud/mcp"
+      }
