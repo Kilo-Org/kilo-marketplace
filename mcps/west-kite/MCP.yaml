@@ -1,0 +1,15 @@
+id: west-kite
+name: West Kite
+description: The data API for the physical world. Search, read, filter and export US land, buildings and ownership, energy, transport, environmental risks and economic activity from over 13,000 sources, with every fact traceable to its original source.
+author: West Kite
+url: https://github.com/west-kite-org/west-kite-mcp
+category: data
+prerequisites:
+  - A free West Kite account (sign in with OAuth when prompted; no API key or card)
+content:
+  - name: Remote (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.westkite.com/mcp"
+      }
