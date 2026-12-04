@@ -1,0 +1,29 @@
+id: jiaoren
+name: Jiaoren (TaskPing)
+description: Send task results or approval questions to the user's WeChat, and wait for the human's answer before the agent continues.
+author: lingxiao10
+url: https://github.com/lingxiao10/jiaoren
+category: productivity
+prerequisites:
+  - Free API key from https://jiaoren.xfeixie.com/app
+content:
+  - name: Remote Server (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://jiaoren.xfeixie.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{JIAOREN_API_KEY}}"
+        }
+      }
+  - name: Remote Server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://jiaoren.xfeixie.com/mcp"
+      }
+parameters:
+  - name: TaskPing API Key
+    key: JIAOREN_API_KEY
+    placeholder: jr_your_key
+    optional: true
