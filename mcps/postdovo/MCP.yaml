@@ -1,0 +1,16 @@
+id: postdovo
+name: PostDovo
+description: Connects agents to PostDovo's hosted MCP service for planning, drafting, scheduling and publishing social media posts on the accounts connected in PostDovo (Instagram, LinkedIn, X, TikTok and more), with images, videos and carousels.
+author: PostDovo
+url: https://postdovo.com/agents/
+category: productivity
+prerequisites:
+  - PostDovo account (sign-up is free)
+  - Social accounts connected in PostDovo
+content:
+  - name: PostDovo hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.postdovo.com/mcp"
+      }
