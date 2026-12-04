@@ -1,0 +1,29 @@
+id: dino-markets
+name: dino.markets
+description: "Sports odds from sportsbooks and prediction markets as MCP tools: list leagues and games, then get each book's moneyline, spread, total and player prices side by side."
+author: dino.markets
+url: https://github.com/dino-markets/dino-markets-mcp
+category: data
+prerequisites:
+  - "dino.markets account, created at https://dino.markets (free plan)"
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.dino.markets/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.dino.markets/mcp",
+        "headers": {
+          "Authorization": "Bearer {{DINO_API_KEY}}"
+        }
+      }
+parameters:
+  - name: dino.markets API Key
+    key: DINO_API_KEY
+    placeholder: your_dino_api_key
+    optional: true
