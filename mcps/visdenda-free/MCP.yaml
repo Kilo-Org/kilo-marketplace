@@ -1,0 +1,21 @@
+id: visdenda-free
+name: Visdenda Free
+description: anonymous SEO MCP (remote Streamable HTTP, no auth) + stdio bridge via npx @visdenda/mcp-free-bridge
+author: Visdenda
+url: https://github.com/Visdenda/mcp-free-bridge
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://visdenda.com/v1/mcp/free"
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@visdenda/mcp-free-bridge"]
+      }
