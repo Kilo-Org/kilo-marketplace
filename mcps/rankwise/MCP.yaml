@@ -1,0 +1,33 @@
+id: rankwise
+name: Rankwise
+description: Rank on Google and get cited by ChatGPT, from your chat. Reads Google Search Console data, researches
+  keywords, plans and writes sourced articles, publishes them to WordPress, Shopify, Webflow, Wix, Ghost, Notion or
+  Framer, and tracks whether ChatGPT, Perplexity, Claude and Gemini cite your site.
+author: Rankwise
+url: https://github.com/0xrome/rankwise-plugin
+category: business
+prerequisites:
+  - Rankwise account for workspace tools (free checks work without an account)
+content:
+  - name: Remote (OAuth)
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tryrankwise.com/api/mcp"
+      }
+  - name: Remote (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tryrankwise.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{RANKWISE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Rankwise API Key
+    key: RANKWISE_API_KEY
+    placeholder: rw_live_your_key
+    optional: true
