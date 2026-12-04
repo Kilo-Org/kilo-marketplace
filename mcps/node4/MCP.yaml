@@ -1,0 +1,16 @@
+id: node4
+name: Node4
+description: Read your Node4 proxies, connection limits, bandwidth, renewals and invoices, and get proxy connection strings with country, city and session targeting. Read-only unless you allow changes when you sign in; with changes allowed it manages allowed IPs and proxy logins and opens support tickets.
+author: Node4
+url: https://github.com/Node4-io/node4-mcp
+category: web-automation
+prerequisites:
+  - Node4 account with a verified email address (free accounts can connect)
+  - MCP client with OAuth support
+content:
+  - name: Node4 hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://node4.io/mcp"
+      }
