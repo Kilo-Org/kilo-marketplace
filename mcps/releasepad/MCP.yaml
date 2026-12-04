@@ -1,0 +1,16 @@
+id: releasepad
+name: ReleasePad
+description: Draft, publish, schedule and analyze ReleasePad changelog and release notes posts from any MCP client. Lists products, searches and reads posts, creates and edits posts and categories, uploads images and reads post and changelog view analytics.
+author: ReleasePad
+url: https://www.releasepad.io/features/mcp-server/
+category: productivity
+prerequisites:
+  - ReleasePad account on the Pro plan
+  - MCP client with OAuth support
+content:
+  - name: ReleasePad hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://pro.releasepad.io/mcp"
+      }
