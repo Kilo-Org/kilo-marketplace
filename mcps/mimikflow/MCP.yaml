@@ -1,0 +1,17 @@
+id: mimikflow
+name: MimikFlow
+description: Official MimikFlow hosted MCP server for working hot sales leads from your agent, including buying signals,
+  multichannel follow-up on LinkedIn, email and WhatsApp, who to call first, replies to approve and booked meetings.
+author: MimikFlow
+url: https://github.com/mohamedalani/mimikflow-mcp
+category: business
+prerequisites:
+  - MimikFlow account (14-day free trial, then paid plan)
+  - MCP client with OAuth support
+content:
+  - name: MimikFlow hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mimikflow.com/api/mcp"
+      }
