@@ -1,0 +1,13 @@
+id: valuedge-stock-analysis
+name: Stock Analysis by ValuEdge
+description: Look up stock symbols and listing exchanges, then research company fundamentals, valuation estimates, technical indicators, and comparisons. Public ticker lookup is rate-limited; research tools can require ValuEdge sign-in and are subject to plan allowances.
+author: ValuEdge
+url: https://valuedge.app/connect/stock-analysis-mcp
+category: business
+content:
+  - name: ValuEdge hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://valuedge.app/mcp/stock-analysis"
+      }
