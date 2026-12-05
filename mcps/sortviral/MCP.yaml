@@ -1,0 +1,18 @@
+id: sortviral
+name: SortViral
+description: Find any TikTok, Instagram or YouTube creator's viral outliers and winning formats from your AI. Requires
+  the free SortViral Chrome extension (sortviral.com). Runs in your own Chrome, signed in as you. Read-only.
+author: PostOnce
+url: https://github.com/postoncehq/sortviral-skills
+category: web-automation
+prerequisites:
+  - Chrome open with the free SortViral extension (https://sortviral.com/ai/)
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 18+
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "sortviral-mcp"]
+      }
