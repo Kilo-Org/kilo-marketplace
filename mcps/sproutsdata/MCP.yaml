@@ -1,0 +1,28 @@
+id: sproutsdata
+name: SproutsData
+description: Business data for AI agents. Search companies and people in plain English, find look-alike companies, look up full records, map relationships and org charts, and run multi-step research.
+author: SproutsData
+url: https://dashboard.sproutsdata.ai/docs/mcp
+category: search
+prerequisites:
+  - A free SproutsData account (https://dashboard.sproutsdata.ai/signup); usage is billed in prepaid credits
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sproutsdata.ai"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sproutsdata.ai",
+        "headers": {
+          "X-API-Key": "{{SPROUTS_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: SproutsData API key
+        key: SPROUTS_API_KEY
+        placeholder: sk_dsp_live_...
