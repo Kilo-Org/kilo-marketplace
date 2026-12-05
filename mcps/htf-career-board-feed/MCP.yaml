@@ -1,0 +1,26 @@
+id: htf-career-board-feed
+name: Career Board Feed | HTF Agentic
+description: Combine named Greenhouse, Lever and Ashby boards into one feed with
+  per-board coverage. Product and pricing
+  https://apify.com/apifmcpfactory/career-board-feed | HTF guide
+  https://howthtechnologyfactory.pro/products/career-board-feed.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: search
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/career-board-feed",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token
