@@ -1,0 +1,16 @@
+id: judaica-finder
+name: Judaica Finder
+description: Searches Judaica and Jewish gifts on AliExpress with prices in the delivery country's currency and labels
+  for what a listing cannot prove (a mezuzah listing is the case only, gold usually means plating, "925" and "made in
+  Israel" are the seller's claims), and searches and returns the site's buying guides. Read-only, no account or API
+  key. Listing links are affiliate links.
+author: skazi1976
+url: https://github.com/skazi1976/judaica-finder
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://judaicafinder.com/mcp"
+      }
