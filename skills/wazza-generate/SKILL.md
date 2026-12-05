@@ -15,7 +15,7 @@ metadata:
     path: skills/wazza-generate
     license_path: LICENSE
     ref: main
-    commit: 8640ed4158e633b9ab8c7803d15db3f1b3ac500e
+    commit: 898891fbd9948a79adbc3a83c6c836de8940206b
 ---
 
 # wazza-generate
@@ -27,7 +27,7 @@ is always the truth, and its prices are this workspace's own.
 ## Connection
 
 Use the Wazza MCP server (tools `list_models`, `estimate_run`, `start_run`, `get_run`,
-`upload_file`, `complete_upload`). The Wazza plugin for Claude Code connects it; other clients add
+`upload_file`, `complete_upload`). In Kilo, install the Wazza MCP server from the marketplace; other clients add
 `https://api-pro.wazza.ai/v1/mcp` to their MCP config. Without MCP, use the REST API at
 `https://api-pro.wazza.ai/v1` with `Authorization: Bearer $WZ_KEY` (`GET /v1/models`,
 `POST /v1/models/{model}/estimate`, `POST /v1/runs` with `model`, `GET /v1/runs/{id}`). Never

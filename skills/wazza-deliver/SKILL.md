@@ -15,7 +15,7 @@ metadata:
     path: skills/wazza-deliver
     license_path: LICENSE
     ref: main
-    commit: 8640ed4158e633b9ab8c7803d15db3f1b3ac500e
+    commit: 898891fbd9948a79adbc3a83c6c836de8940206b
 ---
 
 # wazza-deliver
@@ -27,7 +27,7 @@ correct colour tags; the `deliver` workflow does measure, upscale, conform and c
 ## Connection
 
 Use the Wazza MCP server (tools `list_tools`, `list_workflows`, `estimate_run`, `start_run`,
-`get_run`, `upload_file`, `complete_upload`). The Wazza plugin for Claude Code connects it; other
+`get_run`, `upload_file`, `complete_upload`). In Kilo, install the Wazza MCP server from the marketplace; other
 clients add `https://api-pro.wazza.ai/v1/mcp` to their MCP config. Without MCP, use the REST API at
 `https://api-pro.wazza.ai/v1` with `Authorization: Bearer $WZ_KEY`. Never print, write or ask for
 a key in the conversation or in a file.

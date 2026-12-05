@@ -15,7 +15,7 @@ metadata:
     path: skills/wazza-check
     license_path: LICENSE
     ref: main
-    commit: 8640ed4158e633b9ab8c7803d15db3f1b3ac500e
+    commit: 898891fbd9948a79adbc3a83c6c836de8940206b
 ---
 
 # wazza-check
@@ -29,15 +29,10 @@ It changes nothing and produces no file. It only measures.
 ## Setup
 
 Use the Wazza MCP server if it is connected (tools `list_tools`, `estimate_run`, `start_run`,
-`get_run`, `upload_file`, `complete_upload`). If it is not, tell the user to add it once:
-
-```sh
-claude mcp add --transport http wazza https://api-pro.wazza.ai/v1/mcp
-```
-
-The first call opens a Wazza sign-in, where the user picks the workspace, Test or Live, and a
-monthly spend cap. For Cursor, Codex and other clients, give them the server URL
-`https://api-pro.wazza.ai/v1/mcp` in that client's own MCP config.
+`get_run`, `upload_file`, `complete_upload`). If it is not, tell the user to install the Wazza MCP server from the Kilo
+marketplace, or to add the server URL `https://api-pro.wazza.ai/v1/mcp` to their client's MCP
+config. The first call opens a Wazza sign-in, where the user picks the workspace, Test or Live,
+and a monthly spend cap.
 
 Without MCP, call the REST API at `https://api-pro.wazza.ai/v1` with
 `Authorization: Bearer $WZ_KEY` (same operations: `POST /v1/files`,
@@ -82,4 +77,4 @@ a real render. Say so if the user has only a test key.
 
 - Do not claim a video passes from looking at frames. Only the report says it passes.
 - Do not hide advisory findings or rules that were not run.
-- Do not use this to change a file: it changes nothing. Finishing is `wazza-finish`.
+- Do not use this to change a file: it changes nothing. To conform or master a file to a spec, use `wazza-deliver`.
