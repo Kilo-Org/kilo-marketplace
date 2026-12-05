@@ -1,0 +1,17 @@
+id: naildupe
+name: NailDupe
+description: Finds nail products on AliExpress (gel polish by colour, cat eye and builder gel, chrome powders,
+  rhinestones, stickers, charms, press-on nail sets, lamps and kits) with prices in the delivery country's currency
+  and labels for what a listing needs or cannot prove (gel needs a UV/LED lamp, cat eye needs a magnet, HEMA-free is the
+  seller's claim), and searches and returns the site's nail guides. Read-only, no account or API key. Listing links
+  are affiliate links.
+author: skazi1976
+url: https://github.com/skazi1976/naildupe
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://naildupe.com/mcp"
+      }
