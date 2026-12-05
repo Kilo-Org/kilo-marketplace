@@ -1,0 +1,15 @@
+id: while
+name: while.sh
+description: "while is the platform that puts everyone's AI, ChatGPT, Claude, Copilot or Mistral, to work for the whole company. Over MCP, your agent reads the company's software with each person's permissions, deploys apps and their databases on while's hosting, behind your company sign-in, and works under your rules. Built and hosted in France by Nextmap."
+author: Nextmap
+url: https://github.com/while-sh/while
+category: development
+prerequisites:
+  - MCP client with OAuth support
+content:
+  - name: while.sh hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.while.sh/mcp"
+      }
