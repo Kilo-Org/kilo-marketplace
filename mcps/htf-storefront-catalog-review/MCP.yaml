@@ -1,0 +1,26 @@
+id: htf-storefront-catalog-review
+name: Storefront Catalog Review | HTF Agentic
+description: Review public Shopify and WooCommerce prices and availability with
+  source and currency. Product and pricing
+  https://apify.com/apifmcpfactory/storefront-catalog-review | HTF guide
+  https://howthtechnologyfactory.pro/products/storefront-catalog-review.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: search
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/storefront-catalog-review",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token

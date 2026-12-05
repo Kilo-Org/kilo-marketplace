@@ -1,0 +1,26 @@
+id: htf-sheet-keyed-reconciliation
+name: Google Sheets Keyed Reconciliation | HTF Agentic
+description: Preview Google Sheets changes by SKU, verify approved writes, and
+  export the review. Product and pricing
+  https://apify.com/apifmcpfactory/sheet-keyed-reconciliation | HTF guide
+  https://howthtechnologyfactory.pro/products/sheet-keyed-reconciliation.html
+author: Howth Technology Factory
+url: https://github.com/apifymcpfactory-droid/mcp-factory-servers
+category: productivity
+prerequisites:
+  - An Apify account with access to this Actor
+  - An Apify API token from your own account
+content:
+  - name: Apify Streamable HTTP
+    content: >
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com?tools=apifmcpfactory/sheet-keyed-reconciliation",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Apify API token
+    key: APIFY_TOKEN
+    placeholder: your_apify_api_token
