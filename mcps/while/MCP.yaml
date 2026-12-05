@@ -1,6 +1,6 @@
 id: while
 name: while.sh
-description: "Deploys and hosts the tools you build with your AI agent, and you choose who to share them with: your team, a client or a supplier with a link and a password, or everyone. Each tool has its PostgreSQL database backed up every day, storage and scheduled jobs. Hosted in France. No account needed to try it."
+description: "while is the platform that puts everyone's AI, ChatGPT, Claude, Copilot or Mistral, to work for the whole company. Over MCP, your agent reads the company's software with each person's permissions, deploys apps and their databases on while's hosting, behind your company sign-in, and works under your rules. Built and hosted in France by Nextmap."
 author: Nextmap
 url: https://github.com/while-sh/while
 category: development
