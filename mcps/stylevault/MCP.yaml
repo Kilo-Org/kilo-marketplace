@@ -1,0 +1,15 @@
+id: stylevault
+name: StyleVault
+description: Finds human hair wigs on AliExpress with starting prices in the delivery country's currency, and
+  searches and returns wig and hair loss guides in six languages. Read-only, no account or API key. Listing links are
+  affiliate links.
+author: skazi1976
+url: https://github.com/skazi1976/stylevault-plugin
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://stylevaultdeals.com/mcp"
+      }
