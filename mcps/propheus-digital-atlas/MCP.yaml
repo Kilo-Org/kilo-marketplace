@@ -1,0 +1,33 @@
+id: propheus-digital-atlas
+name: Propheus Digital Atlas
+description: >-
+  Real-world US location intelligence across 20 tools covering demographics,
+  household spending, livability scores, H3-9 spatial economics, places,
+  drive/walk trade areas, lookalike area similarity, and site scorecards across
+  all 50 states.
+author: Propheus
+url: https://github.com/Propheus/digital-atlas
+category: data
+prerequisites:
+  - Free Propheus account via OAuth 2.1 sign-in or optional Bearer API key from https://propheus.com/account/keys (1,000 free trial credits)
+content:
+  - name: Hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.propheus.com/mcp"
+      }
+  - name: Hosted API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.propheus.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{PROPHEUS_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Propheus API Key
+    key: PROPHEUS_API_KEY
+    placeholder: dam_your_api_key_here
+    optional: true
