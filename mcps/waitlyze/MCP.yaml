@@ -1,0 +1,18 @@
+id: waitlyze
+name: Waitlyze
+description: >-
+  Create and manage product waitlists, referrals, subscribers, and launch analytics
+  through Waitlyze's hosted MCP server.
+author: FALAK097
+url: https://github.com/FALAK097/waitlyze
+category: business
+prerequisites:
+  - Waitlyze account
+  - MCP client with OAuth support
+content:
+  - name: Waitlyze hosted MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://waitlyze.com/mcp"
+      }
