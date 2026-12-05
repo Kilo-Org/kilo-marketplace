@@ -1,0 +1,13 @@
+id: nene-video-mcp
+name: NENE Video MCP
+description: Generate AI videos (Kling 4.0, Seedance 2.5, MiniMax H3, Gemini Omni 1.2), free preview images (3/hr per IP), and 60fps motion graphics storyboards & HTML/CSS/JS snippets inside Kilo without an API key.
+author: NENE Video
+url: https://github.com/tengbot/nene-video-mcp
+category: development
+content:
+  - name: Remote Streamable HTTP (No API Key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.nene.video/mcp"
+      }
