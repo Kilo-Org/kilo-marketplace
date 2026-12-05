@@ -1,0 +1,26 @@
+id: craftcamp-web-intel
+name: CraftCamp Web Intelligence MCP
+description: Ten hosted pure-HTTP web intelligence MCP servers on Apify ($0 Actor start fee, pay per result only, $5/mo free Apify credit): multi-ATS job boards (Greenhouse/Lever/Ashby/Workable), B2B domain contacts & DNS MX/SPF/DMARC hygiene, Shopify store & 130+ app detector, llms.txt & AI crawler SEO/GEO auditor, iOS/Google Play reviews & charts, Google News/RSS/Markdown, Polymarket/Kalshi odds & orderbooks, SEC EDGAR 10-K/XBRL/Form 4, Substack/Apple Podcasts, and Chrome/VS Code/WP extensions.
+author: CraftCamp1
+url: https://github.com/CraftCamp1/apify-mcp-servers
+category: web-automation
+content:
+  - name: Remote Streamable HTTP (OAuth 2.1 - All 10 Servers)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com/?tools=salmon_chaparral/ats-career-jobs-mcp,salmon_chaparral/domain-contact-tech-enricher,salmon_chaparral/shopify-store-intel,salmon_chaparral/seo-llms-auditor,salmon_chaparral/mobile-app-store-intel,salmon_chaparral/news-rss-article-mcp,salmon_chaparral/prediction-markets-mcp,salmon_chaparral/sec-edgar-filings-mcp,salmon_chaparral/substack-podcast-intel,salmon_chaparral/extension-plugin-intel"
+      }
+  - name: Remote Streamable HTTP (Bearer Token - All 10 Servers)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.apify.com/?tools=salmon_chaparral/ats-career-jobs-mcp,salmon_chaparral/domain-contact-tech-enricher,salmon_chaparral/shopify-store-intel,salmon_chaparral/seo-llms-auditor,salmon_chaparral/mobile-app-store-intel,salmon_chaparral/news-rss-article-mcp,salmon_chaparral/prediction-markets-mcp,salmon_chaparral/sec-edgar-filings-mcp,salmon_chaparral/substack-podcast-intel,salmon_chaparral/extension-plugin-intel",
+        "headers": {
+          "Authorization": "Bearer {{APIFY_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: Apify API Token
+        key: APIFY_TOKEN
+        placeholder: your_apify_api_token
