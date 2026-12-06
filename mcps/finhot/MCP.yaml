@@ -1,0 +1,13 @@
+id: finhot
+name: FinHot
+description: Read-only financial hot topics MCP server with bilingual Chinese and English market-moving news, daily and weekly briefs, topic archives, and source links across major Chinese finance platforms.
+author: wangdada8208
+url: https://github.com/wangdada8208/finhot-mcp
+category: data
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://finhot.wangdada8208.xyz/api/mcp"
+      }
