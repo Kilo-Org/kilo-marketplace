@@ -1,0 +1,13 @@
+id: rytify
+name: rytify
+description: Verified facts with source, verbatim quote, date and trust level on companies (LEI, headquarters, legal form), universities, animal species, human genes, airports, countries and official codes. Answers "ambiguous" or "not_found" instead of guessing. Free remote server, no API key.
+author: rytify
+url: https://github.com/RYTIFY-ai/rytify-examples
+category: search
+content:
+  - name: rytify remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://rytify.com/mcp"
+      }
