@@ -1,0 +1,13 @@
+id: wunderlust
+name: Wunderlust
+description: Search hand-picked sites, skills, UI components and AI tools, with the idea worth exploring and its caveats. Free, no key.
+author: wunderlustxyz
+url: https://github.com/wunderlustxyz/wunderlust
+category: development
+content:
+  - name: Wunderlust hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://wunderlust.xyz/api/mcp"
+      }
