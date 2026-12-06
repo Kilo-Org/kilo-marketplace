@@ -1,0 +1,16 @@
+id: kling-ai-china
+name: Kling AI China
+description: Connects Kilo Code and Kilo CLI to Kling AI China for OAuth image and video creation, motion control, reusable Elements, task tracking, and account credit queries.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin-cn
+category: productivity
+prerequisites:
+  - Kling AI China account
+  - Generation uses credits from the connected China account
+content:
+  - name: Kling AI China (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://klingai.com/mcp/plugin"
+      }

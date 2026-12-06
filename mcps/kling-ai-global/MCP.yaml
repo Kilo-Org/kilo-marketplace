@@ -1,0 +1,16 @@
+id: kling-ai-global
+name: Kling AI Global
+description: Connects Kilo Code and Kilo CLI to Kling AI Global for OAuth image and video creation, motion control, reusable Elements, task tracking, and account credit queries.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin
+category: productivity
+prerequisites:
+  - Kling AI Global account
+  - Generation uses credits from the connected Global account
+content:
+  - name: Kling AI Global (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://kling.ai/mcp/plugin"
+      }
