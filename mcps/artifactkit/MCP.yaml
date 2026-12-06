@@ -1,0 +1,15 @@
+id: artifactkit
+name: ArtifactKit
+description: Publish, version, and share HTML artifacts across agents with ArtifactKit Cloud.
+author: lefthookhq
+url: https://github.com/lefthookhq/artifactkit
+category: productivity
+prerequisites:
+  - Free ArtifactKit Cloud account
+content:
+  - name: ArtifactKit Cloud
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.artifactkit.dev/mcp"
+      }
