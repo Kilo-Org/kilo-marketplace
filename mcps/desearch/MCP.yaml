@@ -14,7 +14,7 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "desearch-mcp-server@0.1.4"],
+        "args": ["-y", "desearch-mcp-server@0.14.0"],
         "env": {
           "DESEARCH_API_KEY": "{{DESEARCH_API_KEY}}"
         }
