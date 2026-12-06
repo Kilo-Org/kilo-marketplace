@@ -1,0 +1,30 @@
+id: coldmemory
+name: ColdMemory
+description: Local-first Markdown and git repo memory with live file:line citations verified against disk, instant rm forget, and a Keyed Decision Ledger. Pure Python stdlib with zero runtime dependencies.
+author: ColdStack
+url: https://github.com/coldstack-dev/coldstack
+category: data
+prerequisites:
+  - Linux with Python 3.11+ and uv (uvx)
+  - Initialize a local store once with `uvx coldmemory==0.3.6 init /path/to/notes --clients none`
+content:
+  - name: UVX (single-tool memory_ask)
+    prerequisites:
+      - Linux with Python 3.11+ and uv
+    content: |
+      {
+        "command": "uvx",
+        "args": [
+          "coldmemory==0.3.6",
+          "mcp",
+          "--local-unsigned",
+          "--tools",
+          "memory_ask",
+          "--store",
+          "{{COLDMEMORY_STORE}}"
+        ]
+      }
+    parameters:
+      - name: ColdMemory Store Path
+        key: COLDMEMORY_STORE
+        placeholder: ~/.local/share/coldmemory
