@@ -1,0 +1,30 @@
+id: tellfix
+name: Tellfix
+description: Reads the bug reports and feature requests users send from the Tellfix widget, with the page, browser, console errors and screenshot, so the agent can find duplicates and fix them, then set a report's status or priority or send it to GitHub, Azure DevOps or Slack.
+author: Tellfix
+url: https://tellfix.app/agents/mcp
+category: development
+prerequisites:
+  - Tellfix account with at least one project
+content:
+  - name: Hosted OAuth server
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.tellfix.app/mcp"
+      }
+  - name: Hosted server with an API token
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.tellfix.app/mcp",
+        "headers": {
+          "Authorization": "Bearer {{TELLFIX_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: Tellfix API token (dashboard, account menu, API tokens)
+        key: TELLFIX_TOKEN
+        placeholder: tfx_your-api-token
