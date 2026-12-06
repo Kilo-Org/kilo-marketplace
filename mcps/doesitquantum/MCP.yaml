@@ -1,0 +1,13 @@
+id: doesitquantum
+name: Does It Quantum
+description: Look up documented post-quantum support for software and cloud services, with separate key exchange and signature assessments, source links, and visual support cards.
+author: Does It Quantum
+url: https://github.com/ThatGuySam/doesitquantum
+category: development
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.doesitquantum.com/mcp"
+      }
