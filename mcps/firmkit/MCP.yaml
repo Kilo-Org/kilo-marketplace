@@ -1,0 +1,16 @@
+id: firmkit
+name: Firmkit
+description: The company MCP. Your AI starts and runs a company with you, with website and apps hosting, your own domain, company email, Stripe payments, analytics and Git repos.
+author: Firmkit
+url: https://github.com/janwilmake/openpolsia
+category: business
+prerequisites:
+  - Google account (sign in with Google over OAuth when you connect)
+  - MCP client with OAuth support
+content:
+  - name: Firmkit hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://firmkit.cc/mcp?ref=kilo"
+      }
