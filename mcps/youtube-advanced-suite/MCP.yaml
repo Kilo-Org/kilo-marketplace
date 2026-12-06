@@ -1,0 +1,22 @@
+id: youtube-advanced-suite
+name: Youtube Advanced Suite
+description: Read-only MCP server over your own YouTube channel analytics (channel overview, videos, daily series,
+  traffic sources with impressions and CTR, retention curves, audience and comments), read from a local SQLite
+  history that the tool captures from YouTube Studio with your own sign-in. The server never calls YouTube.
+  Unofficial, not affiliated with YouTube or Google.
+author: nicklaunches
+url: https://github.com/nicklaunches/youtube-advanced-suite
+category: data
+prerequisites:
+  - Node.js 24.13 or newer
+  - Google Chrome and a YouTube channel you can open in YouTube Studio
+  - Run `npx -y plaudo-yt serve` once to sign in and capture your channel; the MCP server reads that local data
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "plaudo-yt", "mcp"]
+      }
