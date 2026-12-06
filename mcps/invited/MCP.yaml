@@ -1,0 +1,16 @@
+id: invited
+name: Invited
+description: "Your AI profile: connect it to any assistant or agent for answers personalised to you. Read-only tools return the profile fragments the member chose to share, such as skills, roles and dietary preferences."
+author: Invited Labs
+url: https://github.com/invited-labs/invited-mcp
+category: productivity
+prerequisites:
+  - Invited account (paid subscription, sign up at https://invited.you)
+  - MCP client with OAuth support
+content:
+  - name: Invited hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://invited.you/mcp"
+      }
