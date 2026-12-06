@@ -1,0 +1,16 @@
+id: kling-ai-china
+name: Kling AI China
+description: Official Kling AI China MCP for generating and editing images, creating videos, and managing creative workflows. Uses OAuth with a China Kling account; generation uses that account's inspiration points.
+author: KLING AI
+url: https://github.com/klingai-tech/claude-plugin-cn
+category: productivity
+prerequisites:
+  - Kilo Code or Kilo CLI with remote MCP OAuth support
+  - China Kling account
+content:
+  - name: Streamable HTTP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://klingai.com/mcp/plugin"
+      }

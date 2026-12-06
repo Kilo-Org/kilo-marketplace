@@ -1,0 +1,16 @@
+id: kling-ai-global
+name: Kling AI Global
+description: Official Kling AI Global MCP for generating and editing images, creating videos, and managing creative workflows. Uses OAuth with a Global Kling account; generation uses that account's credits.
+author: KLING AI
+url: https://github.com/klingai-tech/claude-plugin
+category: productivity
+prerequisites:
+  - Kilo Code or Kilo CLI with remote MCP OAuth support
+  - Global Kling account
+content:
+  - name: Streamable HTTP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://kling.ai/mcp/plugin"
+      }
