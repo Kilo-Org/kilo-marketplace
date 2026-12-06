@@ -1,0 +1,13 @@
+id: finhot
+name: FinHot
+description: Free bilingual financial news and market-intelligence MCP server with clustered stories, daily/weekly reports, RSS, and read-only remote access.
+author: wangdada8208
+url: https://github.com/wangdada8208/finhot-mcp
+category: data
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://finhot.wangdada8208.xyz/api/mcp"
+      }
