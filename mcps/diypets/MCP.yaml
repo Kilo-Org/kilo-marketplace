@@ -1,0 +1,17 @@
+id: diypets
+name: DIYPets
+description: Desktop mascot engine with a local stdio MCP server for agent-driven pet reactions, speech bubbles, toys, SVG-created mascots, and herds of up to eight pets.
+author: smresponsibilities
+url: https://github.com/smresponsibilities/diypets
+category: development
+prerequisites:
+  - diypets installed on PATH (cargo install diypets, the released installers, or the Homebrew tap)
+content:
+  - name: DIYPets CLI (stdio)
+    prerequisites:
+      - diypets installed on PATH
+    content: |
+      {
+        "command": "diypets",
+        "args": ["mcp"]
+      }
