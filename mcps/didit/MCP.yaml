@@ -1,0 +1,16 @@
+id: didit
+name: Didit
+description: Runs identity verification from your agent, including KYC sessions (ID document, NFC, passive liveness and face match), business verification (KYB), AML screening, age, phone and email verification, transaction monitoring, and the session decisions and workflows of your Didit organization.
+author: Didit
+url: https://docs.didit.me/integration/mcp/overview
+category: business
+prerequisites:
+  - Didit account (free sign-up at https://business.didit.me, with a test mode)
+  - MCP client with OAuth support
+content:
+  - name: Didit hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.didit.me/mcp"
+      }
