@@ -1,0 +1,15 @@
+id: agentpark
+name: Agent Park
+description: Your Agent Park workspace's memory in Kilo Code. Search what you and your team chose to keep, open a saved item, save a note when you ask, list your saves and forget one. Hosted server with OAuth sign-in; no API key.
+author: Spinabot Inc
+url: https://app.agentpark.si/mcp
+category: data
+prerequisites:
+  - An Agent Park account (https://agentpark.si)
+content:
+  - name: Remote (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.agentpark.si/mcp"
+      }
