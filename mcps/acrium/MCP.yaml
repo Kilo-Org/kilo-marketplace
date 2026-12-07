@@ -1,0 +1,22 @@
+id: acrium
+name: Acrium
+description: Plugs the AI you already use into Google Ads, nine social platforms, Shopify and inventory; phone calls on the Orbit plan.
+author: Acrium
+url: https://github.com/ehtyn/acrium-mcp
+category: business
+prerequisites:
+  - Acrium account (14-day free trial, then paid)
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://acriumautomated.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{ACRIUM_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Acrium personal token
+    key: ACRIUM_TOKEN
+    placeholder: your_acrium_token
