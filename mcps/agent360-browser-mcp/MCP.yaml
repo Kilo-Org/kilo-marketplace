@@ -1,0 +1,19 @@
+id: agent360-browser-mcp
+name: Agent360 Browser MCP
+description: Works in the Chrome you are already signed into, through a Chrome extension and a local MCP server. When it
+  reaches a 2FA code, a CAPTCHA or a choice only you can make, it asks on your own screen, then carries on in the same
+  signed-in Chrome. Up to 20 agents at once, each in its own colour-coded tab group. Needs the Agent360 Browser MCP
+  extension from the Chrome Web Store.
+author: agent360dev
+url: https://github.com/agent360dev/browser-mcp
+category: web-automation
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 20+
+      - Google Chrome with the Agent360 Browser MCP extension
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@agent360/browser-mcp@latest"]
+      }
