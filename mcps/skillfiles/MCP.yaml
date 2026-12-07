@@ -1,0 +1,16 @@
+id: skillfiles
+name: Skillfiles
+description: A private library of your own Agent Skills that your coding agents search, read and write.
+author: Skillfiles
+url: https://github.com/skillfiles-dev/skillfiles-mcp
+category: development
+prerequisites:
+  - Skillfiles account (free plan available)
+  - MCP client with OAuth support
+content:
+  - name: Skillfiles hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.skillfiles.dev/mcp"
+      }
