@@ -1,0 +1,28 @@
+id: leadsets
+name: Leadsets
+description: Unlimited B2B Contact Data for AI Agents, Starting from $29/mo. Search people and companies, enrich records, verify work emails and scrape public company and careers pages over a hosted remote MCP server.
+author: Leadsets
+url: https://github.com/leadsets/leadsets-mcp
+category: data
+prerequisites:
+  - Leadsets account (sign up free at https://www.leadsets.ai/signup, 1,000 free enrichments plus 100 free search records, no card)
+content:
+  - name: Leadsets hosted remote server (OAuth sign-in)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.leadsets.ai"
+      }
+  - name: Leadsets hosted remote server (API key header)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.leadsets.ai",
+        "headers": {
+          "Authorization": "Bearer {{LEADSETS_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Leadsets API key
+        key: LEADSETS_API_KEY
+        placeholder: ls_live_your_api_key
