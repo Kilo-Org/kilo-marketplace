@@ -1,0 +1,15 @@
+id: chatway
+name: Chatway - Omnichannel Customer Support
+description: Manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox. Search your knowledge base, reply to customers and hand off chats to teammates.
+author: Chatway-app
+url: https://github.com/Chatway-app/chatway-mcp-server
+category: productivity
+prerequisites:
+  - A free Chatway account
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.chatway.app/mcp"
+      }
