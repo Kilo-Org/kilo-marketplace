@@ -1,0 +1,31 @@
+id: photon
+name: Photon
+description: Enterprise-ready messaging infrastructure for AI agents across iMessage, WhatsApp, Telegram and SMS. Sets up
+  projects and channels, sends and reads messages, and checks usage with the permissions of the signed-in Photon account.
+author: Photon
+url: https://github.com/photon-hq/mcp-server
+category: productivity
+prerequisites:
+  - Photon account
+content:
+  - name: Photon hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.photon.codes/mcp"
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js 22 or newer
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@photon-ai/mcp"],
+        "env": {
+          "PHOTON_API_KEY": "{{PHOTON_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Photon Account Service Key
+        key: PHOTON_API_KEY
+        placeholder: pho_ask_...
