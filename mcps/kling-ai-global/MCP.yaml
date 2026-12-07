@@ -1,5 +1,5 @@
 id: kling-ai-global
-name: Kling AI Global
+name: Kling AI Global Plugin
 description: Official Kling AI Global MCP for generating and editing images, creating videos, and managing creative workflows. Uses OAuth with a Global Kling account; generation uses that account's credits.
 author: KLING AI
 url: https://github.com/klingai-tech/claude-plugin
