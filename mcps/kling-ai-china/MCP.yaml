@@ -1,5 +1,5 @@
 id: kling-ai-china
-name: Kling AI China
+name: Kling AI China Plugin
 description: Official Kling AI China MCP for generating and editing images, creating videos, and managing creative workflows. Uses OAuth with a China Kling account; generation uses that account's inspiration points.
 author: KLING AI
 url: https://github.com/klingai-tech/claude-plugin-cn
