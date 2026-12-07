@@ -1,0 +1,17 @@
+id: dazzi
+name: Dazzi
+description: Searches documents and files on your own computer through Dazzi's hosted OAuth relay with read-only tools and local PII masking, backed by the Dazzi desktop app or AutoRAG gateway.
+author: NomaDamas
+url: https://dazziapp.com/guides/connect-ai/
+category: search
+prerequisites:
+  - Dazzi desktop app (Mac or Windows) or AutoRAG gateway connected to the Dazzi relay
+  - Dazzi account
+  - MCP client with OAuth support
+content:
+  - name: Dazzi hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://relay.dazziapp.com/mcp"
+      }
