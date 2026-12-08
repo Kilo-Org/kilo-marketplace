@@ -1,0 +1,15 @@
+id: kling-ai-china-mcp-plugin
+name: Kling AI China MCP Plugin
+description: Connects AI clients to Kling AI China for image and video generation, task management, and credit checks through the official remote MCP service.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin-cn
+category: productivity
+prerequisites:
+  - A Kling AI China account at https://klingai.com; generation uses credits from that account.
+content:
+  - name: China Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://klingai.com/mcp/plugin"
+      }
