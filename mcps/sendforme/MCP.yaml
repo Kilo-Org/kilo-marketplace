@@ -1,0 +1,15 @@
+id: sendforme
+name: SendForMe
+description: "SendForMe lets your AI agent mail real paper letters: it writes the letter or takes your PDF, and SendForMe prints it, mails it by USPS First-Class or Certified Mail, and tracks it."
+author: Great Work LLC
+url: https://github.com/sendforme-co/sendforme
+category: productivity
+prerequisites:
+  - A SendForMe account (OAuth creates a guest account on connect; the first letter's setup link adds prepaid credit)
+content:
+  - name: Remote MCP (Streamable HTTP, OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://sendforme.co/mcp"
+      }
