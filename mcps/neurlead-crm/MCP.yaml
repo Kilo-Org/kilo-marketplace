@@ -1,0 +1,15 @@
+id: neurlead-crm
+name: NeurLead AI CRM
+description: Runs a home-service business CRM through NeurLead's hosted server - see who is waiting for a reply, draft replies and estimates from your own price list, check the schedule, technicians and unpaid invoices; OAuth 2.1 sign-in, the workspace owner chooses what the AI may read or change.
+author: NeurLead
+url: https://neurlead.com/connect
+category: business
+prerequisites:
+  - NeurLead workspace account
+content:
+  - name: NeurLead remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.neurlead.com/connect/mcp"
+      }

@@ -1,0 +1,15 @@
+id: neuro-home
+name: Neuro Home
+description: Books home repair and handyman visits through Neuro Home's hosted server - describe or photograph the problem, see the matching service, pick an arrival window, then track, move or cancel the visit; OAuth sign-in, no local installation is required.
+author: Neuro Home
+url: https://neurohome.us/ai/
+category: productivity
+prerequisites:
+  - Neuro Home account (created at sign-in); service is available in Miami, Tampa, Atlanta, Washington DC, Austin, Raleigh, Charlotte and Houston
+content:
+  - name: Neuro Home remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.neurohome.us/neuro-home/mcp"
+      }
