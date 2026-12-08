@@ -1569,6 +1569,18 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/grilling
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/grilling/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/grilling.tar.gz
+  - id: h0-tape
+    description: >-
+      Edit, check, build, or debug Project H0 (Human Zero) Tape source and native H0 command-line programs. Use for .h0
+      files, the H0 compiler, and projects created from the H0 CLI starter.
+    category: development
+    author: h0lang
+    suggest_for:
+      filename:
+        - "*.h0"
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/h0-tape
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/h0-tape/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/h0-tape.tar.gz
   - id: jupyter-notebook
     description: >-
       Use whenever the user works with Jupyter notebooks (`.ipynb`), including creating, inspecting, editing, executing,
