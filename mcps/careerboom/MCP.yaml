@@ -1,0 +1,16 @@
+id: careerboom
+name: CareerBoom
+description: AI job search workspace with 93 MCP tools across 10 domains to manage your career profile, search jobs with match scoring, tailor ATS resumes and cover letters, track applications, manage interviews, handle your job search mailbox, and run Auto Apply.
+author: CareerBoom
+url: https://github.com/careerboomAI/careerboom-mcp
+category: productivity
+prerequisites:
+  - CareerBoom account (https://careerboom.ai)
+  - MCP client with OAuth 2.1 support
+content:
+  - name: CareerBoom hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.careerboom.ai"
+      }
