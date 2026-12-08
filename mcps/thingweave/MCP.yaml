@@ -1,0 +1,16 @@
+id: thingweave
+name: ThingWeave
+description: Save hardware requirements, sourced research and build plans across AI sessions in an authorized ThingWeave workspace.
+author: ThingWeave
+url: https://thingweave.com/mcp
+category: development
+prerequisites:
+  - A ThingWeave account with a hardware planning workspace
+  - An MCP client with browser-based OAuth support
+content:
+  - name: ThingWeave hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://thingweave.com/mcp"
+      }
