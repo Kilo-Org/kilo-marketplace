@@ -1,0 +1,16 @@
+id: homelo
+name: Homelo
+description: Search rooms, flat shares and apartments across Europe and manage listings, viewings and applications (remote, OAuth).
+author: Homelo
+url: https://github.com/aaad-studio/homelo-mcp
+category: business
+prerequisites:
+  - Homelo account
+  - MCP client with OAuth 2.1 support
+content:
+  - name: Homelo hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://homelo.app/api/mcp"
+      }
