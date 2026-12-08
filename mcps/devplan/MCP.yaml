@@ -1,0 +1,16 @@
+id: devplan
+name: Devplan (devplan.com)
+description: "Product memory for AI agents: what customers asked for, what the team decided and what actually shipped, with every answer traced to its source. Ask why something was built a certain way and get the decision, who asked for it and whether it shipped, with links to the tickets, calls and PRs behind it."
+author: Devplan
+url: https://docs.devplan.com/mcp-integration/
+category: productivity
+prerequisites:
+  - Devplan account
+  - MCP client with OAuth support
+content:
+  - name: Devplan hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.devplan.com/api/v1/mcp"
+      }
