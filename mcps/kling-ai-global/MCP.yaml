@@ -1,0 +1,15 @@
+id: kling-ai-global-mcp-plugin
+name: Kling AI Global MCP Plugin
+description: Connects AI clients to Kling AI Global for image and video generation, task management, and credit checks through the official remote MCP service.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin
+category: productivity
+prerequisites:
+  - A Kling AI Global account at https://kling.ai; generation uses credits from that account.
+content:
+  - name: Global Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://kling.ai/mcp/plugin"
+      }
