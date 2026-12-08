@@ -1,0 +1,15 @@
+id: clinko
+name: Clinko
+description: Find co-founders, indie builders, and peers through your AI assistant. Search opted-in profiles, review why a match fits, and start a conversation after mutual acceptance.
+author: billxfan
+url: https://github.com/billxfan/clinko-plugin
+category: search
+prerequisites:
+  - Clinko account (create one during browser authorization)
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://clinko.ai/mcp"
+      }
