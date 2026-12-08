@@ -1,0 +1,16 @@
+id: kling-ai-china-plugin
+name: Kling AI China Plugin
+description: Generate images and videos, use visual references, manage Elements and motion workflows, and track tasks through Kling's hosted China MCP with OAuth; generation uses China account credits.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin-cn
+category: productivity
+prerequisites:
+  - Kling AI China account
+  - Sign in through the OAuth flow when connecting the server
+content:
+  - name: China hosted OAuth MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://klingai.com/mcp/plugin"
+      }

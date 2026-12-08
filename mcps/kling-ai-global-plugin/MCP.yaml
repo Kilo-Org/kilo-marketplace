@@ -1,0 +1,16 @@
+id: kling-ai-global-plugin
+name: Kling AI Global Plugin
+description: Generate images and videos, use visual references, manage Elements and motion workflows, and track tasks through Kling's hosted Global MCP with OAuth; generation uses Global account credits.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin
+category: productivity
+prerequisites:
+  - Kling AI Global account
+  - Sign in through the OAuth flow when connecting the server
+content:
+  - name: Global hosted OAuth MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://kling.ai/mcp/plugin"
+      }
