@@ -1,0 +1,16 @@
+id: pageree
+name: Pageree
+description: Creates and publishes pages, forms, quizzes, presentations, narrated demos and short courses from the assistant, delivers form submissions, and reads analytics by section, scene or lesson to propose changes, through Pageree's hosted OAuth server.
+author: Pageree
+url: https://github.com/Pageree/mcp-server
+category: productivity
+prerequisites:
+  - Pageree account (a limited free plan is available)
+  - MCP client with OAuth support
+content:
+  - name: Pageree hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.pageree.com/"
+      }
