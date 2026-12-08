@@ -1,0 +1,16 @@
+id: zebracat
+name: Zebracat
+description: "Zebracat's official hosted MCP server. Create, automate and publish AI videos: text, scripts, photos
+  or blogs to finished videos with voiceover and captions."
+author: Zebracat
+url: https://github.com/zebracatai/skills
+category: productivity
+prerequisites:
+  - Zebracat account (free plan works; videos use the account's plan credits)
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.zebracat.ai/mcp"
+      }
