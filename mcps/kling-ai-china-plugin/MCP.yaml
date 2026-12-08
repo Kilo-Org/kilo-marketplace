@@ -1,0 +1,16 @@
+id: kling-ai-china-plugin
+name: Kling AI China Plugin
+description: Connects Kilo Code to Kling AI's official China MCP Plugin for image and video creation, motion control, reusable Elements, generation task tracking, and account-credit lookup. OAuth sign-in is required; generation uses credits from the connected China account.
+author: Kling AI
+url: https://klingai.com/app/mcp/guide
+category: business
+prerequisites:
+  - Kling AI China account
+  - Kilo Code client with remote MCP and OAuth support
+content:
+  - name: Kling AI China Plugin
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://klingai.com/mcp/plugin"
+      }
