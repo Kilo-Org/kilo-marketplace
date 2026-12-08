@@ -1,0 +1,16 @@
+id: mint
+name: Mint MCP Server
+description: Create, inspect, revise and retrieve 3D models, worlds, materials and asset packs through a connected Mint account. Generation uses Mint Credits.
+author: Mint
+url: https://mcp.mint.gg
+category: development
+prerequisites:
+  - Mint account for tool execution
+  - MCP client with OAuth support
+content:
+  - name: Mint hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.mint.gg/mcp"
+      }
