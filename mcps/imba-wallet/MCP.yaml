@@ -1,0 +1,36 @@
+id: imba-wallet
+name: IMBA Wallet Agent MCP
+description: Official MIT MCP servers (keyless hosted Streamable HTTP docs plus Ed25519 prepaid spend) enabling AI agents to issue virtual Visa/Mastercard cards, activate 150+ country travel eSIMs, and purchase ~20,000 digital gift cards from an isolated prepaid USD balance with zero crypto-withdrawal endpoints.
+author: IMBAwallet
+url: https://github.com/IMBAwallet/agent-mcp
+category: productivity
+prerequisites:
+  - Node.js (for local stdio NPX mode; none for hosted docs MCP)
+content:
+  - name: NPX Docs MCP (Keyless)
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@imba_wallet/agent-mcp-docs@0.1.5"]
+      }
+  - name: Hosted Docs MCP (Keyless Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://imbawallet.com/mcp/docs"
+      }
+  - name: NPX Spend MCP (Ed25519 Prepaid Balance)
+    prerequisites:
+      - Node.js
+      - IMBA Wallet agent Ed25519 key pair
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@imba_wallet/agent-mcp"],
+        "env": {
+          "IMBA_AGENT_KEY_ID": "{{IMBA_AGENT_KEY_ID}}",
+          "IMBA_AGENT_PRIVATE_KEY": "{{IMBA_AGENT_PRIVATE_KEY}}"
+        }
+      }
