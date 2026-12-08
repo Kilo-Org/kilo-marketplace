@@ -1,0 +1,24 @@
+id: capgo
+name: Capgo
+description: Capgo: push fixes to your Capacitor users in minutes, build signed iOS and Android apps without a Mac, and roll back in one click.
+author: Capgo
+url: https://capgo.app/docs/ai/mcp/
+category: development
+prerequisites:
+  - Capgo account for tool execution
+  - MCP client with OAuth support
+content:
+  - name: Capgo hosted MCP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.capgo.app/mcp"
+      }
+  - name: Capgo CLI MCP (stdio)
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["@capgo/cli@latest", "mcp"]
+      }
