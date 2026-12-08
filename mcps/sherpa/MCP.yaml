@@ -3,7 +3,7 @@ name: Sherpa
 description: Sherpa hosts marketing websites that agents can run. Host, edit, preview and publish your site, with SEO, A/B tests and analytics built in.
 author: Sherpa
 url: https://www.withsherpa.ai/mcp
-category: productivity
+category: development
 prerequisites:
   - Sherpa account
   - MCP client with OAuth support
