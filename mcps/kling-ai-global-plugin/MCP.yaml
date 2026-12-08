@@ -1,0 +1,16 @@
+id: kling-ai-global-plugin
+name: Kling AI Global Plugin
+description: Official Kling AI Global Plugin endpoint for image and video generation through Kilo and compatible MCP clients. OAuth uses the connected Global Kling account and its credits.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin
+category: productivity
+prerequisites:
+  - Global Kling account
+  - MCP client with OAuth support
+content:
+  - name: Kling AI Global Plugin (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://kling.ai/mcp/plugin"
+      }

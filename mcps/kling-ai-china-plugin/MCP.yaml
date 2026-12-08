@@ -1,0 +1,16 @@
+id: kling-ai-china-plugin
+name: Kling AI China Plugin
+description: Official Kling AI China Plugin endpoint for image and video generation through Kilo and compatible MCP clients. OAuth uses the connected China Kling account and its credits.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin-cn
+category: productivity
+prerequisites:
+  - China Kling account
+  - MCP client with OAuth support
+content:
+  - name: Kling AI China Plugin (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://klingai.com/mcp/plugin"
+      }
