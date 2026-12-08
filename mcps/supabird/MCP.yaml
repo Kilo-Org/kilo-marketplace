@@ -1,0 +1,16 @@
+id: supabird
+name: SupaBird
+description: Social media growth agent. Find viral content, write posts in your own voice, schedule and cross-post, review daily performance and find posts worth replying to, from your coding agent.
+author: SupaBird
+url: https://github.com/Farid18baku/supabird-mcp
+category: productivity
+prerequisites:
+  - SupaBird account (free trial at https://supabird.io); MCP usage is paid from your SupaBird credit wallet
+  - MCP client with remote OAuth support (you sign in with your SupaBird account when the client connects)
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.supabird.io/mcp"
+      }
