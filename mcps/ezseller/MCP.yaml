@@ -1,0 +1,16 @@
+id: ezseller
+name: EzSeller
+description: Amazon seller operations for AI clients - listing creation and repair, A+ content, pricing, orders, advertising and reports against the seller's own authorized account, with plan/approve/execute guardrails on writes (194 tools).
+author: SMAT Designs
+url: https://ezseller.smatdesigns.com
+category: productivity
+prerequisites:
+  - Amazon seller account connected to EzSeller
+  - MCP client with OAuth 2.1 support
+content:
+  - name: EzSeller Hosted Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://ezseller.smatdesigns.com/mcp"
+      }

@@ -1,0 +1,15 @@
+id: appdev-atlas
+name: AppDev Atlas
+description: Apple developer intelligence for coding agents - WWDC sessions, Swift and SwiftUI, HIG and App Review guidance across 45 read-only tools on a hosted MCP server.
+author: SMAT Designs
+url: https://wwdcmcp.smatdesigns.com
+category: development
+prerequisites:
+  - None - open access, no account needed
+content:
+  - name: AppDev Atlas Hosted Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://wwdc-mcp.smatdesigns.com/mcp"
+      }
