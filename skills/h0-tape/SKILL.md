@@ -14,7 +14,7 @@ metadata:
     repository: 'https://github.com/h0lang/h0'
     path: skills/h0-tape
     ref: main
-    commit: efea2239a928b8367b187db15dd8406940c31a2d
+    commit: f263dca332bca107c8b549274bcb8d08c367952d
     license_path: LICENSE
 ---
 
@@ -32,6 +32,10 @@ If the project has no compiler, use the [native release quickstart](https://gith
 2. Read the project's nearest instructions and follow its existing patterns. For native Tape grammar and layout, read [EDIT.md from the v0.1.1 release](https://github.com/h0lang/h0/blob/v0.1.1/EDIT.md). Read [CORE.md](https://github.com/h0lang/h0/blob/v0.1.1/CORE.md) when you need a compiler protocol or a standard-library contract.
 3. Preserve UTF-8, significant tabs, and the order of Tape sections. Numeric calls resolve by section order, so moving a function can change unrelated calls. Check standard-library imports before adding a library operation. Use native examples for features that must compile with the released seed compiler.
 4. Re-run the source check, build with `h0 build path/to/program.h0 -o path/to/output`, and verify the executable on its target platform. Use an `.exe` suffix on Windows. Run the project's focused tests when they exist. For [the CLI starter](https://github.com/h0lang/h0-cli-starter), pass the resulting binary to `tests/check_hash.py` using Python 3.
+
+## Reuse a scalar recipe
+
+For u64 arithmetic or bit operations, consult the [native-checked scalar recipes](references/scalar-recipes.md) when a matching function is useful. Choose the intended overflow and zero-divisor behavior, and preserve any input precondition. Check and test the adapted function on its target.
 
 ## Adapt a byte-view pattern
 
