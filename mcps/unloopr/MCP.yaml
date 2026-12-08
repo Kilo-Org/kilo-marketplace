@@ -1,0 +1,15 @@
+id: unloopr
+name: Unloopr
+description: Code coach for AI-generated code - history-backed incident research, static checks on unified diffs, coaching cycles and fix verification through a hosted MCP server.
+author: SMAT Designs
+url: https://unloopr.com
+category: development
+prerequisites:
+  - MCP client with OAuth 2.1 support (free public scans need no account)
+content:
+  - name: Unloopr Hosted Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.unloopr.com/mcp"
+      }

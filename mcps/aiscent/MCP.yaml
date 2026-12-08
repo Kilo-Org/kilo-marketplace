@@ -1,0 +1,16 @@
+id: aiscent
+name: AiSCent
+description: App Store release assistant for AI clients - App Store Connect metadata, localization, screenshots, StoreKit and readiness checks through a hosted MCP server.
+author: SMAT Designs
+url: https://aiscentmcp.com
+category: development
+prerequisites:
+  - AiSCent account (free tier available)
+  - MCP client with OAuth 2.1 support
+content:
+  - name: AiSCent Hosted Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://aiscentmcp.com/mcp"
+      }
