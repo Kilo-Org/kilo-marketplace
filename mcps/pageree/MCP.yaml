@@ -1,6 +1,6 @@
 id: pageree
 name: Pageree
-description: Publishes landing pages with working lead forms from the assistant, then reads visitor analytics section by section to propose page changes, through Pageree's hosted OAuth server.
+description: Creates and publishes pages, forms, quizzes, presentations, narrated demos and short courses from the assistant, delivers form submissions, and reads analytics by section, scene or lesson to propose changes, through Pageree's hosted OAuth server.
 author: Pageree
 url: https://github.com/Pageree/mcp-server
 category: productivity
