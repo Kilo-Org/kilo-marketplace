@@ -1,0 +1,13 @@
+id: auroraoval
+name: AuroraOval
+description: Read-only Northern Lights forecasts pair NOAA solar-wind Bz, Kp and OVATION data with cloud cover and darkness. The hosted server requires no API key.
+author: Luli Labs Limited
+url: https://auroraoval.com/docs
+category: data
+content:
+  - name: Hosted Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://auroraoval.com/mcp"
+      }
