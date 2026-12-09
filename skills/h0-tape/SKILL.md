@@ -14,7 +14,7 @@ metadata:
     repository: 'https://github.com/h0lang/h0'
     path: skills/h0-tape
     ref: main
-    commit: 24b2b330f774e5c214f575d4c2a5c39410b1cdfe
+    commit: 3ab6b28f44f2276cb52f2d76b11c5b0bdc968893
     license_path: LICENSE
 ---
 
@@ -36,6 +36,10 @@ If the project has no compiler, use the [native release quickstart](https://gith
 ## Reuse a scalar recipe
 
 For u64 arithmetic or bit operations, consult the [native-checked scalar recipes](references/scalar-recipes.md) when a matching function is useful. Choose the intended overflow and zero-divisor behavior, and preserve any input precondition. Adapt the recipe to the requested export name, argument count and result; a reference function is not the destination signature. Check and test the adapted function on its target.
+
+For a deterministic, pure u64 export, use the source repository's [scalar fixture checker](https://github.com/h0lang/h0/blob/main/SCALAR-CHECK.md) with independent expected results. It reports the first mismatch as JSON, including the full u64 actual value. The checker needs Python 3.10+ and a host-native seed; it is not bundled in older native archives. Passing finite fixtures does not establish general correctness.
+
+For a client that accepts llama.cpp GBNF, the [pure-u64 expression grammar generator](https://github.com/h0lang/h0/blob/main/SCALAR-GRAMMAR.md) can constrain the signature and a bounded expression body. It does not cover full Tape, establish intended behavior or prevent arithmetic traps. Check completed output with the native compiler and independent fixtures.
 
 ## Adapt a byte-view pattern
 
