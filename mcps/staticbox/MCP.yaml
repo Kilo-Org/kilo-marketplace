@@ -8,6 +8,9 @@ url: https://github.com/staticbox-co/staticbox
 category: web-automation
 content:
   - name: Remote OAuth
+    prerequisites:
+      - A Kilo client with OAuth support
+      - Choose an existing StaticBox browser or start a free trial during authorization
     content: |
       {
         "type": "streamable-http",
