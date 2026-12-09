@@ -1,0 +1,34 @@
+id: staticbox
+name: StaticBox
+description: >-
+  Run staging smoke checks and capture screenshots in a persistent Chrome browser.
+  Share the live browser with the owner when a test needs manual input.
+author: staticbox-co
+url: https://github.com/staticbox-co/staticbox
+category: web-automation
+content:
+  - name: Remote OAuth
+    prerequisites:
+      - A Kilo client with OAuth support
+      - Choose an existing StaticBox browser or start a free trial during authorization
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://staticbox.co/mcp"
+      }
+  - name: Remote API key
+    prerequisites:
+      - A StaticBox browser and an API key from its Connect agent panel
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://staticbox.co/mcp",
+        "headers": {
+          "Authorization": "Bearer {{STATICBOX_KEY}}"
+        }
+      }
+parameters:
+  - name: StaticBox API key
+    key: STATICBOX_KEY
+    placeholder: your_staticbox_key
+    optional: true
