@@ -1,0 +1,16 @@
+id: taskade
+name: Taskade
+description: Connects an agent to Taskade workspaces, projects, tasks, agents and automations through the official hosted MCP server.
+author: Taskade
+url: https://github.com/taskade/mcp
+category: productivity
+prerequisites:
+  - Taskade account
+  - MCP client with OAuth support
+content:
+  - name: Taskade hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.taskade.com/mcp"
+      }
