@@ -1,0 +1,26 @@
+id: supacrm
+name: supacrm
+description: Open-source CRM an AI assistant reads and writes, one row per person with everything said with them and the reminders you set. Two tools, ask and log; it never sends a message. Hosted free, or self-hosted with Node and Postgres.
+author: alexandre-sarfati
+url: https://github.com/alexandre-sarfati/supacrm
+category: productivity
+prerequisites:
+  - supacrm account (free, created at the first OAuth sign-in) or a self-hosted server
+content:
+  - name: supacrm hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.supacrm.ai/mcp"
+      }
+  - name: supacrm self-hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "{{SUPACRM_URL}}/mcp"
+      }
+parameters:
+  - name: Self-hosted server address (leave empty for the hosted server)
+    key: SUPACRM_URL
+    placeholder: https://crm.example.com
+    optional: true
