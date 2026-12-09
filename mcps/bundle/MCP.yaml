@@ -1,0 +1,16 @@
+id: bundle
+name: Bundle
+description: Reads and works with a Bundle team workspace (channels, DMs, threads, pages, databases, calendar and mail) through Bundle's official hosted OAuth server, with write access off unless the user turns it on.
+author: BigSmall
+url: https://bundle.direct/docs/mcp
+category: productivity
+prerequisites:
+  - Bundle account
+  - MCP client with OAuth support
+content:
+  - name: Bundle hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.bundle.direct/mcp"
+      }
