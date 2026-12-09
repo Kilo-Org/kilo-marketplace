@@ -1,0 +1,17 @@
+id: free-search
+name: Free Search
+description: Zero-config keyless web search across 25 public engines with failure-aware fallback, cross-engine
+  consensus-ranked fan-out, clean page fetching, and live engine health probes. No API key, no account, works
+  with any model.
+author: terry2010
+url: https://github.com/terry2010/free-mcp-search
+category: search
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "free-mcp-search"]
+      }
