@@ -1,0 +1,18 @@
+id: postemi
+name: Postemi
+description: Plans, writes and schedules posts to Facebook, Instagram, TikTok, LinkedIn, YouTube, X, Threads, Pinterest
+  and 28 more platforms from one calendar through Postemi's official hosted MCP endpoint. Previews each post with the
+  real account and local time, and reschedules, retries and reads analytics.
+author: Postemi
+url: https://postemi.com/docs/mcp
+category: productivity
+prerequisites:
+  - Postemi account
+  - MCP client with OAuth support
+content:
+  - name: Postemi hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.postemi.com/mcp"
+      }
