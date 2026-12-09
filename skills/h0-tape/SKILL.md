@@ -14,7 +14,7 @@ metadata:
     repository: 'https://github.com/h0lang/h0'
     path: skills/h0-tape
     ref: main
-    commit: f263dca332bca107c8b549274bcb8d08c367952d
+    commit: 24b2b330f774e5c214f575d4c2a5c39410b1cdfe
     license_path: LICENSE
 ---
 
@@ -35,7 +35,7 @@ If the project has no compiler, use the [native release quickstart](https://gith
 
 ## Reuse a scalar recipe
 
-For u64 arithmetic or bit operations, consult the [native-checked scalar recipes](references/scalar-recipes.md) when a matching function is useful. Choose the intended overflow and zero-divisor behavior, and preserve any input precondition. Check and test the adapted function on its target.
+For u64 arithmetic or bit operations, consult the [native-checked scalar recipes](references/scalar-recipes.md) when a matching function is useful. Choose the intended overflow and zero-divisor behavior, and preserve any input precondition. Adapt the recipe to the requested export name, argument count and result; a reference function is not the destination signature. Check and test the adapted function on its target.
 
 ## Adapt a byte-view pattern
 

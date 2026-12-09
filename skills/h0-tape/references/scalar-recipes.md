@@ -2,6 +2,18 @@
 
 Use these named function exports as starting points when their contracts match the task. They are scalar functions for inclusion in a program with its own entrypoint, not standalone CLI applications. Arguments and results are u64; select individual functions and avoid duplicate names in the destination.
 
+## Adapt the destination contract
+
+A recipe's header names that example and declares its arguments. When a task requests a different export, keep the destination name and argument count. Translate the full requested result; a related recipe can cover only part of the task.
+
+For example, rotating `a` left by `b` uses `2rotate_left |SabTa-64b`. A task requesting `rotate_xor(a,b,c)` needs a three-argument header and XOR around the rotation expression:
+
+```h0
+3rotate_xor ^|SabTa-64bc
+```
+
+Here `^` consumes the complete rotation and `c`. Appending a separate `^c` to the two-argument recipe does not supply that expression or bind the third argument. Check the destination header and prefix operand structure before building. This example passed 128 sampled native Windows x64 cases; it is a worked adaptation, not evidence that a model can perform the task.
+
 ## Wrapping, saturation and ordering
 
 - `add_wrap`: Add modulo 2^64.
