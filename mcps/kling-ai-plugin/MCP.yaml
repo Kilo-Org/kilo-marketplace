@@ -1,0 +1,22 @@
+id: kling-ai-plugin
+name: Kling AI Plugin
+description: Official Kling AI MCP Plugin for image and video generation. Choose the Global or China OAuth endpoint that matches your Kling account; generation uses credits from that account.
+author: Kling AI
+url: https://github.com/klingai-tech/claude-plugin
+category: productivity
+prerequisites:
+  - Kling AI account for the selected region
+  - MCP client with OAuth support
+content:
+  - name: Global Plugin
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://kling.ai/mcp/plugin"
+      }
+  - name: China Plugin
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://klingai.com/mcp/plugin"
+      }
