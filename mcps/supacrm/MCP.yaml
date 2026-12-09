@@ -13,3 +13,14 @@ content:
         "type": "streamable-http",
         "url": "https://mcp.supacrm.ai/mcp"
       }
+  - name: supacrm self-hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "{{SUPACRM_URL}}/mcp"
+      }
+parameters:
+  - name: Self-hosted server address (leave empty for the hosted server)
+    key: SUPACRM_URL
+    placeholder: https://crm.example.com
+    optional: true
