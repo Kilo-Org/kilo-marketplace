@@ -1862,3 +1862,13 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/searching-mlflow-docs
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/searching-mlflow-docs/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/searching-mlflow-docs.tar.gz
+  - id: staticbox
+    description: >-
+      Use StaticBox's persistent cloud Chrome to check pages, read public content, and continue an authorized signed-in
+      browser workflow across sessions. Use when the user requests StaticBox, a live browser handoff, a browser
+      screenshot, or page QA in their StaticBox session.
+    category: web-automation
+    author: staticbox-co
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/staticbox
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/staticbox/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/staticbox.tar.gz
