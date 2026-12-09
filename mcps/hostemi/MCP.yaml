@@ -1,0 +1,19 @@
+id: hostemi
+name: Hostemi
+description: Runs vacation rentals across Airbnb, Booking.com, Vrbo, Expedia, Agoda, Trip.com and Szállás.hu from one
+  calendar through Hostemi's official hosted MCP endpoint, with prices, minimum stays, bookings, guest messages,
+  reviews, pricing advice, reports and the host's own direct booking website. Every change guests or platforms see is
+  shown as a preview first and applies only after the host approves.
+author: Hostemi
+url: https://hostemi.com/docs/mcp
+category: business
+prerequisites:
+  - Hostemi account
+  - MCP client with OAuth support
+content:
+  - name: Hostemi hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.hostemi.com/mcp"
+      }
