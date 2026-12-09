@@ -1,0 +1,14 @@
+id: mintme
+name: MintMe
+description: Official read-only MCP server of the MintMe crypto exchange and free token creator. Markets, tickers,
+  order books, recent trades, token search and token info, plus links to create a token for free. No API key.
+author: mintme-com
+url: https://github.com/mintme-com/mcp
+category: business
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mintme.com/mcp"
+      }
