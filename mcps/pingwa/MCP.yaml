@@ -1,0 +1,32 @@
+id: pingwa
+name: pingwa
+description: WhatsApp notifications and human-in-the-loop for AI agents. The agent messages your own phone when a long task ends, asks a question and waits for your reply, and schedules reminders. Official Meta Cloud API from pingwa's own number; your WhatsApp account is never linked.
+author: grzgrzgrz3
+url: https://github.com/grzgrzgrz3/pingwa-client
+category: productivity
+prerequisites:
+  - A phone with WhatsApp
+content:
+  - name: Hosted server (OAuth sign-in)
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://pingwa.dev/mcp"
+      }
+  - name: Local stdio (uvx)
+    prerequisites:
+      - uv
+    content: |
+      {
+        "command": "uvx",
+        "args": ["pingwa", "mcp"],
+        "env": {
+          "PINGWA_KEY": "{{PINGWA_KEY}}"
+        }
+      }
+parameters:
+  - name: pingwa API key (send "join kilo" on WhatsApp to +48 797 882 513)
+    key: PINGWA_KEY
+    placeholder: pw_your_key
