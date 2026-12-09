@@ -1,0 +1,15 @@
+id: justraised
+name: JustRaised
+description: Hosted MCP server for primary-source startup funding, 1,310+ unannounced SEC EDGAR Form D quiet raises, 24 live buying triggers, Client-VC warm-proof ICP matching, zero-credit department contact search, and VC dry powder across 12 tools. Signs in with Zero-Key OAuth 2.1 (1,000 free requests/month).
+author: 854 Labs
+url: https://github.com/854Labs/justraised
+category: business
+prerequisites:
+  - A JustRaised account (free tier includes 1,000 requests/month)
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://justraisedfunding.com/mcp"
+      }
