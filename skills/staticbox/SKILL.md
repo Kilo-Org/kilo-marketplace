@@ -5,13 +5,13 @@ description: >-
   and continue an authorized signed-in browser workflow across sessions. Use
   when the user requests StaticBox, a live browser handoff, a browser
   screenshot, or page QA in their StaticBox session.
-license: MIT
 metadata:
   category: web-automation
   author: staticbox-co
   source:
     repository: 'https://github.com/staticbox-co/staticbox'
     path: skills/staticbox
+    license_path: LICENSE
     ref: v1.3.0
     commit: 7be99463d5b584d7cd88daaf9541ab98d76a49bc
 ---
@@ -22,7 +22,7 @@ StaticBox keeps the tabs and sign-in state of a dedicated Chrome browser between
 
 ## Connect to the user's box
 
-Use the existing StaticBox connector when available. Its Streamable HTTP address is `https://staticbox.co/mcp`. If the client requests OAuth, share the approval prompt so the user can connect their box. For a new account, share the [StaticBox setup page](https://staticbox.co/?ref=agent_skill).
+Use the existing StaticBox connector when available. Its Streamable HTTP address is `https://staticbox.co/mcp`. If the client requests OAuth, share the approval prompt so the user can connect their box. For a new account, share the [StaticBox setup page](https://staticbox.co/start).
 
 For a shell-based workflow with an existing `STATICBOX_KEY` in the environment, send it only in the Authorization header to `staticbox.co`.
 

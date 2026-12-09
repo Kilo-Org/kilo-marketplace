@@ -1,0 +1,6 @@
+diff -rN -U0 --ignore-trailing-space a/staticbox/SKILL.md b/staticbox/SKILL.md
+--- a/staticbox/SKILL.md	2000-01-01 00:00:00.000000000 +0000
++++ b/staticbox/SKILL.md	2000-01-01 00:00:00.000000000 +0000
+@@ -25 +25 @@
+-Use the existing StaticBox connector when available. Its Streamable HTTP address is `https://staticbox.co/mcp`. If the client requests OAuth, share the approval prompt so the user can connect their box. For a new account, share the [StaticBox setup page](https://staticbox.co/?ref=agent_skill).
++Use the existing StaticBox connector when available. Its Streamable HTTP address is `https://staticbox.co/mcp`. If the client requests OAuth, share the approval prompt so the user can connect their box. For a new account, share the [StaticBox setup page](https://staticbox.co/start).
