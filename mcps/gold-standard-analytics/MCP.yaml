@@ -2,7 +2,7 @@ id: gold-standard-analytics
 name: Gold Standard Analytics
 description: Quote, order and track analytical lab testing, read results and verify certificates of analysis.
 author: Gold Standard Analytics
-url: https://github.com/goldstandardanalytics/lab-testing-mcp
+url: https://github.com/goldstandardanalytics/Lab-Testing-MCP-Lab-Ordering-for-Agents
 category: data
 prerequisites:
   - Gold Standard Analytics account
