@@ -1,0 +1,17 @@
+id: faxdash
+name: FaxDash
+description: Send faxes, check delivery status, and access the inbox of an authorized FaxDash account.
+author: Agentic X Lab LLC
+url: https://api.faxdash.io/mcp
+category: productivity
+prerequisites:
+  - FaxDash account
+  - MCP client with OAuth support
+  - Fax credits or an eligible plan for sending
+content:
+  - name: FaxDash hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.faxdash.io/mcp"
+      }
