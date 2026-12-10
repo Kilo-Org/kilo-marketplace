@@ -327,22 +327,21 @@ function applyPatch(skillDir: string, patchContent: string): boolean {
     "--recount",
     "-p2",
   ];
-  const check = spawnSync("git", [...args, "--check", "-"], {
+  // Discovering the marketplace repository makes Git skip paths relative to the stage.
+  const options = {
     cwd: skillDir,
+    env: { ...process.env, GIT_CEILING_DIRECTORIES: path.dirname(skillDir) },
     input: patchContent,
-    encoding: "utf-8",
-  });
+    encoding: "utf-8" as const,
+  };
+  const check = spawnSync("git", [...args, "--check", "-"], options);
   if (check.status !== 0) {
     const output = `${check.stdout ?? ""}${check.stderr ?? ""}`.trim();
     if (output) console.error(output);
     return false;
   }
 
-  const applied = spawnSync("git", [...args, "-"], {
-    cwd: skillDir,
-    input: patchContent,
-    encoding: "utf-8",
-  });
+  const applied = spawnSync("git", [...args, "-"], options);
   if (applied.status !== 0) {
     const output = `${applied.stdout ?? ""}${applied.stderr ?? ""}`.trim();
     if (output) console.error(output);
