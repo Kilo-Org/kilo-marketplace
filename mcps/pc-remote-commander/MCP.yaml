@@ -1,0 +1,18 @@
+id: pc-remote-commander
+name: PC Remote Commander
+description: Connect your AI assistant to your approved computer for permission-based file access, terminal commands, isolated browser automation, and desktop control.
+author: pcremotecommander-code
+url: https://github.com/pcremotecommander-code/pcremotecommander
+category: productivity
+prerequisites:
+  - A PC Remote Commander account (sign up at https://pc-remote-commander.pcremotecommander.workers.dev)
+  - Node.js 20+ installed on the computer you want to connect
+  - Run `npx --yes pcremotecommander@beta setup` on your computer and approve the pairing request
+content:
+  - name: Remote HTTP (OAuth)
+    content: |
+      {
+        "type": "remote",
+        "url": "https://pc-remote-commander.pcremotecommander.workers.dev/mcp",
+        "enabled": true
+      }
