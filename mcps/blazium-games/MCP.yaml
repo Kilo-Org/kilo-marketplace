@@ -1,0 +1,16 @@
+id: blazium-games
+name: Blazium Games
+description: Publish and run games on Blazium Games from an AI agent. Create and update store pages, read analytics,
+  crash reports, bug tickets and reviews, manage builds, game keys and payouts, and issue deploy credentials.
+author: blazium-games
+url: https://github.com/blazium-games/games_docs
+category: development
+prerequisites:
+  - A Blazium Games account (can be created through the server on first use)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.blazium.games/developer"
+      }
