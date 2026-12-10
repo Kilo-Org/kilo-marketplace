@@ -1,0 +1,16 @@
+id: ultra
+name: Ultra
+description: Connects to a team's Ultra workspace so the agent can search and update team knowledge, find and run shared skills, create or find work cards, and use the services the workspace has connected, with the user's existing team permissions.
+author: Ultra
+url: https://www.ultramcp.com
+category: productivity
+prerequisites:
+  - Ultra account (https://www.ultramcp.com)
+  - MCP client with OAuth support
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.ultramcp.com/mcp"
+      }
