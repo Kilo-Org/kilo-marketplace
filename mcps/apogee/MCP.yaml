@@ -1,0 +1,29 @@
+id: apogee
+name: Apogee
+description: Bulk-launch and manage Meta, TikTok and Snapchat ads across many accounts; read Pinterest results. Every launch or change is shown as a recap and runs only after the user's explicit yes; ads are created paused by default.
+author: Apogee
+url: https://github.com/ApogeeGIT/apogee-mcp
+category: business
+prerequisites:
+  - Apogee account on the Pro plan or above (paid), with at least one connected Meta, TikTok or Snapchat ad account
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.apogee.ad/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.apogee.ad/mcp",
+        "headers": {
+          "Authorization": "Bearer {{APOGEE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Apogee API Key (Settings → API, starts with apk_)
+    key: APOGEE_API_KEY
+    placeholder: apk_your_api_key
+    optional: true
