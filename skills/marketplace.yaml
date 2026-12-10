@@ -1,4 +1,12 @@
 items:
+  - id: beliefstate-research
+    description: >-
+      Research stocks by ticker or company name, compare investment cases and handle follow-ups about valuation, price
+      moves, earnings, filings, risks and investor views. Find cited research on funds and market themes.
+    category: business
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/beliefstate-research
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/beliefstate-research/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/beliefstate-research.tar.gz
   - id: competitive-ads-extractor
     description: >-
       Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand what messaging,

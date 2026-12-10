@@ -1,0 +1,23 @@
+id: beliefstate
+name: BeliefState
+description: Research stocks by ticker or company name. Check earnings and SEC filings, compare dated investor theses, and examine risks and changes in the investment case.
+author: BeliefState LLC
+url: https://github.com/Antcolombo/beliefstate-agent-integrations
+category: data
+prerequisites:
+  - A BeliefState account and API key from https://beliefstate.ai/account?view=overview#api-keys
+  - Company snapshots and SEC filing links are free. Other research tools can use account allowance or prepaid credits.
+content:
+  - name: Hosted account server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://beliefstate.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{BELIEFSTATE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: BeliefState API key
+    key: BELIEFSTATE_API_KEY
+    placeholder: your_beliefstate_api_key
