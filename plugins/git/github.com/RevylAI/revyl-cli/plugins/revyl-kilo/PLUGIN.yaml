@@ -1,0 +1,7 @@
+id: git/github.com/RevylAI/revyl-cli/plugins/revyl-kilo
+name: Revyl Device Check
+description: After Kilo pushes a branch or opens a pull request for a mobile app, has it offer to check that change on a Revyl cloud device. It starts nothing itself and pairs with the Revyl MCP server.
+category: development
+author: Revyl
+url: https://github.com/RevylAI/revyl-cli/tree/main/plugins/revyl-kilo
+content: git:github.com/RevylAI/revyl-cli@fe539319bc5efc0d7af6da4f0c17b4da01654c5f#plugins/revyl-kilo
