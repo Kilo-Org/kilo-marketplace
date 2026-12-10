@@ -15,7 +15,7 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@mambalabsdev/mcp-gtm-suite"],
+        "args": ["-y", "@mambalabsdev/mcp-gtm-suite@1.14.16"],
         "env": {
           "APIFY_TOKEN": "{{APIFY_TOKEN}}"
         }
