@@ -1482,22 +1482,22 @@ items:
       - Node.js 22.12 or newer for the local server
       - An extension.dev login only for the platform tools (preview links, releases and store submission)
     content:
-      - name: NPX (local tools)
+      - name: NPX (local and platform tools)
         prerequisites:
           - Node.js
-        content: |
-          {
-            "command": "npx",
-            "args": ["-y", "@extension.dev/mcp@latest"]
-          }
-      - name: NPX with platform tools
-        prerequisites:
-          - Node.js
-          - An extension.dev account
+          - An extension.dev account only for the platform tools
         content: |
           {
             "command": "npx",
             "args": ["-y", "@extension.dev/mcp@latest", "--features=local,platform"]
+          }
+      - name: NPX (local tools only)
+        prerequisites:
+          - Node.js
+        content: |
+          {
+            "command": "npx",
+            "args": ["-y", "@extension.dev/mcp@latest", "--features=local"]
           }
       - name: Remote Server
         prerequisites:

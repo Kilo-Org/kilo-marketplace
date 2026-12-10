@@ -17,7 +17,7 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@extension.dev/mcp@latest"]
+        "args": ["-y", "@extension.dev/mcp@latest", "--features=local,platform"]
       }
   - name: NPX (local tools only)
     prerequisites:
