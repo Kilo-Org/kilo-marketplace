@@ -1,0 +1,24 @@
+id: x402-mcp
+name: Kopachelli x402 API Fleet
+url: https://github.com/Kopachelli/x402-mcp
+description: MCP server exposing 476 pay-per-call x402 data APIs (1,502 endpoints — government open data, scientific APIs, finance, weather, geocoding) as 140 curated tools plus a catalog/router. Agents sign USDC payments locally from their own wallet on Base, Polygon, Arbitrum and World; catalog and health tools are free.
+author: Kopachelli
+category: data
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js
+      - A wallet private key with USDC on a supported chain for paid calls
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@kopachelli/x402-mcp"],
+        "env": {
+          "X402_PRIVATE_KEY": "{{X402_PRIVATE_KEY}}",
+          "X402_NETWORK": "eip155:8453"
+        }
+      }
+parameters:
+  - name: Wallet Private Key
+    key: X402_PRIVATE_KEY
+    placeholder: 0x_your_wallet_private_key
