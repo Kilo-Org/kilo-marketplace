@@ -10,7 +10,7 @@ prerequisites:
   - A self-hosted initMAX Zabbix MCP Server installed using the repository installation guide
   - A Zabbix instance and API token configured on that MCP server
   - The HTTPS MCP endpoint URL reachable from Kilo Code
-  - A scoped MCP bearer token; read-only access is recommended for monitoring
+  - A scoped MCP bearer token with least-privilege access; read-only unless write/management tools are explicitly required
 content:
   - name: Self-hosted Streamable HTTP
     content: |
