@@ -1,0 +1,37 @@
+id: extension-dev
+name: extension.dev MCP
+description: Build, run, debug, test and ship Chrome, Firefox, Edge and Safari extensions from your AI agent.
+  Create an extension from a template, run it in a real browser with hot reload, inspect and assert on the live
+  page, build it, and send it to the stores through extension.dev after sign-in.
+author: extensiondev
+url: https://github.com/extensiondev/mcp
+category: development
+prerequisites:
+  - Node.js 22.12 or newer for the local server
+  - An extension.dev login only for the platform tools (preview links, releases and store submission)
+content:
+  - name: NPX (local and platform tools)
+    prerequisites:
+      - Node.js
+      - An extension.dev account only for the platform tools
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@extension.dev/mcp@latest", "--features=local,platform"]
+      }
+  - name: NPX (local tools only)
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@extension.dev/mcp@latest", "--features=local"]
+      }
+  - name: Remote Server
+    prerequisites:
+      - An extension.dev account (OAuth sign-in on first use)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.extension.dev/mcp"
+      }
