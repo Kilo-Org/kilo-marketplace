@@ -1,0 +1,15 @@
+id: tokensto-cash
+name: tokensto.cash
+description: tokensto.cash is sell-side only. Sellers list spare Claude, OpenAI, Gemini or OpenRouter API credit on the Surplus market. The free, read-only MCP server shows live market prices, upper-bound earnings estimates, listing requirements and a link to start listing. No sign-in, and it never takes an API key. Cash out to your bank in the app.
+author: tokensto.cash
+url: https://tokensto.cash/?utm_source=kilo-marketplace&utm_medium=directory&utm_campaign=agent-directories
+category: business
+prerequisites:
+  - None. The hosted server is free, read-only and needs no sign-in.
+content:
+  - name: tokensto.cash hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tokensto.cash/mcp"
+      }
