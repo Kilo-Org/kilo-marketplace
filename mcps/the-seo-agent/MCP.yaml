@@ -5,7 +5,7 @@ author: The SEO Agent
 url: https://www.theseoagent.ai/connect/mcp
 category: search
 prerequisites:
-  - The SEO Agent account (US$1 3-day trial, then US$99/month; sign in via OAuth 2.1 during MCP connection)
+  - The SEO Agent account (US$1 3-day trial including 1 article, then US$99/month per site for up to 30 articles/month; sign in via OAuth 2.1 during MCP connection)
   - MCP client with Streamable HTTP and OAuth 2.1 support
 content:
   - name: The SEO Agent hosted OAuth 2.1 server
