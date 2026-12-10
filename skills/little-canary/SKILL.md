@@ -16,9 +16,9 @@ metadata:
   source:
     repository: 'https://github.com/hermes-labs-ai/little-canary'
     path: skills/little-canary
-    license_path: LICENSE
-    ref: 07cf44a9ac28858169c4026b8d835e4106fdf44e
-    commit: 07cf44a9ac28858169c4026b8d835e4106fdf44e
+    license_path: skills/little-canary/LICENSE
+    ref: main
+    commit: cdd4c1b672aa02c2db6487318b0bed620866558c
 ---
 
 # little-canary
