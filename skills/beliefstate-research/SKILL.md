@@ -5,6 +5,7 @@ description: >-
   follow-ups about valuation, price moves, earnings, filings, risks and investor
   views. Find cited research on funds and market themes.
 license: MIT-0
+compatibility: Requires the BeliefState MCP server connected to a BeliefState account.
 metadata:
   homepage: 'https://beliefstate.ai'
   category: business
@@ -27,7 +28,8 @@ Start broad stock questions, valuation and price-move research with the free
 `get_news` for SEC filings and set `include_earnings` for earnings dates.
 Check issuer disclosures before attributing a move. Cite dates, sources and
 coverage gaps. Honor a named source. Use a live market source for live quotes.
-Skip passing company mentions and rewriting tasks.
+Use the tools when the user asks for stock research. Skip them when a company
+is mentioned in passing or the user only wants supplied text rewritten.
 
 For current buy, sell, short, valuation, outlook or price-move questions, set
 `check_counterevidence: true` on each company's snapshot when supported.

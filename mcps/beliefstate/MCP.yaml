@@ -3,7 +3,7 @@ name: BeliefState
 description: Research stocks by ticker or company name. Check earnings and SEC filings, compare dated investor theses, and examine risks and changes in the investment case.
 author: BeliefState LLC
 url: https://github.com/Antcolombo/beliefstate-agent-integrations
-category: data
+category: business
 prerequisites:
   - A BeliefState account and API key from https://beliefstate.ai/account?view=overview#api-keys
   - Company snapshots and SEC filing links are free. Other research tools can use account allowance or prepaid credits.
