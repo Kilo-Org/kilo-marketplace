@@ -1,0 +1,23 @@
+id: podhoc
+name: Podhoc
+description: Generate a podcast from supplied sources at a chosen length, language and voice. Estimate credits before creation, check job status and retrieve the finished audio.
+author: Nexo Apex
+url: https://podhoc.com/integrations/ai-agents/
+category: productivity
+prerequisites:
+  - An active or trialing Podhoc Pro account for delegated API access.
+  - A delegated key with the required scopes and a credit allowance for podcast creation.
+content:
+  - name: Podhoc (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api-ext.podhoc.com/v1/mcp",
+        "headers": {
+          "X-Api-Key": "{{PODHOC_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Podhoc delegated API key
+    key: PODHOC_API_KEY
+    placeholder: your_delegated_podhoc_api_key
