@@ -1,0 +1,29 @@
+id: apogee
+name: Apogee
+description: "Apogee is the agentic ad system: your AI agents launch, run and scale your Meta (Facebook/Instagram), TikTok and Snapchat ads in bulk, across every brand and client, and read your Pinterest results. Nothing goes live before the user's explicit yes."
+author: Apogee
+url: https://github.com/ApogeeGIT/apogee-mcp
+category: business
+prerequisites:
+  - Apogee account on the Pro plan or above (paid), with at least one connected Meta, TikTok or Snapchat ad account
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.apogee.ad/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.apogee.ad/mcp",
+        "headers": {
+          "Authorization": "Bearer {{APOGEE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Apogee API Key (Settings → API, starts with apk_)
+    key: APOGEE_API_KEY
+    placeholder: apk_your_api_key
+    optional: true
