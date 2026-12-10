@@ -1,0 +1,15 @@
+id: peeve
+name: Peeve
+description: Work in Peeve from your AI assistant, as you, with your role. Peeve is an AI customer support agent that replaces your help desk, or syncs with Zendesk, Freshdesk or Intercom. The hosted MCP server has 116 tools across hand-offs, conversations, connectors and workspace; no local installation is required. Sign in with your Peeve account over OAuth 2.1; there are no keys to copy.
+author: Peeve
+url: https://docs.peeve.ai/mcp/overview
+category: productivity
+prerequisites:
+  - Peeve account (free to start)
+content:
+  - name: Peeve hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.peeve.ai/mcp"
+      }
