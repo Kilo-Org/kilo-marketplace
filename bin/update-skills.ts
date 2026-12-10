@@ -314,11 +314,29 @@ function groupBySource(skills: SkillInfo[]): SourceGroup[] {
   return [...groups.values()];
 }
 
+function gitEnvironment(): NodeJS.ProcessEnv {
+  // Git hooks can export repository context that redirects operations in our temporary checkout.
+  const localNames = execFileSync("git", ["rev-parse", "--local-env-vars"], {
+    encoding: "utf-8",
+  });
+  const namesToClear = new Set(localNames.trim().split(/\s+/));
+  const env = { ...process.env };
+  for (const name of Object.keys(env)) {
+    const gitName = process.platform === "win32" ? name.toUpperCase() : name;
+    if (namesToClear.has(gitName)) delete env[name];
+  }
+  return env;
+}
+
 /**
  * Try to apply a patch file to a skill directory.
  * Returns true if patch applied successfully, false otherwise.
  */
-function applyPatch(skillDir: string, patchContent: string): boolean {
+function applyPatch(
+  skillDir: string,
+  patchContent: string,
+  gitEnv: NodeJS.ProcessEnv,
+): boolean {
   const args = [
     "apply",
     "--binary",
@@ -330,7 +348,7 @@ function applyPatch(skillDir: string, patchContent: string): boolean {
   // Discovering the marketplace repository makes Git skip paths relative to the stage.
   const options = {
     cwd: skillDir,
-    env: { ...process.env, GIT_CEILING_DIRECTORIES: path.dirname(skillDir) },
+    env: { ...gitEnv, GIT_CEILING_DIRECTORIES: path.dirname(skillDir) },
     input: patchContent,
     encoding: "utf-8" as const,
   };
@@ -359,21 +377,17 @@ function updateFromRepo(
   repoUrl: string,
   ref: string,
   skills: SkillInfo[],
+  gitEnv: NodeJS.ProcessEnv,
 ): UpdateCounts {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "skill-update-"));
   const counts: UpdateCounts = { updated: 0, failed: 0 };
+  const checkoutOptions = { cwd: tempDir, env: gitEnv, stdio: "pipe" } as const;
 
   try {
     // Init sparse checkout
-    execFileSync("git", ["init"], { cwd: tempDir, stdio: "pipe" });
-    execFileSync("git", ["remote", "add", "origin", `${repoUrl}.git`], {
-      cwd: tempDir,
-      stdio: "pipe",
-    });
-    execFileSync("git", ["config", "core.sparseCheckout", "true"], {
-      cwd: tempDir,
-      stdio: "pipe",
-    });
+    execFileSync("git", ["init"], checkoutOptions);
+    execFileSync("git", ["remote", "add", "origin", `${repoUrl}.git`], checkoutOptions);
+    execFileSync("git", ["config", "core.sparseCheckout", "true"], checkoutOptions);
 
     // Write all skill paths (and any license paths) into the sparse-checkout file
     const sparseCheckoutFile = path.join(
@@ -394,18 +408,12 @@ function updateFromRepo(
     fs.writeFileSync(sparseCheckoutFile, paths);
 
     // Fetch and checkout
-    execFileSync("git", ["fetch", "--depth", "1", "origin", ref], {
-      cwd: tempDir,
-      stdio: "pipe",
-    });
-    execFileSync("git", ["checkout", "FETCH_HEAD"], {
-      cwd: tempDir,
-      stdio: "pipe",
-    });
+    execFileSync("git", ["fetch", "--depth", "1", "origin", ref], checkoutOptions);
+    execFileSync("git", ["checkout", "FETCH_HEAD"], checkoutOptions);
     const fetchedCommit = execFileSync(
       "git",
       ["rev-parse", "FETCH_HEAD"],
-      { cwd: tempDir, encoding: "utf-8" },
+      { ...checkoutOptions, encoding: "utf-8" },
     ).trim();
 
     // Update each skill
@@ -492,7 +500,7 @@ function updateFromRepo(
         normalizeTextWhitespace(stagedDir);
 
         if (savedPatch) {
-          if (!applyPatch(stagedDir, savedPatch)) {
+          if (!applyPatch(stagedDir, savedPatch, gitEnv)) {
             throw new Error(`${skill.name}: local.patch failed to apply cleanly`);
           }
           fs.writeFileSync(path.join(stagedDir, "local.patch"), savedPatch);
@@ -568,6 +576,7 @@ async function main() {
 
   const grouped = groupBySource(skills);
   const totals: UpdateCounts = { updated: 0, failed: 0 };
+  const gitEnv = gitEnvironment();
 
   for (const group of grouped) {
     console.log(
@@ -577,6 +586,7 @@ async function main() {
       group.repository,
       group.ref,
       group.skills,
+      gitEnv,
     );
     totals.updated += counts.updated;
     totals.failed += counts.failed;
