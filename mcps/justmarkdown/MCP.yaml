@@ -1,0 +1,36 @@
+id: justmarkdown
+name: JustMarkdown
+description: Convert PDF, Word, PowerPoint, Excel, EPUB, HTML and web pages to clean Markdown for editing, search or RAG.
+author: JustMarkdown
+url: https://github.com/newer027/justmarkdown
+category: productivity
+prerequisites:
+  - Optional JustMarkdown API key for OCR, large uploads and higher limits
+content:
+  - name: Remote MCP (free anonymous tier)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://justmarkdown.com/api/mcp"
+      }
+  - name: Remote MCP with API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://justmarkdown.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{JUSTMARKDOWN_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: JustMarkdown API key
+        key: JUSTMARKDOWN_API_KEY
+        placeholder: jm_live_...
+  - name: NPX (stdio bridge)
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "justmarkdown"]
+      }
