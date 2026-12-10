@@ -1593,6 +1593,16 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/langsmith-fetch
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/langsmith-fetch/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/langsmith-fetch.tar.gz
+  - id: little-canary
+    description: >-
+      Use when you need to screen inbound untrusted text before it reaches a primary model — detecting prompt injection
+      by its behavioral effect on a sacrificial canary model, not just pattern matching — and want a block/flag/pass
+      routing decision plus explicit behavioral-coverage state. Inbound preflight sensor, not a guarantee.
+    category: development
+    author: Hermes Labs
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/little-canary
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/little-canary/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/little-canary.tar.gz
   - id: mcp-builder
     description: >-
       Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external
