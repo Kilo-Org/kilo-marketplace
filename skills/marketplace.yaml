@@ -1621,6 +1621,16 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/ponytail
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/ponytail/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/ponytail.tar.gz
+  - id: rixl
+    description: >-
+      Read media, analytics, billing and content data from a Rixl organization through the Rixl MCP server. Use for
+      questions about videos, images, feeds, posts, playback and engagement metrics, dashboards, invoices, usage,
+      members, access policies and support tickets.
+    category: development
+    author: Rixl
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/rixl
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/rixl/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/rixl.tar.gz
   - id: secrets-vault-manager
     description: >-
       Use when the user asks to set up secret management infrastructure, integrate HashiCorp Vault, configure cloud
