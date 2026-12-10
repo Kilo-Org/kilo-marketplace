@@ -1,0 +1,24 @@
+id: ai-code-security-gate
+name: AI Code Security Gate
+description: Pre-merge security scanner for AI-generated code; blocks leaked secrets, injections and unsafe patterns before merge, with PASS/WARN/FAIL verdicts, 41 tools and 5 pipelines.
+author: mohedwa1234-rgb
+url: https://github.com/mohedwa1234-rgb/ai-code-security-gate
+category: development
+prerequisites:
+  - A Gate API key (free: 200 scans per new key until 31 Dec 2026)
+content:
+  - name: Streamable HTTP
+    prerequisites:
+      - Gate API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://ai-code-security-gate.onrender.com/mcp",
+        "headers": {
+          "X-API-Key": "{{GATE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Gate API Key
+    key: GATE_API_KEY
+    placeholder: your_gate_api_key_here
