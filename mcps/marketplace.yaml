@@ -4616,7 +4616,7 @@ items:
       skills, create or find work cards, and use the services the workspace has connected, with the user's existing team
       permissions.
     author: Ultra
-    url: https://www.ultramcp.com
+    url: https://github.com/ultramcp/ultra-plugins
     category: productivity
     tags:
       - productivity
