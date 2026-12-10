@@ -1,0 +1,18 @@
+id: the-seo-agent
+name: The SEO Agent
+description: Remote OAuth 2.1 SEO and AEO MCP server with 23 read and write tools (0 delete tools) for Google Search Console analytics, real-volume keyword research, technical SEO and AI visibility audits, fact-checked article generation, and confirmed CMS publishing.
+author: The SEO Agent
+url: https://www.theseoagent.ai/connect/mcp
+category: search
+prerequisites:
+  - The SEO Agent account (sign in via OAuth 2.1 during MCP connection)
+  - MCP client with Streamable HTTP and OAuth 2.1 support
+skills:
+  - seo-aeo-audit
+content:
+  - name: The SEO Agent hosted OAuth 2.1 server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.theseoagent.ai/mcp"
+      }
