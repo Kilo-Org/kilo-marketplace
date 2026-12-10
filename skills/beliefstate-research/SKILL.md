@@ -13,7 +13,7 @@ metadata:
     repository: 'https://github.com/Antcolombo/beliefstate-agent-integrations'
     path: skills/beliefstate-research
     ref: main
-    commit: 0f395b85d73e185d14e846f2dc1372646e570387
+    commit: 174c7b9de8a33ac50b44d7f0901d4dc9bfc24fcf
 ---
 
 # Stock research with BeliefState

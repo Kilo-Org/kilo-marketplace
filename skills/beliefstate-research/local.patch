@@ -1,4 +1,4 @@
-diff -rN -U0 a/beliefstate-research/SKILL.md b/beliefstate-research/SKILL.md
+diff -rN -U0 --ignore-trailing-space a/beliefstate-research/SKILL.md b/beliefstate-research/SKILL.md
 --- a/beliefstate-research/SKILL.md	2000-01-01 00:00:00.000000000 +0000
 +++ b/beliefstate-research/SKILL.md	2000-01-01 00:00:00.000000000 +0000
 @@ -7,0 +8 @@
