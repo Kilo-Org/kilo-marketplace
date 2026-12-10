@@ -1,0 +1,16 @@
+id: yirla
+name: Yirla
+description: AI paid media analyst. See which of your competitors' ads are working, from over 20 million advertisers tracked, then ask what to fix, what to pause, and where to move budget across your own ad accounts. Yirla is listed in Claude's connector directory.
+author: Yirla
+url: https://github.com/sschnaars/yirla-mcp
+category: business
+prerequisites:
+  - A Yirla account (yirla.com), $25 per seat per month, 14-day free trial
+  - An MCP client with OAuth support
+content:
+  - name: Yirla hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.yirla.com/mcp"
+      }
