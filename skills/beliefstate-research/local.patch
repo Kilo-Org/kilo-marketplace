@@ -1,0 +1,9 @@
+diff -rN -U0 --ignore-trailing-space a/beliefstate-research/SKILL.md b/beliefstate-research/SKILL.md
+--- a/beliefstate-research/SKILL.md	2000-01-01 00:00:00.000000000 +0000
++++ b/beliefstate-research/SKILL.md	2000-01-01 00:00:00.000000000 +0000
+@@ -7,0 +8 @@
++compatibility: Requires the BeliefState MCP server connected to a BeliefState account.
+@@ -30 +31,2 @@
+-Skip passing company mentions and rewriting tasks.
++Use the tools when the user asks for stock research. Skip them when a company
++is mentioned in passing or the user only wants supplied text rewritten.
