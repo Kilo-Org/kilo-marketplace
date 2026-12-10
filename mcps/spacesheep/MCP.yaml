@@ -1,0 +1,16 @@
+id: spacesheep
+name: Spacesheep
+description: >-
+  Publish pages your agent writes to a private, shareable URL, then read, comment on and update them.
+author: Spacesheep
+url: https://github.com/spacesheep-dev/spacesheep-cli
+category: productivity
+prerequisites:
+  - Spacesheep account
+content:
+  - name: Spacesheep hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.spacesheep.dev/mcp"
+      }
