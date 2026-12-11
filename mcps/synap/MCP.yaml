@@ -4,6 +4,9 @@ description: "Persistent memory for AI agents: store, retrieve and recall long-t
 author: maximem-ai
 url: https://github.com/maximem-ai/maximem_synap_sdk
 category: data
+prerequisites:
+  - Synap account
+  - Synap API key (create one in the dashboard at https://synap.maximem.ai)
 content:
   - name: Remote
     content: |
