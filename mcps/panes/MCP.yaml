@@ -1,0 +1,26 @@
+id: panes
+name: Panes
+description: Persistent Windows Server 2025 computers for agents. Run PowerShell, move files, take screenshots and send mouse and
+  keyboard input, with a browser viewer for a person to watch or take over. For desktop Excel, Word and PowerPoint (with your own
+  Microsoft 365 Apps for enterprise, E3, E5 or Business Premium plan), Windows-only business software and installer tests.
+author: Panes
+url: https://usepanes.com/docs/mcp
+category: productivity
+prerequisites:
+  - A Panes API key (https://usepanes.com/signup) for account and computer tools. The catalog, signup and signup_verify tools work without one, so you can leave the key empty
+    to check prices or sign up first. Usage is prepaid from $5 and billed per second; a stopped computer costs nothing.
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.usepanes.com/mcp/agent",
+        "headers": {
+          "Authorization": "Bearer {{PANES_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Panes API key
+    key: PANES_API_KEY
+    placeholder: your_panes_api_key
+    optional: true
