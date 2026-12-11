@@ -1,0 +1,16 @@
+id: zerosdr
+name: ZeroSDR
+description: Research companies and buying signals, review saved outbound offers, and prepare campaign drafts in your ZeroSDR workspace.
+author: New Odyssey Ltd
+url: https://github.com/NewOdysseyConsulting/zerosdr-mcp
+category: business
+prerequisites:
+  - A ZeroSDR workspace
+  - Sign in with workspace OAuth and choose Reading only for read access
+content:
+  - name: ZeroSDR hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.zerosdr.ai/"
+      }
