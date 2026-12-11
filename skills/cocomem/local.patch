@@ -1,0 +1,20 @@
+diff -rN -U0 --ignore-trailing-space a/cocomem/SKILL.md b/cocomem/SKILL.md
+--- a/cocomem/SKILL.md	2000-01-01 00:00:00.000000000 +0000
++++ b/cocomem/SKILL.md	2000-01-01 00:00:00.000000000 +0000
+@@ -23 +23 @@
+-`cocomem` indexes the session logs of coding agents on this machine. Nothing was summarized when it was stored: you search the real text and read the real records. It covers the current session too, including turns from before a context compaction: find this session with `cocomem sessions -n 3`, then `cocomem read <session>` lists its turns.
++`cocomem` indexes the session logs of coding agents on this machine. Nothing was summarized when it was stored: you search the real text and read the real records. When the current agent is one it indexes, it covers the current session too, including turns from before a context compaction: find this session with `cocomem sessions -n 3`, then `cocomem read <session>` lists its turns. Kilo Code's own sessions are not indexed: in Kilo, cocomem finds the sessions of the agents listed above.
+@@ -30,0 +31 @@
++- **Do not repeat secrets.** Known secret formats are replaced with `[redacted]` in the index, but `--raw` shows the original log lines. If a record holds a token, password or key, do not quote it: refer to the record by its address.
+@@ -93,4 +94,4 @@
+-| `turns` | `session_id`, `turn`, `first_seq`, `last_seq`, `prompt`, `answer` |
+-| `file_touches` | `session_id`, `seq`, `turn`, `ts`, `path`, `op` (`read`, `edit`, `write`, `delete`), `ok`, `via` |
+-| `commands` | `session_id`, `seq`, `block`, `ts`, `command`, `program`, `ok` |
+-| `links` | `session_id`, `kind` (`pr`, `commit`, `url`), `ref`, `seq` |
++| `turns` | `source`, `session_id`, `turn`, `first_seq`, `last_seq`, `prompt`, `answer` |
++| `file_touches` | `source`, `session_id`, `seq`, `turn`, `ts`, `path`, `op` (`read`, `edit`, `write`, `delete`), `ok`, `via` |
++| `commands` | `source`, `session_id`, `seq`, `block`, `ts`, `command`, `program`, `ok` |
++| `links` | `source`, `session_id`, `kind` (`pr`, `commit`, `url`), `ref`, `seq` |
+@@ -122,0 +124,2 @@
++
++If the `cocomem` command is not found, it is not installed. Tell the user once that it installs with `uv tool install cocomem`, then `cocomem init`; do not install it for them without asking, and skip the history check for the rest of the session.
