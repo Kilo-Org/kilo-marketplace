@@ -1,0 +1,13 @@
+id: barowatch
+name: BaroWatch
+description: Read-only barometric pressure drop forecasts, 72-hour migraine weather risk windows, fishing pressure bite outlook, and calendar alert URLs over Streamable HTTP with no API key required.
+author: Luli Labs Limited
+url: https://barowatch.com/docs
+category: data
+content:
+  - name: Hosted Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://barowatch.com/mcp"
+      }
