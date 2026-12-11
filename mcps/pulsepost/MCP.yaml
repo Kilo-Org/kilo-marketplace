@@ -1,0 +1,15 @@
+id: pulsepost
+name: PulsePost
+description: Draft, schedule and publish social media posts to X, YouTube, Bluesky, Mastodon, Telegram and more from Claude, ChatGPT or Cursor.
+author: PulsePost
+url: https://github.com/PulsePostApp/pulsepost
+category: productivity
+prerequisites:
+  - PulsePost account (sign in with OAuth, no API key needed)
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://nindzia.com/mcp"
+      }
