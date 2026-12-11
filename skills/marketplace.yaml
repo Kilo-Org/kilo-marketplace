@@ -1862,3 +1862,12 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/searching-mlflow-docs
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/searching-mlflow-docs/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/searching-mlflow-docs.tar.gz
+  - id: rixl
+    description: >-
+      Read media, analytics, billing and content data from a Rixl organization through the Rixl MCP server. Use whenever
+      the user asks about their Rixl videos, images, feeds, posts, playback and engagement metrics, dashboards,
+      invoices, plans, subscriptions, storage and bandwidth usage, members, access policies, API keys or support
+      tickets. Read-only, so it cannot create, change or delete anything.
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/rixl
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/rixl/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/rixl.tar.gz
