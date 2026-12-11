@@ -1593,6 +1593,18 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/langsmith-fetch
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/langsmith-fetch/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/langsmith-fetch.tar.gz
+  - id: lintlang
+    description: >-
+      Lint AI agent instruction files (SKILL.md, CLAUDE.md, AGENTS.md, GEMINI.md), tool definitions, system prompts, and
+      agent configs with the deterministic LintLang CLI. Use when writing, editing, or reviewing agent instructions to
+      catch ambiguous tool descriptions, missing stop conditions, schema/description mismatches, mixed output formats,
+      or prompts embedded in Python before they reach runtime. Zero-LLM static analysis; no model calls and no network
+      calls during a scan.
+    category: development
+    author: hermes-labs-ai
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/lintlang
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/lintlang/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/lintlang.tar.gz
   - id: mcp-builder
     description: >-
       Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external
