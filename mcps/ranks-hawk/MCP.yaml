@@ -1,0 +1,17 @@
+id: ranks-hawk
+name: Ranks Hawk
+description: Competitor SEO intelligence - tracks competitors' rank changes, new pages, keyword
+  gaps, backlinks, and AI-answer mentions, and surfaces prioritized opportunities to act on. 15
+  read-only tools scoped to the connected account.
+author: Ranks Hawk
+url: https://www.rankshawk.com/docs/claude
+category: search
+prerequisites:
+  - A Ranks Hawk account (any paid plan)
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.rankshawk.com/api/mcp"
+      }
