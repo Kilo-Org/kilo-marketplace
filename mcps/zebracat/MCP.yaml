@@ -6,7 +6,7 @@ author: Zebracat
 url: https://github.com/zebracatai/skills
 category: productivity
 prerequisites:
-  - Zebracat account (free plan works; videos use the account's plan credits)
+  - Zebracat account (sign in with OAuth on first use; planning and price quotes are free, generating a video uses the account's plan)
 content:
   - name: Remote OAuth
     content: |
