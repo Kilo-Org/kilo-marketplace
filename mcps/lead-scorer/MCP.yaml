@@ -1,0 +1,15 @@
+id: lead-scorer
+name: Lead Scorer
+description: Research companies, review product-specific scoring criteria, and prepare outreach drafts in your Lead Scorer workspace.
+author: NYMPHAR.AI
+url: https://github.com/nymphar-ai/lead-scorer-plugin
+category: business
+prerequisites:
+  - A Lead Scorer account. Sign in through the browser when the client prompts you.
+content:
+  - name: Hosted MCP server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.lead-scorer.com/mcp"
+      }
