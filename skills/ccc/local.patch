@@ -1,0 +1,32 @@
+diff -rN -U0 --ignore-trailing-space a/ccc/SKILL.md b/ccc/SKILL.md
+--- a/ccc/SKILL.md	2000-01-01 00:00:00.000000000 +0000
++++ b/ccc/SKILL.md	2000-01-01 00:00:00.000000000 +0000
+@@ -28,0 +29 @@
++  - Do not choose a cloud (LiteLLM) embedding provider or pass `--litellm-model` for the user. With the `[full]` install, `ccc init` run without a terminal uses the local model; a cloud provider sends code chunks to that provider and needs the user's API key, so that choice is the user's.
+@@ -41 +42 @@
+-The query should describe the concept, functionality, or behavior to find, not exact code syntax. For example:
++The query should describe the concept, functionality, or behavior to find, not exact code syntax. For an exact identifier, error string or literal text you already know, a plain text search such as grep is the better tool. For example:
+@@ -78 +79 @@
+-- When working in a terminal without a file-reading tool, use `sed -n '<start>,<end>p' <file>` to extract a specific line range.
++- When working in a terminal without a file-reading tool, use `sed -n '<start>,<end>p' "<file>"` to extract a specific line range.
+diff -rN -U0 --ignore-trailing-space a/ccc/references/management.md b/ccc/references/management.md
+--- a/ccc/references/management.md	2000-01-01 00:00:00.000000000 +0000
++++ b/ccc/references/management.md	2000-01-01 00:00:00.000000000 +0000
+@@ -48 +48 @@
+-Use `-f` to skip the confirmation prompt if `ccc init` detects a potential parent project root.
++Use `-f` to skip the confirmation prompt if `ccc init` detects a potential parent project root. Agents: only after checking that the current directory is the intended project root.
+@@ -62 +62 @@
+-This checks global settings, daemon status, embedding model (runs a test embedding), and — if run from within a project — file matching (walks files using the same logic as the indexer) and index status. Results stream incrementally. Always points to `daemon.log` at the end for further investigation.
++This checks global settings, daemon status, embedding model (runs a test embedding; with a cloud provider that is a live API call billed to the user's key), and — if run from within a project — file matching (walks files using the same logic as the indexer) and index status. Results stream incrementally. Always points to `daemon.log` at the end for further investigation.
+@@ -110 +110 @@
+-Both commands prompt for confirmation. Use `-f` to skip.
++Both commands prompt for confirmation. Use `-f` to skip. Agents: run either only after the user confirms the project and the scope (`reset` or `reset --all`), and never pass `-f` to get past a prompt the user has not answered.
+diff -rN -U0 --ignore-trailing-space a/ccc/references/settings.md b/ccc/references/settings.md
+--- a/ccc/references/settings.md	2000-01-01 00:00:00.000000000 +0000
++++ b/ccc/references/settings.md	2000-01-01 00:00:00.000000000 +0000
+@@ -32 +32 @@
+-| `envs` | Key-value map of environment variables injected into the daemon. Use for API keys not already in the shell environment. |
++| `envs` | Key-value map of environment variables injected into the daemon. Use for API keys not already in the shell environment. Values are stored in plain text in `global_settings.yml`, so prefer the shell environment or a secret manager; do not ask the user to paste a key into the chat, and do not print `envs` values when showing this file. |
+@@ -91 +91 @@
+-Switching embedding models changes vector dimensions — you must re-index after changing the model:
++Switching embedding models changes vector dimensions — you must re-index after changing the model. This deletes and rebuilds the index (with a cloud provider, re-embedding is billed), so confirm with the user first:

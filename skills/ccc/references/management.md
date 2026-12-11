@@ -45,7 +45,7 @@ This is also the only way to pick a LiteLLM model when stdin isn't a TTY and you
 
 If `.git` exists in the directory, `.cocoindex_code/` is automatically added to `.gitignore`.
 
-Use `-f` to skip the confirmation prompt if `ccc init` detects a potential parent project root.
+Use `-f` to skip the confirmation prompt if `ccc init` detects a potential parent project root. Agents: only after checking that the current directory is the intended project root.
 
 After initialization, edit the settings files if needed (see [settings.md](settings.md) for format details), then run `ccc index` to build the initial index. If the model test printed `[FAIL]` during `init`, edit `global_settings.yml` (and optionally add API keys under the commented `envs:` block) and verify with `ccc doctor` before indexing.
 
@@ -59,7 +59,7 @@ Run `ccc doctor` to check system health end-to-end:
 ccc doctor
 ```
 
-This checks global settings, daemon status, embedding model (runs a test embedding), and — if run from within a project — file matching (walks files using the same logic as the indexer) and index status. Results stream incrementally. Always points to `daemon.log` at the end for further investigation.
+This checks global settings, daemon status, embedding model (runs a test embedding; with a cloud provider that is a live API call billed to the user's key), and — if run from within a project — file matching (walks files using the same logic as the indexer) and index status. Results stream incrementally. Always points to `daemon.log` at the end for further investigation.
 
 ### Checking Project Status
 
@@ -107,4 +107,4 @@ To fully remove all CocoIndex Code data for a project (including settings):
 ccc reset --all
 ```
 
-Both commands prompt for confirmation. Use `-f` to skip.
+Both commands prompt for confirmation. Use `-f` to skip. Agents: run either only after the user confirms the project and the scope (`reset` or `reset --all`), and never pass `-f` to get past a prompt the user has not answered.
