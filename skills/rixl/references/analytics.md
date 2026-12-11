@@ -12,7 +12,8 @@ This is the most common source of argument errors.
 | `analytics.v1.DashboardService.GetDashboardStats` | `time_start` and `time_end`, both required, plus `interval` |
 | everything else | `range.start` and `range.end`, both optional |
 
-Both take RFC 3339 timestamps like `2026-01-15T10:30:00Z`. Send them as flat keys, so
+Both take RFC 3339 timestamps like `2026-01-15T10:30:00Z`. See
+[Time ranges](../SKILL.md#time-ranges) for turning "this month" into timestamps. Send them as flat keys, so
 `{"range.start": "..."}` and not a nested `range` object.
 
 ## Operations

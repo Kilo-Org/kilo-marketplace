@@ -1,11 +1,11 @@
 id: rixl
 name: Rixl
-description: Official read-only MCP server and AI agent skills for Rixl media infrastructure — search API endpoints and query videos, images, feeds, analytics, and project resources.
+description: Official MCP server and AI agent skills for Rixl media infrastructure — search API endpoints and query videos, images, feeds, analytics, billing, and project resources.
 author: Rixl
 url: https://github.com/rixlhq/skills
 category: development
 prerequisites:
-  - Rixl account and project API key with mcp-readonly policy (https://dash.rixl.com/settings/api-keys)
+  - Rixl account and project API key (https://dash.rixl.com/settings/api-keys)
 skills:
   - rixl
 content:
