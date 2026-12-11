@@ -1,0 +1,16 @@
+--- a/lintlang/SKILL.md
++++ b/lintlang/SKILL.md
+@@ -151,2 +151,2 @@
+-Write a throwaway file and scan it. This needs no clone of the LintLang
+-repository and no credential:
++The Kilo Marketplace version passes this example to LintLang on standard input.
++It needs no clone of the LintLang repository or credentials.
+@@ -155 +155 @@
+-cat > "${TMPDIR:-/tmp}/lintlang-check.yaml" <<'YAML'
++lintlang scan --fail-on fail --stdin-filename lintlang-check.yaml - <<'YAML'
+@@ -167,2 +166,0 @@
+-
+-lintlang scan --fail-on fail -- "${TMPDIR:-/tmp}/lintlang-check.yaml"
+@@ -174 +172 @@
+-that the install is broken. Delete the file afterwards.
++that the install is broken.
