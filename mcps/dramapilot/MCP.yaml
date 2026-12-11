@@ -1,0 +1,44 @@
+id: dramapilot
+name: DramaPilot
+description: Create short dramas with DramaPilot, from script to storyboard to finished video, through its hosted MCP server.
+author: DramaPilot
+url: https://github.com/ppwawaw/dramapilot-mcp
+category: productivity
+prerequisites:
+  - A DramaPilot account and your own DramaPilot API key from https://dramapilot.com
+content:
+  - name: Remote MCP - Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://dramapilot.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{DRAMAPILOT_API_KEY}}"
+        }
+      }
+parameters:
+  - name: DramaPilot API Key
+    key: DRAMAPILOT_API_KEY
+    placeholder: dp_live_xxx
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
