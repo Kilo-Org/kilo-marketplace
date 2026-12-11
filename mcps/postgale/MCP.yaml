@@ -1,0 +1,28 @@
+id: postgale
+name: Postgale
+description: Publishes and schedules posts to Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram, Discord and WhatsApp Business through a hosted MCP server, with optional human approval before anything goes live.
+author: Postgale
+url: https://github.com/postgale/postgale-mcp
+category: productivity
+prerequisites:
+  - Postgale account (paid after a 3-day free trial)
+content:
+  - name: Hosted remote server (OAuth sign-in)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://postgale.com/mcp"
+      }
+  - name: Hosted remote server (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://postgale.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{POSTGALE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Postgale API Key
+    key: POSTGALE_API_KEY
+    placeholder: sk_your_postgale_api_key
