@@ -1,0 +1,45 @@
+id: copado-agentia
+name: Agentia MCP Server by Copado
+description: Salesforce developers can ship AI-assisted changes through Copado's governed pipeline without
+  leaving their IDE, terminal or coding agent. Work with Copado user stories, pipelines and quality gates from
+  Kilo Code. Requires a Copado subscription (included with Agentia Pro, Agentia Advanced, Agentia Testing and
+  Copado CI/CD).
+author: Copado
+url: https://github.com/CopadoSolutions/agentia-cli-mcp
+category: development
+suggest_for:
+  vscode_extension:
+    - name: Agentia IDE Extension
+      id: Copado.agentia-idex
+prerequisites:
+  - Node.js 22.22.2 or later
+  - A Copado subscription, or a free Copado trial at https://app.copado.com/trial
+  - Run `npx -y @copado/agentia-cli setup` once and enter your Copado API key (Account Summary > API Key in your Copado org)
+content:
+  - name: NPX (recommended)
+    prerequisites:
+      - Node.js 22.22.2 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@copado/agentia-cli", "mcp", "start"],
+        "env": {
+          "AGENTIA_PROJECT_ROOT": "{{AGENTIA_PROJECT_ROOT}}"
+        }
+      }
+  - name: Global install
+    prerequisites:
+      - Node.js 22.22.2 or later
+      - "@copado/agentia-cli installed with npm install -g @copado/agentia-cli"
+    content: |
+      {
+        "command": "agentia",
+        "args": ["mcp", "start"],
+        "env": {
+          "AGENTIA_PROJECT_ROOT": "{{AGENTIA_PROJECT_ROOT}}"
+        }
+      }
+parameters:
+  - name: Project root
+    key: AGENTIA_PROJECT_ROOT
+    placeholder: /absolute/path/to/your/salesforce-project
