@@ -4,6 +4,9 @@ description: "Screen a brand name, or a shortlist, against 50+ national and regi
 author: Antevo
 url: https://antevo.ch/trademark/
 category: business
+prerequisites:
+  - Antevo account (only for the watchlist and holder investigations; screening needs none)
+  - MCP client with OAuth support (only for those signed-in tools)
 content:
   - name: Antevo hosted server
     content: |
