@@ -1,0 +1,14 @@
+id: hermes-evidence-review
+name: Hermes Labs Evidence Review
+description: Get a practical checklist for reviewing one AI agent failure and find the matching review scope.
+  The tools use readiness flags and the type of evidence available.
+author: hermes-labs-ai
+url: https://github.com/hermes-labs-ai/.github/tree/main/plugins/evidence-review
+category: development
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://hermes-labs.ai/api/mcp"
+      }
