@@ -5,7 +5,7 @@ description: >-
   even two accounts of one service, each with its own rule per action: Allow,
   Ask me or Block. Kin checks the rule on its server when the action runs, and
   Ask me waits for your approval.
-author: Kin
+author: Kin Computing Inc.
 url: https://github.com/kinlab-ai/kin-plugin
 category: productivity
 prerequisites:

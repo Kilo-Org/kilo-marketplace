@@ -9,9 +9,9 @@ metadata:
   source:
     repository: 'https://github.com/kinlab-ai/kin-plugin'
     path: skills/kin-accounts
-    ref: main
-    commit: 77867d18d984819fec51c0907e3f9528effb0970
     license_path: LICENSE
+    ref: main
+    commit: 99318434f196cb6f6bb425fd56278b9b65a92ada
 ---
 
 # Several accounts of one service
