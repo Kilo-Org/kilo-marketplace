@@ -1,0 +1,23 @@
+id: cloudbrowser
+name: Cloudbrowser
+description: Connect Kilo to a running Chrome browser in a Cloudbrowser workspace to inspect pages and continue browser tasks in the same profile.
+author: Cloudbrowser
+url: https://cloudbrowser.tv/docs/mcp
+category: web-automation
+prerequisites:
+  - A Cloudbrowser workspace with a running Chrome browser.
+  - A Cloudbrowser API token with browsers:read to list browsers and browsers:operate to use browser tools.
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://cloudbrowser.tv/mcp",
+        "headers": {
+          "Authorization": "Bearer {{CLOUDBROWSER_MCP_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Cloudbrowser MCP token
+    key: CLOUDBROWSER_MCP_TOKEN
+    placeholder: your_cloudbrowser_mcp_token
