@@ -1,0 +1,13 @@
+id: dotverdict
+name: DOT Verdict
+description: Read-only FMCSA USDOT and MC authority status, active BMC-91X insurance filings, OSHA inspection citations, and USCG vessel checks over Streamable HTTP with no API key required.
+author: Luli Labs Limited
+url: https://dotverdict.com/docs
+category: data
+content:
+  - name: Hosted Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://dotverdict.com/mcp"
+      }
