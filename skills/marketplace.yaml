@@ -1373,6 +1373,16 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/bootstrapping-agent
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/bootstrapping-agent/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/bootstrapping-agent.tar.gz
+  - id: ccc
+    description: >-
+      This skill should be used when code search is needed (whether explicitly requested or as part of completing a
+      task), when indexing the codebase after changes, or when the user asks about ccc, cocoindex-code, or the codebase
+      index. Trigger phrases include 'search the codebase', 'find code related to', 'update the index', 'ccc',
+      'cocoindex-code'.
+    category: development
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/ccc
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/ccc/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/ccc.tar.gz
   - id: changelog-generator
     description: >-
       Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes,
