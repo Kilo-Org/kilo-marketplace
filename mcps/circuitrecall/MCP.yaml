@@ -2,7 +2,7 @@ id: circuitrecall
 name: CircuitRecall
 description: Hosted MCP for circuit design. Describe a circuit to your AI, then review, simulate and export KiCad and fab files. You remain responsible. No authentication.
 author: CircuitRecall
-url: https://github.com/solderwright/solderwright-mcp
+url: https://github.com/circuitrecall/circuitrecall-mcp
 category: development
 content:
   - name: Remote Server
