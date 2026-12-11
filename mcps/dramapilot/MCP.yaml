@@ -20,25 +20,3 @@ parameters:
   - name: DramaPilot API Key
     key: DRAMAPILOT_API_KEY
     placeholder: dp_live_xxx
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
