@@ -1,0 +1,13 @@
+id: ai-science-tracker
+name: AI Science Tracker
+description: Search source-linked AI-enabled scientific findings and open research questions, with notes on what studies tested.
+author: Marcello Pichini
+url: https://github.com/marcello-pichini/ai-science-tracker
+category: search
+content:
+  - name: Remote (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.aisciencetracker.org/mcp"
+      }
