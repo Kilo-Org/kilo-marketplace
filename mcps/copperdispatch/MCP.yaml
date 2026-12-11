@@ -1,0 +1,13 @@
+id: copperdispatch
+name: CopperDispatch
+description: Read-only MCP server exposing live CopperDispatch call-handling rules, ServiceTitan/Housecall Pro/Jobber integration specs, and after-hours dispatch routing details over Streamable HTTP with no API key required.
+author: Luli Labs Limited
+url: https://copperdispatch.com/docs/mcp
+category: data
+content:
+  - name: Hosted Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://copperdispatch.com/mcp"
+      }
