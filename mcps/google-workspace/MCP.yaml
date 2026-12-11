@@ -1,7 +1,7 @@
 id: google-workspace
 name: Google Workspace
-description: Control Gmail, Google Calendar, Docs, Sheets, Slides, Chat, Forms, Tasks, Search & Drive with AI. The most
-  feature-complete Google Workspace / G Suite MCP server.
+description: Control Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Forms, Tasks, Contacts, Chat, Apps Script and
+  Custom Search with AI. The most feature-complete Google Workspace / G Suite MCP server.
 author: taylorwilsdon
 url: https://github.com/taylorwilsdon/google_workspace_mcp
 category: productivity
@@ -14,7 +14,7 @@ content:
     content: >
       {
         "command": "uvx",
-        "args": ["--from", "workspace-mcp==1.4.7", "--hash", "sha256:4e98810f46bd370007e7c9a9337bcaf47cb91e21fed8fb59cf7c68d5a539a49f", "workspace-mcp", "--tool-tier", "core"],
+        "args": ["workspace-mcp==2.10.0", "--tool-tier", "core"],
         "env": {
           "GOOGLE_OAUTH_CLIENT_ID": "{{GOOGLE_OAUTH_CLIENT_ID}}",
           "GOOGLE_OAUTH_CLIENT_SECRET": "{{GOOGLE_OAUTH_CLIENT_SECRET}}",
