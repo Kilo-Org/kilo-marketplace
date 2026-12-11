@@ -1,0 +1,15 @@
+id: x402-audit-api
+name: x402 Audit API
+description: Deterministic static security audits for JSON, ABIs, repos and Solana tokens, paid per call in USDC on Base via x402.
+author: IVANLI2412
+url: https://x402-audit-api.mud-decimal-451.workers.dev/skill.md
+category: development
+prerequisites:
+  - USDC on Base for paid tool calls via x402 (initialize/tools/list are free and need no account)
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-mcp-bridge.mud-decimal-451.workers.dev/mcp"
+      }
