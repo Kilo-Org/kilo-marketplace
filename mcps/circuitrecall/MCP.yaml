@@ -1,7 +1,7 @@
-id: solderwright
-name: Solderwright
+id: circuitrecall
+name: CircuitRecall
 description: Hosted MCP for circuit design. Describe a circuit to your AI, then review, simulate and export KiCad and fab files. You remain responsible. No authentication.
-author: Solderwright
+author: CircuitRecall
 url: https://github.com/solderwright/solderwright-mcp
 category: development
 content:
@@ -9,5 +9,5 @@ content:
     content: |
       {
         "type": "streamable-http",
-        "url": "https://mcp.solderwright.com/mcp"
+        "url": "https://mcp.circuitrecall.com/mcp"
       }
