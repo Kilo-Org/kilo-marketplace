@@ -1,12 +1,12 @@
 id: x402-audit-api
 name: x402 Audit API
-description: Deterministic static security audits for JSON, ABIs, repos and Solana tokens, paid per call in USDC on Base via x402.
+description: Deterministic static security audits for JSON, ABIs, repos and Solana tokens, paid per call in USDC on Base via x402. Hosted-only service with no public source repository.
 author: IVANLI2412
 url: https://x402-audit-api.mud-decimal-451.workers.dev/skill.md
 category: development
 prerequisites:
-  - USDC on Base for paid tool calls: unpaid calls return an HTTP 402 x402 challenge; settle per call via the REST routes in the linked docs (query $0.01, market-pulse $0.01, address-risk $0.02, solana-token-audit $0.05, security-scan $0.10 USDC) and confirm spend in your MCP client before paying
-  - No account, API key or wallet key is required to connect; the auditor is stateless and stores none of the submitted content (see linked docs)
+  - 'USDC on Base for paid tool calls: unpaid calls return an HTTP 402 x402 challenge; settle per call via the REST routes in the linked docs (query $0.01, market-pulse $0.01, address-risk $0.02, solana-token-audit $0.05, security-scan $0.10 USDC) and confirm spend in your MCP client before paying (clients without x402 payment support cannot execute paid tools/call)'
+  - 'No account, API key or wallet key is required to connect. Data handling: the auditor is stateless and stores none of the submitted content; inputs are processed only to compute the audit result (see linked docs)'
 content:
   - name: Remote
     content: |
