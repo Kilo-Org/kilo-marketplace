@@ -1,0 +1,20 @@
+id: synap
+name: Synap Memory
+description: "Persistent memory for AI agents: store, retrieve and recall long-term user context across sessions."
+author: maximem-ai
+url: https://github.com/maximem-ai/maximem_synap_sdk
+category: data
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://synap-mcp.maximem.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SYNAP_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Synap API Key
+    key: SYNAP_API_KEY
+    placeholder: synap_your_api_key
