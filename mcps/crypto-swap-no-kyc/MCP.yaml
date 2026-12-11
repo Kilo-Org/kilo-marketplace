@@ -1,0 +1,29 @@
+id: crypto-swap-no-kyc
+name: Crypto Swap No KYC
+description: Swap crypto with no KYC and no account, any pair among 600+ coins and tokens on 69 networks.
+author: zcashswap
+url: https://github.com/zcashswap/crypto-swap-no-kyc-mcp
+category: business
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://zcashswap.app/mcp"
+      }
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "crypto-swap-no-kyc-mcp"]
+      }
+    prerequisites:
+      - Node.js
+  - name: UVX
+    content: |
+      {
+        "command": "uvx",
+        "args": ["crypto-swap-no-kyc-mcp"]
+      }
+    prerequisites:
+      - Python and uv
