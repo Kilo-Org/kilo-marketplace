@@ -1,0 +1,13 @@
+id: parcelpermit
+name: ParcelPermit
+description: Read-only US municipal building permit lookups, contractor filing history, and zoning summaries across 20 major US metros over Streamable HTTP with no API key required.
+author: Luli Labs Limited
+url: https://parcelpermit.com/SKILL.md
+category: data
+content:
+  - name: Hosted Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://parcelpermit.com/mcp"
+      }
