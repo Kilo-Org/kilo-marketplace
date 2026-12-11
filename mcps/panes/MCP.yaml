@@ -7,7 +7,8 @@ author: Panes
 url: https://usepanes.com/docs/mcp
 category: productivity
 prerequisites:
-  - A Panes account and API key (https://usepanes.com/signup). Usage is prepaid from $5 and billed per second; a stopped computer costs nothing.
+  - A Panes API key (https://usepanes.com/signup) for account and computer tools. The catalog, signup and signup_verify tools work without one, so you can leave the key empty
+    to check prices or sign up first. Usage is prepaid from $5 and billed per second; a stopped computer costs nothing.
 content:
   - name: Remote Server
     content: |
@@ -22,3 +23,4 @@ parameters:
   - name: Panes API key
     key: PANES_API_KEY
     placeholder: your_panes_api_key
+    optional: true
