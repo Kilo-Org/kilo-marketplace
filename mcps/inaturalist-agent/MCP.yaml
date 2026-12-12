@@ -17,14 +17,14 @@ content:
         "args": [
           "--yes",
           "--ignore-scripts",
-          "--package=https://github.com/Shane-Neeley/inaturalist-agent/archive/b0f51a01de3e0fe52b56633244aa242e603bd8d0.tar.gz",
+          "--package=https://github.com/Shane-Neeley/inaturalist-agent/archive/558ff46215caf7ee73ec46e331e97aaafa57331e.tar.gz",
           "inat-agent",
           "mcp"
         ]
       }
   - name: Local CLI
     prerequisites:
-      - Install inat-agent v0.2.3 on PATH following https://github.com/Shane-Neeley/inaturalist-agent/blob/v0.2.3/docs/setup.md#terminal
+      - Install inat-agent v0.2.4 on PATH following https://github.com/Shane-Neeley/inaturalist-agent/blob/v0.2.4/docs/setup.md#terminal
     content: |
       {
         "command": "inat-agent",
