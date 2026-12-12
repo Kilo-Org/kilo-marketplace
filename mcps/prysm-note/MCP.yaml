@@ -1,0 +1,32 @@
+id: prysm-note
+name: Prysm Note
+description: Tasks, notes, habits, finance, watchlists and focus for your AI assistant, with a
+  timeline, day planner and AI chat.
+author: MaxV16
+url: https://github.com/MaxV16/PrysmNoteCommunity
+category: productivity
+prerequisites:
+  - A Prysm Note account
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://prysmnote.com/api/mcp"
+      }
+  - name: Remote Personal Access Token
+    prerequisites:
+      - A personal access token from Settings > AI Connect
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://prysmnote.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{PRYSM_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Prysm Note token
+    key: PRYSM_TOKEN
+    placeholder: prysm_live_...
+    optional: true
