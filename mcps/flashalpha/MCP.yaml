@@ -24,7 +24,7 @@ content:
           "X-Api-Key": "{{FLASHALPHA_API_KEY}}"
         }
       }
-parameters:
-  - name: FlashAlpha API Key
-    key: FLASHALPHA_API_KEY
-    placeholder: your_flashalpha_api_key
+    parameters:
+      - name: FlashAlpha API Key
+        key: FLASHALPHA_API_KEY
+        placeholder: your_flashalpha_api_key

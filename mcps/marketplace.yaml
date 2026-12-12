@@ -1700,10 +1700,10 @@ items:
               "X-Api-Key": "{{FLASHALPHA_API_KEY}}"
             }
           }
-    parameters:
-      - name: FlashAlpha API Key
-        key: FLASHALPHA_API_KEY
-        placeholder: your_flashalpha_api_key
+        parameters:
+          - name: FlashAlpha API Key
+            key: FLASHALPHA_API_KEY
+            placeholder: your_flashalpha_api_key
   - id: gcp-pubsub
     name: Google Cloud Pub/Sub Remote MCP
     description: Inspects Pub/Sub topics and subscriptions through Google's hosted MCP endpoint using a dedicated Google
