@@ -1,0 +1,15 @@
+id: startupseeker
+name: StartupSeeker
+description: Search startups, investors, funding rounds, and acquisitions for venture research.
+author: StartupSeeker
+url: https://startup-seeker.com/connect/mcp
+category: search
+prerequisites:
+  - StartupSeeker account for OAuth sign-in
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://startup-seeker.com/mcp/v4"
+      }
