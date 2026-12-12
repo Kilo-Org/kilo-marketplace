@@ -1,0 +1,35 @@
+id: lucideseo
+name: LucideSEO
+description: SEO and AI search for your company's site. See which keywords and AI questions to win next, ask LucideSEO
+  to write pages in your brand's voice, track how often ChatGPT, Claude and Gemini mention
+  you, and fix site-health issues in your codebase. Export approved pages as Markdown for Next.js, Astro and other
+  code-based sites.
+author: lucideseo
+url: https://github.com/lucideseo/agent-plugin
+category: business
+prerequisites:
+  - LucideSEO account
+content:
+  - name: Remote Server (OAuth)
+    prerequisites:
+      - LucideSEO account
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.lucideseo.com"
+      }
+  - name: Remote Server (API key)
+    prerequisites:
+      - LucideSEO API key (Settings → API & MCP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.lucideseo.com",
+        "headers": {
+          "Authorization": "Bearer {{LUCIDESEO_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: LucideSEO API Key
+        key: LUCIDESEO_API_KEY
+        placeholder: lseo_your_api_key
