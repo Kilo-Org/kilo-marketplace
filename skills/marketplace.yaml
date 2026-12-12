@@ -753,8 +753,8 @@ items:
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/hbase.tar.gz
   - id: inaturalist-field-study
     description: >-
-      Compare iNaturalist reporting across seasons or years, inspect a possible anomaly, and plan a reproducible
-      biodiversity data export.
+      Compare iNaturalist reports for a place or taxon across seasons or years, investigate an anomaly, or plan a
+      reproducible data export.
     category: data
     author: Shane-Neeley
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-field-study
@@ -762,8 +762,8 @@ items:
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/inaturalist-field-study.tar.gz
   - id: inaturalist-project-review
     description: >-
-      Summarize an iNaturalist project or bioblitz, compare class outings, or prepare a human identification review
-      queue.
+      Summarize a named iNaturalist project or bioblitz, compare outings within that project, or prepare an
+      identification review queue for people.
     category: data
     author: Shane-Neeley
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-project-review
@@ -1852,8 +1852,7 @@ items:
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/troubleshoot-cassandra.tar.gz
   - id: inaturalist-contribute
     description: >-
-      Prepare a person's iNaturalist observation upload or observation comment for individual review and posting from
-      their local account.
+      Draft one iNaturalist observation or comment from the person's own notes for individual review.
     category: productivity
     author: Shane-Neeley
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-contribute
