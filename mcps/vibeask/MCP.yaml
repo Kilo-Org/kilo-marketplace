@@ -1,0 +1,18 @@
+id: vibeask
+name: VibeAsk
+description: Ask real players which of two game screens works better and why (a store capsule, title screen or HUD), then read
+  their answers and the fixes they point to. Hosted remote server; sign in to VibeAsk with OAuth on first connect.
+author: vibeask
+url: https://github.com/vibeask/skills
+category: development
+prerequisites:
+  - A VibeAsk account (Google sign-in)
+  - Player answers are paid from a prepaid VibeAsk Team balance; a person approves each price on the VibeAsk website (the agent cannot approve a price or add funds)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://vibeask.io/mcp"
+      }
+
