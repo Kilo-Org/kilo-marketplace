@@ -1,0 +1,16 @@
+id: seo-mcp
+name: SEO MCP
+description: >-
+  Site audits, Google Search Console, GA4, Bing Webmaster and IndexNow from the chat, plus an AI-search readiness check (AI crawler access, JavaScript-only content, structured data, llms.txt). Free and open source (MIT), runs locally.
+author: CancelYourSaas
+url: https://github.com/CancelYourSaas/seo-mcp
+category: search
+content:
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@cancelyoursaas/seo-mcp"]
+      }
+    prerequisites:
+      - Node.js

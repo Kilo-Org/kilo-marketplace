@@ -1,0 +1,17 @@
+id: x-mcp
+name: X MCP
+description: >-
+  Run an X (Twitter) account from the chat: find reply opportunities and top posts, draft posts and replies, then post after an explicit confirmation. Uses a small Chrome extension in your own logged-in browser instead of the paid X API. Free and open source (MIT).
+author: CancelYourSaas
+url: https://github.com/CancelYourSaas/x-mcp
+category: web-automation
+content:
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@cancelyoursaas/x-mcp"]
+      }
+    prerequisites:
+      - Node.js
+      - Chrome with the bundled x-mcp extension loaded once

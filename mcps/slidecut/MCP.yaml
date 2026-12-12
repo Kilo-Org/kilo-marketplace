@@ -1,0 +1,26 @@
+id: slidecut
+name: Slidecut
+description: >-
+  Makes TikTok and Instagram photo slideshows (carousels) from one prompt: the agent writes the slides, Slidecut finds photos and renders JPEG slides locally, plus an optional MP4. Free and open source (MIT).
+author: CancelYourSaas
+url: https://github.com/CancelYourSaas/slidecut-mcp
+category: productivity
+content:
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@cancelyoursaas/slidecut-mcp"],
+        "env": {
+          "UNSPLASH_ACCESS_KEY": "{{UNSPLASH_ACCESS_KEY}}"
+        }
+      }
+    parameters:
+      - name: Unsplash Access Key
+        key: UNSPLASH_ACCESS_KEY
+        placeholder: your_unsplash_access_key
+        optional: true
+    prerequisites:
+      - Node.js
+      - uv (fetches Python)
+      - ffmpeg (only for the MP4)

@@ -1,0 +1,19 @@
+id: hookcut
+name: Hookcut
+description: >-
+  Turns long videos (podcasts, talks, demos) into captioned vertical shorts. The agent picks the moments from the transcript; Hookcut reframes, captions and renders them locally. Free and open source (MIT).
+author: CancelYourSaas
+url: https://github.com/CancelYourSaas/hookcut-mcp
+category: productivity
+content:
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@cancelyoursaas/hookcut-mcp"]
+      }
+    prerequisites:
+      - Node.js
+      - uv (fetches Python)
+      - ffmpeg with libass
+      - yt-dlp (only to clip from a URL)
