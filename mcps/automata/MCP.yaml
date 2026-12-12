@@ -1,0 +1,37 @@
+id: automata
+name: Automata
+description: Scoped access to a PostgreSQL database, WhatsApp, Telegram or an IMAP mailbox. Each token reaches one
+  connection, limited table by table, chat by chat or folder by folder; queries run read-only unless writes are granted.
+author: ju-li
+url: https://github.com/ju-li/automata-mcp
+category: data
+prerequisites:
+  - An Automata account (free plan at https://mcp.getautomata.app/signup) or a self-hosted deployment
+  - A connection (PostgreSQL, WhatsApp, Telegram or IMAP) and a connector token created on its page
+content:
+  - name: Hosted
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.getautomata.app/mcp",
+        "headers": {
+          "Authorization": "Bearer {{AUTOMATA_TOKEN}}"
+        }
+      }
+  - name: Self-hosted
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "{{AUTOMATA_URL}}/mcp",
+        "headers": {
+          "Authorization": "Bearer {{AUTOMATA_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: Automata URL
+        key: AUTOMATA_URL
+        placeholder: https://automata.example.com
+parameters:
+  - name: Connector token
+    key: AUTOMATA_TOKEN
+    placeholder: wamcp_your_connector_token
