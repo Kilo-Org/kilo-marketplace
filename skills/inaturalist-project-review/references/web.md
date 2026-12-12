@@ -1,11 +1,11 @@
 # Use the field skills on the web
 
-These workflows work in a host that can open public web pages. When a skill mentions a tool name, use the corresponding action below. The person can also supply observation links or saved results. Keep the source URL, date accessed, observation date, and scope with each answer.
+When a skill mentions a tool name, use the corresponding web action below. For records you look up, keep the source URL, date accessed, observation date and scope. For notes or counts supplied in the conversation, say where they came from and use them directly.
 
 | Skill action | On iNaturalist |
 | --- | --- |
 | `resolve_taxa`, `resolve_places`, `resolve_projects` | Open [taxa](https://www.inaturalist.org/taxa), [places](https://www.inaturalist.org/places), or [projects](https://www.inaturalist.org/projects). Check the scientific name, enclosing place, or project description before choosing a result. |
-| `search_observations`, `count_species` | Use [Explore](https://www.inaturalist.org/observations). Set the place, taxon, project or observer, observed dates, grade and wild/captive status. Read the matching Observations or Species total. Save the filtered URL for each figure. |
+| `search_observations`, `count_species` | Use [Explore](https://www.inaturalist.org/observations). Match the place, taxon, project or observer, observed dates, grade and wild/captive status. For a whole project include Casual, captive and cultivated records. For a species tally restrict IDs to species or finer. Record the label and filtered URL for each figure. |
 | `seasonality` | Repeat the same Explore query for each calendar month in the observed-date window. Keep all other filters fixed and save the exact dates, count and link for each group. A count of reports measures reporting activity. |
 | `get_observation`, `get_observation_discussion` | Open the observation permalink. Read the grade, date and community activity. Use visible comments and current identifications in context. Keep hidden content and details of sensitive sites out of the reply. |
 | `find_media` | Filter Explore for sound or photos. Open a record, select the exact asset, and inspect the creator and license on that asset. The observer and recording artist can be different people. |

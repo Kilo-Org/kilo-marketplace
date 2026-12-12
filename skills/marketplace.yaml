@@ -1852,7 +1852,8 @@ items:
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/troubleshoot-cassandra.tar.gz
   - id: inaturalist-contribute
     description: >-
-      Draft one iNaturalist observation or comment from the person's own notes for individual review.
+      Draft one iNaturalist observation from someone's own encounter, with or without media, or help them reply to a
+      specific observation for individual review.
     category: productivity
     author: Shane-Neeley
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-contribute
@@ -1869,8 +1870,8 @@ items:
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/integrate-anything.tar.gz
   - id: inaturalist-field-guide
     description: >-
-      Find dated iNaturalist sightings for a place, named organism, walk or field guide, with links and identification
-      confidence.
+      Find dated iNaturalist sightings for a place, public observer or organism. Build a field guide or check one
+      observation with sources and identification confidence.
     category: search
     author: Shane-Neeley
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-field-guide
