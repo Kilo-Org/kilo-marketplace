@@ -1,0 +1,30 @@
+id: flashalpha
+name: FlashAlpha
+description: Provides options analytics for US equities, ETFs and CME futures through FlashAlpha's hosted server, including gamma, delta, vanna and charm exposure, key levels, max pain, volatility surfaces, Greeks, options flow, 0DTE analytics and historical replay.
+author: FlashAlpha
+url: https://flashalpha.com/docs/mcp
+category: business
+prerequisites:
+  - FlashAlpha account (the free plan needs no card)
+content:
+  - name: FlashAlpha hosted OAuth server
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://lab.flashalpha.com/mcp-oauth"
+      }
+  - name: FlashAlpha hosted server with API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://lab.flashalpha.com/mcp",
+        "headers": {
+          "X-Api-Key": "{{FLASHALPHA_API_KEY}}"
+        }
+      }
+parameters:
+  - name: FlashAlpha API Key
+    key: FLASHALPHA_API_KEY
+    placeholder: your_flashalpha_api_key
