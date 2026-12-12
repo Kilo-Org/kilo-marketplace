@@ -1,0 +1,7 @@
+id: kilo-free-search
+name: Kilo Free Search
+description: Keyless multi-engine web search for Kilo CLI — 25 free engines with failure-aware fallback and no API key required.
+category: search
+author: terry2010
+url: https://github.com/terry2010/kilo-free-search
+content: kilo-free-search
