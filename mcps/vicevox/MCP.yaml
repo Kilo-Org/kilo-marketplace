@@ -1,0 +1,39 @@
+id: vicevox
+name: ViceVox
+description: Social media management for AI agents. The agent posts, replies to comments and DMs, likes and follows, and
+  remembers each person, from the user's own accounts, in their voice, on 43 platforms, through ViceVox's hosted server.
+author: ViceVox
+url: https://vicevox.com/docs/mcp
+category: productivity
+prerequisites:
+  - ViceVox account (paid, 7-day trial)
+content:
+  - name: Hosted OAuth server
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.vicevox.com/mcp"
+      }
+  - name: Hosted OAuth server, read-only
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.vicevox.com/mcp?tools=read"
+      }
+  - name: Hosted server with API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.vicevox.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{VICEVOX_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: ViceVox API key (from ViceVox settings)
+        key: VICEVOX_API_KEY
+        placeholder: btk1_your_api_key
