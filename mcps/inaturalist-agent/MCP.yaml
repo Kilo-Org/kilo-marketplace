@@ -17,7 +17,7 @@ content:
         "args": [
           "--yes",
           "--ignore-scripts",
-          "--package=https://github.com/Shane-Neeley/inaturalist-agent/releases/download/v0.2.3/inaturalist-agent-0.2.3.tgz",
+          "--package=https://github.com/Shane-Neeley/inaturalist-agent/archive/b0f51a01de3e0fe52b56633244aa242e603bd8d0.tar.gz",
           "inat-agent",
           "mcp"
         ]
