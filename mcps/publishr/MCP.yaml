@@ -1,0 +1,17 @@
+id: publishr
+name: Publishr
+description: >-
+  Writes, scores and publishes SEO articles as drafts to WordPress, Ghost, Notion, Shopify, HubSpot or a webhook. Free and open source (MIT), runs locally.
+author: CancelYourSaas
+url: https://github.com/CancelYourSaas/publishr-mcp
+category: productivity
+content:
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@cancelyoursaas/publishr-mcp"]
+      }
+    prerequisites:
+      - Node.js
+      - uv (fetches Python)

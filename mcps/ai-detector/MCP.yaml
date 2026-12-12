@@ -1,0 +1,16 @@
+id: ai-detector
+name: AI Detector
+description: >-
+  Flags copy that reads as AI-written in drafts, repos and live sites, with the reason and a suggested fix for each flagged sentence. Explainable rules run instantly; an optional local open-weights classifier adds a model score. Free and open source (MIT), runs locally.
+author: CancelYourSaas
+url: https://github.com/CancelYourSaas/ai-detector
+category: productivity
+content:
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@cancelyoursaas/ai-detector"]
+      }
+    prerequisites:
+      - Node.js
