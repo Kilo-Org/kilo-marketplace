@@ -1,0 +1,16 @@
+id: teamdock
+name: Teamdock
+description: Start a hosted WooCommerce shop with its back office, check shop names, list your Teamdock workspaces and get the address to add one. Each workspace has its own server for orders, customers, products, tickets and Peppol invoices, where refunds, invoices and messages to customers always wait for a person's approval.
+author: Teamdock
+url: https://github.com/team-dock/mcp
+category: business
+prerequisites:
+  - An e-mail address or Google account (OAuth sign-in when you connect)
+  - An MCP client with OAuth support
+content:
+  - name: Teamdock hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://teamdock.ai/mcp"
+      }
