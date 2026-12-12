@@ -10,20 +10,10 @@ author: hamaguti0000
 url: https://github.com/hamaguti0000/myjoyu-mcp
 category: data
 license: MIT
-tags:
-  - database
-  - japan
-  - price-history
-  - entertainment
-  - adult
-  - 18+
+prerequisites: ["18+ only — do not install for minors"]
 parameters: []
 content: |-
   {
-    "mcpServers": {
-      "myjoyu": {
-        "type": "streamable-http",
-        "url": "https://myjoyu.com/mcp"
-      }
-    }
+    "type": "streamable-http",
+    "url": "https://myjoyu.com/mcp"
   }
