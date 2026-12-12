@@ -1,0 +1,13 @@
+id: the-trusted-prop
+name: The Trusted Prop
+description: Compare prop firm challenges, trace rule changes to dated evidence and look up public trader reports. Calculate best-day consistency, drawdown and profit splits without connecting a trading account.
+author: TheTrustedProp
+url: https://github.com/TheTrustedProp/prop-firm-research-mcp
+category: search
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://thetrustedprop.com/mcp"
+      }
