@@ -68,6 +68,14 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/image-enhancer
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/image-enhancer/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/image-enhancer.tar.gz
+  - id: inaturalist-media
+    description: >-
+      Find and credit individual iNaturalist sounds or photos for a song, film, illustration, lesson or other reuse.
+    category: creative-media
+    author: Shane-Neeley
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-media
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/inaturalist-media/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/inaturalist-media.tar.gz
   - id: slack-gif-creator
     description: >-
       Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable
@@ -743,6 +751,24 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/hbase
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/hbase/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/hbase.tar.gz
+  - id: inaturalist-field-study
+    description: >-
+      Compare iNaturalist reporting across seasons or years, inspect a possible anomaly, and plan a reproducible
+      biodiversity data export.
+    category: data
+    author: Shane-Neeley
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-field-study
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/inaturalist-field-study/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/inaturalist-field-study.tar.gz
+  - id: inaturalist-project-review
+    description: >-
+      Summarize an iNaturalist project or bioblitz, compare class outings, or prepare a human identification review
+      queue.
+    category: data
+    author: Shane-Neeley
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-project-review
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/inaturalist-project-review/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/inaturalist-project-review.tar.gz
   - id: ingesting-into-data-lake
     description: >-
       Import data into the AWS data lake from S3 files, local uploads, JDBC databases (Oracle, SQL Server, PostgreSQL,
@@ -1824,6 +1850,15 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/troubleshoot-cassandra
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/troubleshoot-cassandra/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/troubleshoot-cassandra.tar.gz
+  - id: inaturalist-contribute
+    description: >-
+      Prepare a person's iNaturalist observation upload or observation comment for individual review and posting from
+      their local account.
+    category: productivity
+    author: Shane-Neeley
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-contribute
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/inaturalist-contribute/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/inaturalist-contribute.tar.gz
   - id: integrate-anything
     description: >-
       This skill should be used only when an external-app action must be executed through the Membrane CLI and an
@@ -1833,6 +1868,15 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/integrate-anything
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/integrate-anything/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/integrate-anything.tar.gz
+  - id: inaturalist-field-guide
+    description: >-
+      Find dated iNaturalist sightings for a place, named organism, walk or field guide, with links and identification
+      confidence.
+    category: search
+    author: Shane-Neeley
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/inaturalist-field-guide
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/inaturalist-field-guide/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/inaturalist-field-guide.tar.gz
   - id: microsoft-code-reference
     description: >-
       Find working code samples, verify API signatures, and fix Microsoft SDK errors using official docs. Use whenever
