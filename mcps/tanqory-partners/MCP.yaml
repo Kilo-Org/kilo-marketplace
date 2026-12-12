@@ -1,0 +1,19 @@
+id: tanqory-partners
+name: Tanqory Partners
+description: >-
+  Connect a Tanqory partner account to inspect partner organizations, theme versions,
+  and validation results. Theme installation and review submission require explicit
+  confirmation. A Tanqory partner account is required.
+author: Tanqory
+url: https://github.com/tanqory/mcp-connectors
+category: development
+prerequisites:
+  - A Tanqory partner account with organization access
+  - Complete OAuth sign-in and approve partner access
+content:
+  - name: Remote HTTP with OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.tanqory.com/partners"
+      }
