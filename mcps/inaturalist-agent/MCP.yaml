@@ -1,0 +1,32 @@
+id: inaturalist-agent
+name: iNaturalist Agent
+description: >-
+  Search public wildlife observations, compare seasons, read identification discussions, and
+  check the credit and license for individual photos and field recordings. Prepare a draft for
+  a person to review. No account is required and no MCP tool posts to iNaturalist.
+author: Shane-Neeley
+url: https://github.com/Shane-Neeley/inaturalist-agent
+category: search
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 22 or newer with npm
+    content: |
+      {
+        "command": "npx",
+        "args": [
+          "--yes",
+          "--ignore-scripts",
+          "--package=https://github.com/Shane-Neeley/inaturalist-agent/releases/download/v0.2.3/inaturalist-agent-0.2.3.tgz",
+          "inat-agent",
+          "mcp"
+        ]
+      }
+  - name: Local CLI
+    prerequisites:
+      - Install inat-agent v0.2.3 on PATH following https://github.com/Shane-Neeley/inaturalist-agent/blob/v0.2.3/docs/setup.md#terminal
+    content: |
+      {
+        "command": "inat-agent",
+        "args": ["mcp"]
+      }
