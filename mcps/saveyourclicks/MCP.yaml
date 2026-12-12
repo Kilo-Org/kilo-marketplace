@@ -1,0 +1,33 @@
+id: saveyourclicks
+name: SaveYourClicks (Google Search Console, GA4, Google Ads)
+description: Free hosted MCP servers for Google Search Console, Google Analytics 4 and Google Ads, with Google sign-in, confirmed Google Ads changes and a free ChatGPT visibility check.
+author: SaveYourClicks
+url: https://saveyourclicks.com/mcp/
+category: data
+prerequisites:
+  - A Google account with access to a Search Console property, a GA4 property or a Google Ads account
+content:
+  - name: Search Console (read-only)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://saveyourclicks.com/mcp/gsc"
+      }
+  - name: Search Console (full access)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://saveyourclicks.com/mcp/gsc-full"
+      }
+  - name: Google Analytics 4
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://saveyourclicks.com/mcp/ga4"
+      }
+  - name: Google Ads
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://saveyourclicks.com/mcp/gads"
+      }
