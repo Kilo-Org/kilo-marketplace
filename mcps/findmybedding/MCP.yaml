@@ -1,0 +1,17 @@
+id: findmybedding
+name: FindMyBedding
+description: Searches bedding on AliExpress by exact bed size, fabric and colour, typed in any language, with prices in the
+  delivery country's currency and labels for what a listing cannot prove (satin is not silk, very high thread counts
+  usually mean microfiber, a duvet cover set has no duvet inside); converts mattress sizes between countries with the
+  fitted-sheet pocket depth; and searches and returns the site's guides. Read-only, no account or API key. Listing
+  links are affiliate links.
+author: skazi1976
+url: https://github.com/skazi1976/findmybedding
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://findmybedding.com/mcp"
+      }
