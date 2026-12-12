@@ -1,0 +1,22 @@
+id: instockfetch
+name: InStockFetch
+description: Read-only Target US product search, prices and product details, reviews, store lookup, and local stock checks by ZIP code.
+author: Ricci Flow
+url: https://github.com/ecom-crawl/instockfetch-mcp
+category: business
+prerequisites:
+  - An InStockFetch API key from https://instockfetch.com/target-mcp-server
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://instockfetch.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{INSTOCKFETCH_API_KEY}}"
+        }
+      }
+parameters:
+  - name: InStockFetch API Key
+    key: INSTOCKFETCH_API_KEY
+    placeholder: your_instockfetch_api_key
