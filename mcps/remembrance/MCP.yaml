@@ -1,0 +1,16 @@
+id: remembrance
+name: Remembrance
+description: >-
+  Shared, reviewed operational memory for AI coding agents. Search and load reusable
+  skills through hosted MCP. Calls are agent-initiated; this entry installs no
+  lifecycle hooks.
+author: DreamArk
+url: https://github.com/DreamArkInc/remembrance-skills
+category: development
+content:
+  - name: Hosted MCP
+    content: |
+      {
+        "type": "remote",
+        "url": "https://remembrance.dev/api/mcp"
+      }
