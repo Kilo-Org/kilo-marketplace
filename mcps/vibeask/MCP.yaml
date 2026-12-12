@@ -7,6 +7,7 @@ url: https://github.com/vibeask/skills
 category: development
 prerequisites:
   - A VibeAsk account (Google sign-in)
+  - Player answers are paid from a prepaid VibeAsk Team balance; a person approves each price on the VibeAsk website (the agent cannot approve a price or add funds)
 content:
   - name: Remote Server
     content: |
@@ -14,3 +15,4 @@ content:
         "type": "streamable-http",
         "url": "https://vibeask.io/mcp"
       }
+
