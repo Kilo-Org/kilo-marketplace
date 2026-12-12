@@ -1,0 +1,18 @@
+id: toolrator
+name: Toolrator
+description: Your agent finds the right MCP server and calls it directly, without setting it up first. Search an open
+  catalog of MCP servers, then call the one you need; calls go straight from your machine to that server.
+author: toolrator
+url: https://github.com/toolrator/Toolrator
+category: search
+prerequisites:
+  - Node.js 20 or newer
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@toolrator/toolconnector@latest"]
+      }
