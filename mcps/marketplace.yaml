@@ -88,7 +88,7 @@ items:
         content: |
           {
             "command": "npx",
-            "args": ["-y", "@cancelyoursaas/ai-detector"]
+            "args": ["-y", "@cancelyoursaas/ai-detector@0.2.2"]
           }
         prerequisites:
           - Node.js
@@ -2084,7 +2084,7 @@ items:
         content: |
           {
             "command": "npx",
-            "args": ["-y", "@cancelyoursaas/hookcut-mcp"]
+            "args": ["-y", "@cancelyoursaas/hookcut-mcp@0.1.3"]
           }
         prerequisites:
           - Node.js
@@ -3709,11 +3709,81 @@ items:
         content: |
           {
             "command": "npx",
-            "args": ["-y", "@cancelyoursaas/publishr-mcp"]
+            "args": ["-y", "@cancelyoursaas/publishr-mcp@0.1.3"],
+            "env": {
+              "PUBLISHR_LLM_API_KEY": "{{PUBLISHR_LLM_API_KEY}}",
+              "WP_SITE_URL": "{{WP_SITE_URL}}",
+              "WP_USERNAME": "{{WP_USERNAME}}",
+              "WP_APP_PASSWORD": "{{WP_APP_PASSWORD}}",
+              "GHOST_ADMIN_URL": "{{GHOST_ADMIN_URL}}",
+              "GHOST_ADMIN_API_KEY": "{{GHOST_ADMIN_API_KEY}}",
+              "NOTION_TOKEN": "{{NOTION_TOKEN}}",
+              "NOTION_DATABASE_ID": "{{NOTION_DATABASE_ID}}",
+              "SHOPIFY_STORE_DOMAIN": "{{SHOPIFY_STORE_DOMAIN}}",
+              "SHOPIFY_ACCESS_TOKEN": "{{SHOPIFY_ACCESS_TOKEN}}",
+              "HUBSPOT_ACCESS_TOKEN": "{{HUBSPOT_ACCESS_TOKEN}}",
+              "PUBLISH_WEBHOOK_URL": "{{PUBLISH_WEBHOOK_URL}}",
+              "PUBLISH_WEBHOOK_SECRET": "{{PUBLISH_WEBHOOK_SECRET}}"
+            }
           }
+        parameters:
+          - name: OpenAI-compatible LLM API Key (for write_article)
+            key: PUBLISHR_LLM_API_KEY
+            placeholder: sk-...
+            optional: true
+          - name: WordPress Site URL
+            key: WP_SITE_URL
+            placeholder: https://yoursite.com
+            optional: true
+          - name: WordPress Username
+            key: WP_USERNAME
+            placeholder: editor
+            optional: true
+          - name: WordPress Application Password
+            key: WP_APP_PASSWORD
+            placeholder: xxxx xxxx xxxx xxxx
+            optional: true
+          - name: Ghost Admin URL
+            key: GHOST_ADMIN_URL
+            placeholder: https://yoursite.com
+            optional: true
+          - name: Ghost Admin API Key
+            key: GHOST_ADMIN_API_KEY
+            placeholder: id:secret
+            optional: true
+          - name: Notion Token
+            key: NOTION_TOKEN
+            placeholder: secret_...
+            optional: true
+          - name: Notion Database ID
+            key: NOTION_DATABASE_ID
+            placeholder: your_notion_database_id
+            optional: true
+          - name: Shopify Store Domain
+            key: SHOPIFY_STORE_DOMAIN
+            placeholder: your-store.myshopify.com
+            optional: true
+          - name: Shopify Access Token
+            key: SHOPIFY_ACCESS_TOKEN
+            placeholder: shpat_...
+            optional: true
+          - name: HubSpot Access Token
+            key: HUBSPOT_ACCESS_TOKEN
+            placeholder: pat-...
+            optional: true
+          - name: Publish Webhook URL
+            key: PUBLISH_WEBHOOK_URL
+            placeholder: https://example.com/webhook
+            optional: true
+          - name: Publish Webhook Secret
+            key: PUBLISH_WEBHOOK_SECRET
+            placeholder: your_webhook_secret
+            optional: true
         prerequisites:
           - Node.js
           - uv (fetches Python)
+          - Account and credentials for your target CMS (WordPress, Ghost, Notion, Shopify, HubSpot or webhook; optional
+            for scoring and briefs)
   - id: puppeteer
     name: Puppeteer
     description: Provides browser automation capabilities using Puppeteer, enabling web page interaction, screenshots, and
@@ -4213,10 +4283,50 @@ items:
         content: |
           {
             "command": "npx",
-            "args": ["-y", "@cancelyoursaas/seo-mcp"]
+            "args": ["-y", "@cancelyoursaas/seo-mcp@0.3.2"],
+            "env": {
+              "GOOGLE_CLIENT_ID": "{{GOOGLE_CLIENT_ID}}",
+              "GOOGLE_CLIENT_SECRET": "{{GOOGLE_CLIENT_SECRET}}",
+              "GOOGLE_REFRESH_TOKEN": "{{GOOGLE_REFRESH_TOKEN}}",
+              "BING_API_KEY": "{{BING_API_KEY}}",
+              "INDEXNOW_KEY": "{{INDEXNOW_KEY}}",
+              "GOOGLE_API_KEY": "{{GOOGLE_API_KEY}}",
+              "ANTHROPIC_API_KEY": "{{ANTHROPIC_API_KEY}}"
+            }
           }
+        parameters:
+          - name: Google OAuth Client ID
+            key: GOOGLE_CLIENT_ID
+            placeholder: your_google_client_id
+            optional: true
+          - name: Google OAuth Client Secret
+            key: GOOGLE_CLIENT_SECRET
+            placeholder: your_google_client_secret
+            optional: true
+          - name: Google OAuth Refresh Token
+            key: GOOGLE_REFRESH_TOKEN
+            placeholder: your_google_refresh_token
+            optional: true
+          - name: Bing Webmaster API Key
+            key: BING_API_KEY
+            placeholder: your_bing_api_key
+            optional: true
+          - name: IndexNow Key
+            key: INDEXNOW_KEY
+            placeholder: your_indexnow_key
+            optional: true
+          - name: Google PageSpeed API Key
+            key: GOOGLE_API_KEY
+            placeholder: your_google_api_key
+            optional: true
+          - name: Anthropic API Key
+            key: ANTHROPIC_API_KEY
+            placeholder: sk-ant-...
+            optional: true
         prerequisites:
           - Node.js
+          - Google Cloud OAuth client / Bing Webmaster / IndexNow / Anthropic accounts (optional; crawling, scan_page
+            and ai_readiness need no credentials)
   - id: sequentialthinking
     name: Sequential Thinking
     description: A structured problem-solving tool that enables step-by-step analysis, thought revision, and branching logic
@@ -4306,7 +4416,7 @@ items:
         content: |
           {
             "command": "npx",
-            "args": ["-y", "@cancelyoursaas/slidecut-mcp"],
+            "args": ["-y", "@cancelyoursaas/slidecut-mcp@0.1.5"],
             "env": {
               "UNSPLASH_ACCESS_KEY": "{{UNSPLASH_ACCESS_KEY}}"
             }
@@ -4962,11 +5072,13 @@ items:
         content: |
           {
             "command": "npx",
-            "args": ["-y", "@cancelyoursaas/x-mcp"]
+            "args": ["-y", "@cancelyoursaas/x-mcp@0.1.5"]
           }
         prerequisites:
-          - Node.js
-          - Chrome with the bundled x-mcp extension loaded once
+          - Node.js 20+
+          - Chrome (or Chromium) logged into x.com
+          - Bundled Chrome extension loaded once in chrome://extensions (Developer mode -> Load unpacked) from the
+            folder printed by "npx -y @cancelyoursaas/x-mcp@0.1.5 extension-path"
   - id: youtube
     name: YouTube Subtitles
     description: Downloads and extracts YouTube video subtitles using yt-dlp, enabling AI assistants to analyze and

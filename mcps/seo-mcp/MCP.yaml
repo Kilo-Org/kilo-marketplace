@@ -10,7 +10,46 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@cancelyoursaas/seo-mcp"]
+        "args": ["-y", "@cancelyoursaas/seo-mcp@0.3.2"],
+        "env": {
+          "GOOGLE_CLIENT_ID": "{{GOOGLE_CLIENT_ID}}",
+          "GOOGLE_CLIENT_SECRET": "{{GOOGLE_CLIENT_SECRET}}",
+          "GOOGLE_REFRESH_TOKEN": "{{GOOGLE_REFRESH_TOKEN}}",
+          "BING_API_KEY": "{{BING_API_KEY}}",
+          "INDEXNOW_KEY": "{{INDEXNOW_KEY}}",
+          "GOOGLE_API_KEY": "{{GOOGLE_API_KEY}}",
+          "ANTHROPIC_API_KEY": "{{ANTHROPIC_API_KEY}}"
+        }
       }
+    parameters:
+      - name: Google OAuth Client ID
+        key: GOOGLE_CLIENT_ID
+        placeholder: your_google_client_id
+        optional: true
+      - name: Google OAuth Client Secret
+        key: GOOGLE_CLIENT_SECRET
+        placeholder: your_google_client_secret
+        optional: true
+      - name: Google OAuth Refresh Token
+        key: GOOGLE_REFRESH_TOKEN
+        placeholder: your_google_refresh_token
+        optional: true
+      - name: Bing Webmaster API Key
+        key: BING_API_KEY
+        placeholder: your_bing_api_key
+        optional: true
+      - name: IndexNow Key
+        key: INDEXNOW_KEY
+        placeholder: your_indexnow_key
+        optional: true
+      - name: Google PageSpeed API Key
+        key: GOOGLE_API_KEY
+        placeholder: your_google_api_key
+        optional: true
+      - name: Anthropic API Key
+        key: ANTHROPIC_API_KEY
+        placeholder: sk-ant-...
+        optional: true
     prerequisites:
       - Node.js
+      - Google Cloud OAuth client / Bing Webmaster / IndexNow / Anthropic accounts (optional; crawling, scan_page and ai_readiness need no credentials)

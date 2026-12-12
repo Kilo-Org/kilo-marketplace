@@ -10,7 +10,7 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@cancelyoursaas/hookcut-mcp"]
+        "args": ["-y", "@cancelyoursaas/hookcut-mcp@0.1.3"]
       }
     prerequisites:
       - Node.js

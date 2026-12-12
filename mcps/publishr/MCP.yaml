@@ -10,8 +10,77 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@cancelyoursaas/publishr-mcp"]
+        "args": ["-y", "@cancelyoursaas/publishr-mcp@0.1.3"],
+        "env": {
+          "PUBLISHR_LLM_API_KEY": "{{PUBLISHR_LLM_API_KEY}}",
+          "WP_SITE_URL": "{{WP_SITE_URL}}",
+          "WP_USERNAME": "{{WP_USERNAME}}",
+          "WP_APP_PASSWORD": "{{WP_APP_PASSWORD}}",
+          "GHOST_ADMIN_URL": "{{GHOST_ADMIN_URL}}",
+          "GHOST_ADMIN_API_KEY": "{{GHOST_ADMIN_API_KEY}}",
+          "NOTION_TOKEN": "{{NOTION_TOKEN}}",
+          "NOTION_DATABASE_ID": "{{NOTION_DATABASE_ID}}",
+          "SHOPIFY_STORE_DOMAIN": "{{SHOPIFY_STORE_DOMAIN}}",
+          "SHOPIFY_ACCESS_TOKEN": "{{SHOPIFY_ACCESS_TOKEN}}",
+          "HUBSPOT_ACCESS_TOKEN": "{{HUBSPOT_ACCESS_TOKEN}}",
+          "PUBLISH_WEBHOOK_URL": "{{PUBLISH_WEBHOOK_URL}}",
+          "PUBLISH_WEBHOOK_SECRET": "{{PUBLISH_WEBHOOK_SECRET}}"
+        }
       }
+    parameters:
+      - name: OpenAI-compatible LLM API Key (for write_article)
+        key: PUBLISHR_LLM_API_KEY
+        placeholder: sk-...
+        optional: true
+      - name: WordPress Site URL
+        key: WP_SITE_URL
+        placeholder: https://yoursite.com
+        optional: true
+      - name: WordPress Username
+        key: WP_USERNAME
+        placeholder: editor
+        optional: true
+      - name: WordPress Application Password
+        key: WP_APP_PASSWORD
+        placeholder: xxxx xxxx xxxx xxxx
+        optional: true
+      - name: Ghost Admin URL
+        key: GHOST_ADMIN_URL
+        placeholder: https://yoursite.com
+        optional: true
+      - name: Ghost Admin API Key
+        key: GHOST_ADMIN_API_KEY
+        placeholder: id:secret
+        optional: true
+      - name: Notion Token
+        key: NOTION_TOKEN
+        placeholder: secret_...
+        optional: true
+      - name: Notion Database ID
+        key: NOTION_DATABASE_ID
+        placeholder: your_notion_database_id
+        optional: true
+      - name: Shopify Store Domain
+        key: SHOPIFY_STORE_DOMAIN
+        placeholder: your-store.myshopify.com
+        optional: true
+      - name: Shopify Access Token
+        key: SHOPIFY_ACCESS_TOKEN
+        placeholder: shpat_...
+        optional: true
+      - name: HubSpot Access Token
+        key: HUBSPOT_ACCESS_TOKEN
+        placeholder: pat-...
+        optional: true
+      - name: Publish Webhook URL
+        key: PUBLISH_WEBHOOK_URL
+        placeholder: https://example.com/webhook
+        optional: true
+      - name: Publish Webhook Secret
+        key: PUBLISH_WEBHOOK_SECRET
+        placeholder: your_webhook_secret
+        optional: true
     prerequisites:
       - Node.js
       - uv (fetches Python)
+      - Account and credentials for your target CMS (WordPress, Ghost, Notion, Shopify, HubSpot or webhook; optional for scoring and briefs)

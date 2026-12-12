@@ -10,8 +10,9 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@cancelyoursaas/x-mcp"]
+        "args": ["-y", "@cancelyoursaas/x-mcp@0.1.5"]
       }
     prerequisites:
-      - Node.js
-      - Chrome with the bundled x-mcp extension loaded once
+      - Node.js 20+
+      - Chrome (or Chromium) logged into x.com
+      - Bundled Chrome extension loaded once in chrome://extensions (Developer mode -> Load unpacked) from the folder printed by "npx -y @cancelyoursaas/x-mcp@0.1.5 extension-path"

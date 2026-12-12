@@ -10,7 +10,7 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@cancelyoursaas/ai-detector"]
+        "args": ["-y", "@cancelyoursaas/ai-detector@0.2.2"]
       }
     prerequisites:
       - Node.js

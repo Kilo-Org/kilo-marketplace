@@ -10,7 +10,7 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@cancelyoursaas/slidecut-mcp"],
+        "args": ["-y", "@cancelyoursaas/slidecut-mcp@0.1.5"],
         "env": {
           "UNSPLASH_ACCESS_KEY": "{{UNSPLASH_ACCESS_KEY}}"
         }
