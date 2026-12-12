@@ -1,0 +1,17 @@
+id: chime-scheduler
+name: Chime Scheduler
+description: Schedules, publishes, edits and cancels posts on your own LinkedIn, X, YouTube, Pinterest, Bluesky, Mastodon,
+  Dev.to, Slack, Discord and other accounts at a time on your clock, via Chime Scheduler's hosted OAuth server.
+author: Wednesday Solutions
+url: https://github.com/wednesday-solutions/chime-scheduler
+category: productivity
+prerequisites:
+  - MCP client with OAuth support
+  - "Accounts on the networks you post to, connected from a sign-in link the first time you post (free on every network except X, where posts cost 5 cents, or 75 cents with a link, from prepaid credit)"
+content:
+  - name: Chime Scheduler hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://schedule.getchime.co/mcp"
+      }
