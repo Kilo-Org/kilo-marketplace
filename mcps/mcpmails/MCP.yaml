@@ -1,0 +1,30 @@
+id: mcpmails
+name: MCPMails
+description: Remote Streamable HTTP MCP server (85+ tools) for sending real physical USPS mail (4x6/6x9 photo postcards from $1.49, First-Class letters from $1.87, USPS Certified Mail with Electronic Return Receipt $12.99, MICR checks, bulk CSV, EDDM street drops) and managing bare-metal custom-domain email fleets with Stripe Checkout or HTTP x402 Base Mainnet USDC.
+author: FlicLabs
+url: https://github.com/FlicLabs/mcpmails-mcp
+category: productivity
+prerequisites:
+  - MCP client with Streamable HTTP support (zero-auth for physical quotes, USPS carrier routes, and $5 agent vouchers)
+  - Optional MCPMails Bearer API key (or free 1-click 24h sandbox key at https://mcpmails.com/docs#mcp-sandbox) for full workspace operations
+content:
+  - name: Hosted Streamable HTTP (Zero-Auth Quotes, Routes & Vouchers)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcpmails.com/mcp"
+      }
+  - name: Hosted Streamable HTTP (Full Workspace with API Key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcpmails.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{MCPMAILS_API_KEY}}"
+        }
+      }
+parameters:
+  - name: MCPMails API Key
+    key: MCPMAILS_API_KEY
+    placeholder: mcm_your_agent_key_here
+    optional: true
