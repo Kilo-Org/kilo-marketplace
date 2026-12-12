@@ -11,6 +11,6 @@ content:
   - name: Hosted MCP
     content: |
       {
-        "type": "remote",
+        "type": "streamable-http",
         "url": "https://remembrance.dev/api/mcp"
       }
