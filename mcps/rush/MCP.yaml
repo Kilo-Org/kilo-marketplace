@@ -1,0 +1,19 @@
+id: rush
+name: Rush
+description: Hand a task to an agent you define on Rush and get back a pull request with checks, a report, files or an
+  answer, with the record and cost of every run. Start runs, wait on them, send follow-ups, read what changed, stop
+  them, and save reusable agents with standing instructions.
+author: Phoenix
+url: https://github.com/phnx-labs/rush-mcp
+category: development
+prerequisites:
+  - Rush account (https://getrush.ai)
+  - MCP client with OAuth support
+  - For tasks on code, the Rush GitHub App installed on the repository
+content:
+  - name: Rush hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.phoenix.so/mcp"
+      }
