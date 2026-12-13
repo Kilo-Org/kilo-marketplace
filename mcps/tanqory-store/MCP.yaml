@@ -1,0 +1,27 @@
+id: tanqory-store
+name: Tanqory Store
+description: >-
+  Connect a Tanqory store to inspect products, collections, inventory, content,
+  themes, and store readiness within the access you approve. Supported changes
+  require a preview and confirmation. A Tanqory account and store access are required.
+author: Tanqory
+url: https://github.com/tanqory/mcp-connectors
+category: business
+prerequisites:
+  - A Tanqory account with access to a store
+  - Complete OAuth sign-in and choose the store and access to approve
+  - >-
+    The observed Kilo CLI OAuth request included broader permissions than the
+    read-only starter, including write access. Review the Tanqory consent screen
+    and continue only if you intend to grant every requested permission.
+  - >-
+    Authenticated tool execution in Kilo has not yet been qualified. See
+    https://github.com/tanqory/mcp-connectors/blob/main/KILO.md for test status
+    and the OAuth scope caveat.
+content:
+  - name: Remote HTTP with OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.tanqory.com"
+      }
