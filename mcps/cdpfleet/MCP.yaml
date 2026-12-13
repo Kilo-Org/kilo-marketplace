@@ -1,0 +1,28 @@
+id: cdpfleet
+name: cdpfleet
+description: Real remote browsers for automation and testing. Drive Chrome, Firefox and more, take screenshots, compare a page across countries and check links, errors and SEO.
+author: cdpfleet
+url: https://github.com/cdpfleet/cdpfleet
+category: web-automation
+prerequisites:
+  - cdpfleet account
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://cdpfleet.com/mcp"
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "cdpfleet-mcp"],
+        "env": { "CDPFLEET_API_KEY": "{{CDPFLEET_API_KEY}}" }
+      }
+    parameters:
+      - name: API Key
+        key: CDPFLEET_API_KEY
+        placeholder: your_api_key
