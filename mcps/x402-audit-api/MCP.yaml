@@ -7,6 +7,42 @@ category: development
 prerequisites:
   - 'USDC on Base for paid tool calls: unpaid calls return an HTTP 402 x402 challenge; settle per call via the REST routes in the linked docs (query $0.01, market-pulse $0.01, address-risk $0.02, solana-token-audit $0.05, security-scan $0.10 USDC) and confirm spend in your MCP client before paying (clients without x402 payment support cannot execute paid tools/call)'
   - 'No account, API key or wallet key is required to connect. Data handling: the auditor is stateless and stores none of the submitted content; inputs are processed only to compute the audit result (see linked docs)'
+x402:
+  enabled: true
+  network: eip155:8453
+  asset: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+  payTo: 0x86AC907eaB1a45A7c1d8c5Fe5264e72C017378fE
+  maxTimeoutSeconds: 60
+  pricing:
+    query: 10000
+    market-pulse: 10000
+    address-risk: 20000
+    solana-token-audit: 50000
+    security-scan: 100000
+  cost_guide:
+    title: "x402 Audit API — Coste por llamada y confirmación de gasto"
+    currency: USDC
+    network: Base (eip155:8453)
+    note: >
+      Cada llamada a un endpoint de auditoría requiere un pago x402 previo.
+      El monto se indica en el encabezado de desafío 402 (x-payment).
+      No se ejecuta tools/call sin pago verificado (responde 402 challenge).
+    confirmation_required: true
+    confirmation_text: >
+      Al invocar este servidor MCP aceptas pagar el monto indicado en el
+      desafío x402 de cada endpoint, en USDC sobre Base, a la dirección payTo
+      registrada. El gasto se confirma explícitamente antes de cada tools/call.
+  terms:
+    title: Términos de uso x402 Audit API
+    url: https://x402-audit-api.mud-decimal-451.workers.dev/skill.md
+    note: >
+      Enlace público a términos de uso, costo y política de privacidad del
+      servicio x402 Audit API (requisito #1081).
+  privacy:
+    title: Política de privacidad x402 Audit API
+    url: https://x402-audit-api.mud-decimal-451.workers.dev/skill.md
+    note: >
+      Enlace público a la política de privacidad del servicio (requisito #1081).
 content:
   - name: Remote
     content: |
@@ -14,3 +50,19 @@ content:
         "type": "streamable-http",
         "url": "https://x402-mcp-bridge.mud-decimal-451.workers.dev/mcp"
       }
+resources:
+  - name: query
+    description: Consulta de inteligencia de mercado x402 (pagado)
+    x402_amount: 10000
+  - name: market-pulse
+    description: Pulso de mercado x402 (pagado)
+    x402_amount: 10000
+  - name: address-risk
+    description: Riesgo de dirección blockchain x402 (pagado)
+    x402_amount: 20000
+  - name: solana-token-audit
+    description: Auditoría de token Solana x402 (pagado)
+    x402_amount: 50000
+  - name: security-scan
+    description: Escaneo de seguridad x402 (pagado)
+    x402_amount: 100000
