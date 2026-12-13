@@ -1,0 +1,23 @@
+id: justrank
+name: JustRank
+description: SEO for your website through a hosted MCP server, with site health, keywords, article planning and publishing, and Google Search Console data.
+author: JustRank
+url: https://justrank.it/mcp
+category: productivity
+prerequisites:
+  - A JustRank account
+  - An agent key from the JustRank panel
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://justrank.it/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{JUSTRANK_AGENT_KEY}}"
+        }
+      }
+parameters:
+  - name: JustRank agent key
+    key: JUSTRANK_AGENT_KEY
+    placeholder: your_justrank_agent_key
