@@ -20,29 +20,29 @@ x402:
     solana-token-audit: 50000
     security-scan: 100000
   cost_guide:
-    title: "x402 Audit API — Coste por llamada y confirmación de gasto"
+    title: "x402 Audit API — Cost per Call and Spend Confirmation"
     currency: USDC
     network: Base (eip155:8453)
     note: >
-      Cada llamada a un endpoint de auditoría requiere un pago x402 previo.
-      El monto se indica en el encabezado de desafío 402 (x-payment).
-      No se ejecuta tools/call sin pago verificado (responde 402 challenge).
+      Each call to an audit endpoint requires a prior x402 payment.
+      The amount is indicated in the 402 challenge header (x-payment).
+      tools/call does not execute without verified payment (responds with 402 challenge).
     confirmation_required: true
     confirmation_text: >
-      Al invocar este servidor MCP aceptas pagar el monto indicado en el
-      desafío x402 de cada endpoint, en USDC sobre Base, a la dirección payTo
-      registrada. El gasto se confirma explícitamente antes de cada tools/call.
+      By invoking this MCP server you agree to pay the amount indicated in
+      the x402 challenge for each endpoint, in USDC on Base, to the registered
+      payTo address. The spend is explicitly confirmed before each tools/call.
   terms:
-    title: Términos de uso x402 Audit API
+    title: x402 Audit API Terms of Use
     url: https://x402-audit-api.mud-decimal-451.workers.dev/skill.md
     note: >
-      Enlace público a términos de uso, costo y política de privacidad del
-      servicio x402 Audit API (requisito #1081).
+      Public link to terms of use, pricing, and privacy policy of the
+      x402 Audit API service (requirement #1081).
   privacy:
-    title: Política de privacidad x402 Audit API
+    title: x402 Audit API Privacy Policy
     url: https://x402-audit-api.mud-decimal-451.workers.dev/skill.md
     note: >
-      Enlace público a la política de privacidad del servicio (requisito #1081).
+      Public link to the privacy policy of the service (requirement #1081).
 content:
   - name: Remote
     content: |
@@ -52,17 +52,17 @@ content:
       }
 resources:
   - name: query
-    description: Consulta de inteligencia de mercado x402 (pagado)
+    description: x402 market intelligence query (paid)
     x402_amount: 10000
   - name: market-pulse
-    description: Pulso de mercado x402 (pagado)
+    description: x402 market pulse (paid)
     x402_amount: 10000
   - name: address-risk
-    description: Riesgo de dirección blockchain x402 (pagado)
+    description: x402 blockchain address risk (paid)
     x402_amount: 20000
   - name: solana-token-audit
-    description: Auditoría de token Solana x402 (pagado)
+    description: x402 Solana token audit (paid)
     x402_amount: 50000
   - name: security-scan
-    description: Escaneo de seguridad x402 (pagado)
+    description: x402 security scan (paid)
     x402_amount: 100000
