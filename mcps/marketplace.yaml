@@ -4117,25 +4117,25 @@ items:
         content: |
           {
             "type": "streamable-http",
-            "url": "https://saveyourclicks.com/mcp/gsc"
+            "url": "https://saveyourclicks.com/mcp/gsc?via=kilo"
           }
       - name: Search Console (full access)
         content: |
           {
             "type": "streamable-http",
-            "url": "https://saveyourclicks.com/mcp/gsc-full"
+            "url": "https://saveyourclicks.com/mcp/gsc-full?via=kilo"
           }
       - name: Google Analytics 4
         content: |
           {
             "type": "streamable-http",
-            "url": "https://saveyourclicks.com/mcp/ga4"
+            "url": "https://saveyourclicks.com/mcp/ga4?via=kilo"
           }
       - name: Google Ads
         content: |
           {
             "type": "streamable-http",
-            "url": "https://saveyourclicks.com/mcp/gads"
+            "url": "https://saveyourclicks.com/mcp/gads?via=kilo"
           }
   - id: sentry
     name: Sentry
