@@ -10,6 +10,14 @@ category: business
 prerequisites:
   - A Tanqory account with access to a store
   - Complete OAuth sign-in and choose the store and access to approve
+  - >-
+    The observed Kilo CLI OAuth request included broader permissions than the
+    read-only starter, including write access. Review the Tanqory consent screen
+    and continue only if you intend to grant every requested permission.
+  - >-
+    Authenticated tool execution in Kilo has not yet been qualified. See
+    https://github.com/tanqory/mcp-connectors/blob/main/KILO.md for test status
+    and the OAuth scope caveat.
 content:
   - name: Remote HTTP with OAuth
     content: |
