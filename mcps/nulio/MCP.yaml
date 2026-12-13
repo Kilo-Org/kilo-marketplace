@@ -1,0 +1,23 @@
+id: nulio
+name: Nulio
+description: Use Kilo Code to answer questions about the data in your company's 1C:Enterprise databases with the 1C rights of your own 1C user. It lists your databases, finds objects and their fields, reads catalogs, documents and register balances and turnovers, counts rows and sums, runs read-only 1C queries and reads attached files. Changes to catalogs and documents go through a preview that the person confirms before anything is written. Connections go through Nulio's hosted third-party MCP server at https://nulio.ru/mcp with OAuth 2.1 browser sign-in; a connector on the office computer with 1C relays the requests to the database.
+author: Nulio
+url: https://github.com/netbka/nulio-plugins
+category: business
+prerequisites:
+  - A Nulio organization at https://nulio.ru with a connected 1C:Enterprise database
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://nulio.ru/mcp"
+      }
+  - name: NPX bridge (mcp-remote)
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "mcp-remote@0.15.1", "https://nulio.ru/mcp"]
+      }
