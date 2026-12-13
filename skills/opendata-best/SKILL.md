@@ -1,8 +1,8 @@
 ---
 name: opendata-best
 description: >-
-  Collect live, structured public web data through the OpenData Best MCP server
-  (114 sources across ecommerce, travel, jobs, real estate, food delivery,
+  Collect live, structured public web data through the OpenData Shop MCP server
+  (240+ sources across ecommerce, travel, jobs, real estate, food delivery,
   events, local businesses, app stores and more). Use when the user wants
   current product prices or listings from marketplaces such as Amazon, eBay,
   Walmart or Shopee; hotel and rental prices from Booking, Airbnb or Agoda; job
@@ -25,11 +25,11 @@ metadata:
     commit: ea2c67d728c71eca2501206121d3d03ba8189529
 ---
 
-# OpenData Best: live web data as rows
+# OpenData Shop: live web data as rows
 
-OpenData Best is a remote MCP server that runs a collection job on a public website and returns
+OpenData Shop is a remote MCP server that runs a collection job on a public website and returns
 one row per entity (one product, one listing, one job, one review). Each call reaches the live site,
-so results are current. Billing is per delivered row from the user's prepaid wallet.
+so results are current. Billing is per delivered row from the user's OpenData Shop balance.
 
 - Main server (sign-in or API key): `https://ai.opendata.best/mcp`
 - Free catalog browsing, no account: `https://ai.opendata.best/public/mcp`
@@ -48,7 +48,7 @@ Look for the OpenData tools in your tool list: `search_sources`, `describe_sourc
   calls as a substitute, and never ask the user to paste an API key into the chat.
 - **401 / `authentication_required`:** the user has not signed in. OAuth-capable clients show a
   sign-in or "authorize" action for the server; otherwise the user creates an `odk_...` key at
-  https://shop.opendata.best/pages/account/ai and puts it in the client config or the
+  https://shop.opendata.best/pages/ai and puts it in the client config or the
   `OPENDATA_API_KEY` environment variable. The free `/public/mcp` endpoint can still browse the catalog.
 
 ## Workflow

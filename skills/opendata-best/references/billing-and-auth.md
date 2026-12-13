@@ -4,7 +4,7 @@
 
 | Endpoint | Auth | Tools |
 |---|---|---|
-| `https://ai.opendata.best/mcp` | OAuth 2.1 sign-in or API key | `search_sources`, `describe_source`, `run_extraction`, `get_job_results`, `get_account_usage` across all 114 sources |
+| `https://ai.opendata.best/mcp` | OAuth 2.1 sign-in or API key | `search_sources`, `describe_source`, `run_extraction`, `get_job_results`, `get_account_usage` across all 240+ sources |
 | `https://ai.opendata.best/public/mcp` | none | the same tool names for catalog browsing without an account; collection runs need a signed-in account |
 | `https://ai.opendata.best/pack/<vertical>/mcp` | OAuth or API key | one concrete tool per endpoint for a single vertical (`GET https://ai.opendata.best/packs` lists them) |
 | `https://ai.opendata.best/s/<site>/mcp` | OAuth or API key | concrete tools of one source, for clients that prefer a small fixed tool set |
@@ -17,7 +17,7 @@ All endpoints speak MCP over Streamable HTTP and are stateless (no session affin
   scopes `ai:extract` and `ai:read`. Discovery starts from the `WWW-Authenticate` header of a 401
   on `/mcp` (`/.well-known/oauth-protected-resource/mcp`). Clients that support MCP OAuth just need
   the URL; the user signs in at shop.opendata.best and approves access.
-- **API key.** Create an `odk_...` key at https://shop.opendata.best/pages/account/ai. Send it as
+- **API key.** Create an `odk_...` key at https://shop.opendata.best/pages/ai. Send it as
   `Authorization: Bearer odk_...` (or `x-api-key: odk_...`). Keep it in an environment variable
   such as `OPENDATA_API_KEY` or the client's secret store, never in a chat message or a committed file.
 

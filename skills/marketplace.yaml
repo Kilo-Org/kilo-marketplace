@@ -1855,7 +1855,7 @@ items:
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/microsoft-docs.tar.gz
   - id: opendata-best
     description: >-
-      Collect live, structured public web data through the OpenData Best MCP server (114 sources across ecommerce,
+      Collect live, structured public web data through the OpenData Shop MCP server (240+ sources across ecommerce,
       travel, jobs, real estate, food delivery, events, local businesses, app stores and more). Use when the user wants
       current product prices or listings from marketplaces such as Amazon, eBay, Walmart or Shopee; hotel and rental
       prices from Booking, Airbnb or Agoda; job postings from Indeed or Glassdoor; property listings from Zillow,

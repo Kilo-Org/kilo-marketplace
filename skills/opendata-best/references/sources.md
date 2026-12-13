@@ -1,6 +1,6 @@
 # Sources by vertical
 
-114 sources are available through `https://ai.opendata.best/mcp`. Use the slug in
+240+ sources are available through `https://ai.opendata.best/mcp`. Use the slug in
 `describe_source` and `run_extraction`. Prices are per delivered row; `max rows` is the most
 one call returns (page further with `get_job_results`). This list is generated from the live
 catalog; `search_sources` with an empty query always has the current list.
