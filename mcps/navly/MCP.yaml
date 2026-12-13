@@ -6,7 +6,8 @@ url: https://github.com/gbxhq/ilinks-mcp
 category: productivity
 prerequisites:
   - A Navly account and a personal token from https://navly.me/Me?tab=aiConnect
-  - Keep tool confirmations enabled for edits, deletions, and public site publishing.
+  - Review the package checksum and permissions at https://github.com/gbxhq/ilinks-mcp/tree/51b815ac3af67d0c0ce65e3072735093f74decef/distributions/navly/1.0.0
+  - Keep tool confirmations enabled in the client for edits, deletions, and public site publishing.
 content:
   - name: NPX
     prerequisites:
@@ -14,7 +15,7 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "--ignore-scripts", "https://navly.me/agent/navly-mcp.tgz"],
+        "args": ["-y", "--ignore-scripts", "https://raw.githubusercontent.com/gbxhq/ilinks-mcp/51b815ac3af67d0c0ce65e3072735093f74decef/distributions/navly/1.0.0/navly-mcp-1.0.0.tgz"],
         "env": {
           "NAVLY_API_BASE": "https://navly.me",
           "NAVLY_TOKEN": "{{NAVLY_TOKEN}}"
