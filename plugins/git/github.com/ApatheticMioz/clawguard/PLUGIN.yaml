@@ -4,5 +4,5 @@ description: Zero-dependency security scanner that audits AI agent infrastructur
 category: development
 author: ApatheticMioz
 url: https://github.com/ApatheticMioz/clawguard
-content: git:github.com/ApatheticMioz/clawguard@v0.8.0
+content: git:github.com/ApatheticMioz/clawguard@v0.14.2
 
