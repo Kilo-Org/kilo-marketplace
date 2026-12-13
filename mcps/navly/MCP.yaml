@@ -1,0 +1,26 @@
+id: navly
+name: Navly
+description: Organize bookmarks and folders, search Markdown notes, check account limits, and publish static Vibe sites from a Navly account.
+author: Navly
+url: https://github.com/gbxhq/ilinks-mcp
+category: productivity
+prerequisites:
+  - A Navly account and a personal token from https://navly.me/Me?tab=aiConnect
+  - Keep tool confirmations enabled for edits, deletions, and public site publishing.
+content:
+  - name: NPX
+    prerequisites:
+      - A supported Node.js LTS release with npm and npx
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "--ignore-scripts", "https://navly.me/agent/navly-mcp.tgz"],
+        "env": {
+          "NAVLY_API_BASE": "https://navly.me",
+          "NAVLY_TOKEN": "{{NAVLY_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Navly account token
+    key: NAVLY_TOKEN
+    placeholder: your_navly_token
