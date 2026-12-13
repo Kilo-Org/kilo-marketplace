@@ -1,0 +1,13 @@
+id: creditable
+name: Creditable
+description: Search investor submission requirements, compare startup credit routes and validate a project. Submitting a private application to Creditable requires explicit founder approval.
+author: Creditable
+url: https://github.com/FlicLabs/creditable-mcp
+category: business
+content:
+  - name: Creditable hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://creditable.vc/mcp"
+      }
