@@ -1,0 +1,32 @@
+id: xyvenra
+name: Xyvenra
+description: Remote MCP server for Xyvenra. Sign in with OAuth 2.1, or use a Xyvenra platform API key, and your assistant can create Cloud sites, Data projects, Studio apps and Mobile starters, deploy static HTML, and read and write Data tables.
+author: Ouroboros Apps LLC
+url: https://github.com/LAHutchins91/xyvenra-plugins
+category: development
+prerequisites:
+  - A Xyvenra account (every product has a free plan, no card)
+  - An OAuth-capable MCP client for browser sign-in, or a Xyvenra platform API key from https://xyvenra.com/app/keys
+content:
+  - name: Remote (Streamable HTTP, OAuth 2.1)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://xyvenra.com/api/mcp"
+      }
+  - name: Remote with platform API key
+    prerequisites:
+      - A Xyvenra platform API key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://xyvenra.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{XYVENRA_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Xyvenra platform API key
+    key: XYVENRA_API_KEY
+    placeholder: xyv_plat_...
+    optional: true
