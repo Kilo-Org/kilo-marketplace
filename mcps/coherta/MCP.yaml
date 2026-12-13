@@ -1,0 +1,16 @@
+id: coherta
+name: Coherta
+description: Review B2B sales campaigns, inspect lead lists and compare LinkedIn post performance in your Coherta workspace.
+author: Coherta
+url: https://github.com/Coherta/cursor
+category: business
+prerequisites:
+  - Coherta account with MCP access (https://www.coherta.com/uk/pricing)
+  - Complete the OAuth sign-in when connecting to the server.
+content:
+  - name: Coherta hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.coherta.com/mcp"
+      }
