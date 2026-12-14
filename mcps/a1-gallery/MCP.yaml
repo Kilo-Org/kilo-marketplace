@@ -2,7 +2,8 @@ id: a1-gallery
 name: A1 Gallery
 description: Real website design references for AI agents. Search a hand-curated gallery of live websites, sections and
   full pages by style, font, colour and technology, find font pairings used on real sites, and get design tokens
-  measured from live pages (palette, type scale, spacing, radius, layout).
+  measured from live pages (palette, type scale, spacing, radius, layout). Two tools also save sites to, or remove
+  them from, your own A1 boards.
 author: A1 Gallery
 url: https://github.com/a1-gallery/a1-mcp
 category: search
