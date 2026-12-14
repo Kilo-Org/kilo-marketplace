@@ -1,0 +1,23 @@
+id: indiecrm
+name: IndieCRM
+description: >-
+  Reviews sales pipelines, finds saved contacts and records deal activity in
+  IndieCRM through the signed-in user's workspace permissions. Also supports
+  record changes, permanent product deletion, eligible email campaigns and
+  metered research or meeting analysis, subject to authorization and service limits.
+author: IndieCRM
+url: https://github.com/danielsinewe/indiecrm-claude
+category: business
+prerequisites:
+  - IndieCRM account with access to the intended workspace
+  - Seven-day trial or paid subscription, currently USD 9 per month after the trial
+  - MCP client with Streamable HTTP and browser OAuth support
+  - Authorize the indiecrm:crm scope, which permits supported reads and writes
+  - Some tools require connected providers, beta access or usage credits
+content:
+  - name: IndieCRM hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://indiecrm.app/mcp"
+      }
