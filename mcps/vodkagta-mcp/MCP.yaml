@@ -1,0 +1,18 @@
+id: vodkagta-mcp
+name: Vodka GTA
+description: Analyze frame times, check VODKA hardware profiles and find GPU-specific troubleshooting guidance locally.
+author: lpm-ai
+url: https://github.com/lpm-ai/vodkagta-mcp
+category: data
+prerequisites:
+  - Node.js 22 or newer, npm and Git
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 22 or newer, npm and Git
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "github:lpm-ai/vodkagta-mcp#6e07ce086e997317262ccdbf5b242eb11e011a8d"],
+        "env": {"npm_config_ignore_scripts": "true"}
+      }
