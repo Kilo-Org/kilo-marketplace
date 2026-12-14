@@ -1,0 +1,16 @@
+id: awe
+name: awe
+description: Personal assistant MCP with memory, calendar, mail, files, reminders, and browser errands on your computer via Streamable HTTP and OAuth.
+author: awe
+url: https://mcp.awe.run/mcp
+category: productivity
+prerequisites:
+  - awe account
+  - MCP client with OAuth support
+content:
+  - name: awe hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.awe.run/mcp"
+      }

@@ -312,6 +312,25 @@ items:
           - name: Jira API Token
             key: JIRA_API_TOKEN
             placeholder: your_jira_api_token
+  - id: awe
+    name: awe
+    description: Personal assistant MCP with memory, calendar, mail, files, reminders, and browser
+      errands on your computer via Streamable HTTP and OAuth.
+    author: awe
+    url: https://mcp.awe.run/mcp
+    category: productivity
+    tags:
+      - productivity
+    prerequisites:
+      - awe account
+      - MCP client with OAuth support
+    content:
+      - name: awe hosted OAuth server
+        content: |
+          {
+            "type": "streamable-http",
+            "url": "https://mcp.awe.run/mcp"
+          }
   - id: aws
     name: AWS Managed MCP Server
     description: Connects to AWS's managed MCP service through the official SigV4 proxy, using local AWS credentials and an
