@@ -1,0 +1,16 @@
+id: norman-finance
+name: Norman Finance
+description: Find missing receipts, match payments to invoices and review German VAT or Polish JPK records in Norman.
+author: norman-finance
+url: https://github.com/norman-finance/norman-mcp-server
+category: business
+prerequisites:
+  - A Norman account with access to the company you want to review
+  - An MCP client that supports OAuth for remote servers
+content:
+  - name: Hosted server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.norman.finance/mcp"
+      }
