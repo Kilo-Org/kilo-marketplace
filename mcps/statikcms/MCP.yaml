@@ -7,8 +7,9 @@ url: https://github.com/zonayedpca/statikcms-agent-integrations
 category: productivity
 prerequisites:
   - A StatikCMS account (sign in with GitHub or Google; one is created at first sign-in)
+  - An MCP client with OAuth support
 content:
-  - name: Remote Server
+  - name: Remote OAuth Server
     content: |
       {
         "type": "streamable-http",
