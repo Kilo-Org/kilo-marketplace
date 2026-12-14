@@ -1,0 +1,15 @@
+id: papergarden
+name: papergarden
+description: Make a personalized illustrated book in a chat, with the people in it painted from your photos, and order it as a printed hardcover. Hosted server with OAuth sign-in, nothing to install.
+author: papergarden
+url: https://github.com/ocluf/papergarden-mcp
+category: productivity
+prerequisites:
+  - A papergarden account (sign-in opens in the browser)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://papergarden.ai/mcp"
+      }
