@@ -1,0 +1,15 @@
+id: bellyfed
+name: BellyFed
+description: Create and manage BellyFed trips, photos, posters, books, spending, prep lists, and food notes.
+author: BellyFed
+url: https://github.com/BellyFed/bellyfed-mcp
+category: productivity
+prerequisites:
+  - Sign in with a BellyFed account and approve the requested permissions.
+content:
+  - name: BellyFed
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.bellyfed.com/mcp"
+      }
