@@ -1,0 +1,16 @@
+id: awe
+name: Awe
+description: Personal assistant MCP for memory, calendar, mail, files, reminders, and browser
+  errands on your machine, with approval gates for anything that leaves.
+author: Awe Labs
+url: https://github.com/awehq/awe-mcp
+category: productivity
+prerequisites:
+  - An awe account (sign up via OAuth when connecting)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.awe.run/mcp"
+      }
