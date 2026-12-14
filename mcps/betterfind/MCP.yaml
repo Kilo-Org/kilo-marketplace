@@ -1,0 +1,16 @@
+id: betterfind
+name: betterfind AI
+description: Shows how often ChatGPT, Gemini, Perplexity and Claude recommend your business, which competitors they name instead, and what to change. A free check of what ChatGPT says about any website works without an account.
+author: Spiral Lab
+url: https://github.com/Spirallab-official/betterfind-mcp
+category: business
+prerequisites:
+  - betterfind AI account (only for the account tools)
+  - MCP client with OAuth support
+content:
+  - name: betterfind AI hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.betterfind.ai/mcp"
+      }
