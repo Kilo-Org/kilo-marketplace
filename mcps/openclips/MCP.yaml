@@ -1,0 +1,15 @@
+id: openclips
+name: OpenClips MCP
+description: Generate AI videos, images and ads in OpenClips from Kilo. Make product ads, UGC clips, cinematic spots, Reels with captions, product images and static ads from a product link or photo, using 107 live models, with the exact credit cost shown before each render. Hosted Streamable HTTP endpoint with OAuth sign-in, no API key. Connecting is free; new accounts get 30 signup credits; paid plans from $9/month.
+author: OpenClips (Coinis)
+url: https://openclips.ai/mcp/
+category: business
+prerequisites:
+  - OpenClips account (free to create)
+content:
+  - name: Remote (Streamable HTTP, OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.openclips.ai"
+      }
