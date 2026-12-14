@@ -1,18 +1,19 @@
 id: x402-mcp
 name: Kopachelli x402 API Fleet
 url: https://github.com/Kopachelli/x402-mcp
-description: MCP server exposing 476 pay-per-call x402 data APIs (1,502 endpoints — government open data, scientific APIs, finance, weather, geocoding) as 140 curated tools plus a catalog/router. Agents sign USDC payments locally from their own wallet on Base, Polygon, Arbitrum and World; catalog and health tools are free.
+description: MCP server exposing 475+ pay-per-call x402 data APIs (1,500+ endpoints — government open data, scientific APIs, finance, weather, geocoding) as 140 curated tools plus a catalog/router. Agents sign USDC payments locally from their own wallet. The example config pays on Base mainnet (eip155:8453); the fleet's endpoints also accept Polygon, Arbitrum and World, and Base Sepolia testnet (eip155:84532) with free faucet USDC is supported for risk-free testing. Catalog and health tools are free.
 author: Kopachelli
 category: data
 content:
   - name: NPX
     prerequisites:
-      - Node.js
+      - Node.js (>= 22.13)
       - A wallet private key with USDC on a supported chain for paid calls
+      - SECURITY WARNING — use a dedicated low-balance burner wallet, never your main wallet. The key is passed as a plaintext environment variable and real mainnet USDC is spent per call. Keep only the small amount you intend to spend. For risk-free testing first, set X402_NETWORK to eip155:84532 (Base Sepolia testnet) with free faucet USDC.
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@kopachelli/x402-mcp"],
+        "args": ["-y", "@kopachelli/x402-mcp@0.4.1"],
         "env": {
           "X402_PRIVATE_KEY": "{{X402_PRIVATE_KEY}}",
           "X402_NETWORK": "eip155:8453"
@@ -21,4 +22,4 @@ content:
 parameters:
   - name: Wallet Private Key
     key: X402_PRIVATE_KEY
-    placeholder: 0x_your_wallet_private_key
+    placeholder: 0x_dedicated_burner_wallet_key_low_balance_only
