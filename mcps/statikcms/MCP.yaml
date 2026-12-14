@@ -1,0 +1,17 @@
+id: statikcms
+name: StatikCMS
+description: Inspect and edit the drafts of your StatikCMS websites (plain HTML, CSS and JavaScript sites), upload a
+  website or a new design, and make private previews. Publishing always needs a person's confirmation in StatikCMS.
+author: StatikCMS
+url: https://github.com/zonayedpca/statikcms-agent-integrations
+category: productivity
+prerequisites:
+  - A StatikCMS account (sign in with GitHub or Google; one is created at first sign-in)
+  - An MCP client with OAuth support
+content:
+  - name: Remote OAuth Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.statikcms.com/mcp"
+      }
