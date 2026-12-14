@@ -10,9 +10,9 @@ prerequisites:
 content:
   - name: NPX
     prerequisites:
-      - Node.js
+      - Node.js 20 or newer
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@toolrator/toolconnector@latest"]
+        "args": ["-y", "@toolrator/toolconnector@0.5.9"]
       }
