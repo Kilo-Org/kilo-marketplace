@@ -18,6 +18,7 @@ content:
   - name: Local stdio (uvx)
     prerequisites:
       - uv
+      - A pingwa API key (send "join kilo" on WhatsApp to +48 797 882 513)
     content: |
       {
         "command": "uvx",
@@ -27,6 +28,7 @@ content:
         }
       }
 parameters:
-  - name: pingwa API key (send "join kilo" on WhatsApp to +48 797 882 513)
+  - name: pingwa API key (local stdio only)
     key: PINGWA_KEY
     placeholder: pw_your_key
+    optional: true
