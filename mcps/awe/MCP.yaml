@@ -1,0 +1,16 @@
+id: awe
+name: awe
+description: Personal assistant MCP for the user's computer — memory, calendar, mail, files, and
+  browser errands over hosted Streamable HTTP with OAuth.
+author: Awe Labs Inc.
+url: https://github.com/awehq/awe-mcp
+category: productivity
+prerequisites:
+  - An awe account (connect via https://awe.run/mcp/)
+content:
+  - name: Remote Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.awe.run/mcp"
+      }
