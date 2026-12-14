@@ -1,0 +1,13 @@
+id: quorumproof-mcp
+name: QuorumProof Deterministic Verification MCP
+description: Free read-only hosted Streamable HTTP MCP server providing zero-LLM verification tools for live domain DNS/DMARC/SPF/CAA/DNSSEC posture audits, C# vs SQL Server banker's rounding checks, and AWS RDS/SQL Extended Support calculators without authentication.
+author: QuorumProof
+url: https://quorumproof.com/docs/
+category: development
+content:
+  - name: QuorumProof hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://quorumproof.com/mcp"
+      }
