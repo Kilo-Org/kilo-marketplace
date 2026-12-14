@@ -1,0 +1,33 @@
+id: roam
+name: Roam Virtual Office
+description: Searches Roam meeting transcripts, Magic Minutes summaries and chat, and posts messages, creates calendar events and creates or updates meeting links through Roam's hosted MCP server.
+author: Roam
+url: https://developer.ro.am/docs/integrations/mcp
+category: productivity
+prerequisites:
+  - Roam account
+  - Approval from a Roam admin for each new connection, unless the workspace approves them automatically
+content:
+  - name: Roam hosted OAuth server
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.ro.am/mcp"
+      }
+  - name: Roam personal access token
+    prerequisites:
+      - A Roam personal access token from User Settings > Developer, with the scopes the tools you use need
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.ro.am/mcp",
+        "headers": {
+          "Authorization": "Bearer {{ROAM_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: Roam personal access token
+        key: ROAM_TOKEN
+        placeholder: rmp-...
