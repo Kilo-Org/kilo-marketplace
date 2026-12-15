@@ -1,0 +1,28 @@
+id: foldrender
+name: FoldRender
+description: Publish a self-contained HTML page (plan, diagram, RFC, report, dashboard) to FoldRender as a link
+  openable on any device, read published pages back as clean Markdown with the human's annotations and tap-choice
+  answers, poll a page's decisions, and list your pages. Stdio bridge to FoldRender's hosted MCP endpoint.
+author: SunflowersLwtech
+url: https://github.com/SunflowersLwtech/foldrender-mcp
+category: productivity
+prerequisites:
+  - FoldRender account with an API token (Account & CLI tokens at https://foldrender.dev/artifacts/account)
+skills:
+  - foldrender
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 18 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "github:SunflowersLwtech/foldrender-mcp"],
+        "env": {
+          "FOLDRENDER_TOKEN": "{{FOLDRENDER_TOKEN}}"
+        }
+      }
+parameters:
+  - name: FoldRender API Token
+    key: FOLDRENDER_TOKEN
+    placeholder: your_foldrender_api_token
