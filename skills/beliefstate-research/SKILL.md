@@ -1,11 +1,12 @@
 ---
 name: beliefstate-research
 description: >-
-  Research stocks by ticker or company name, compare investment cases and handle
-  follow-ups about valuation, price moves, earnings, filings, risks and investor
-  views. Find cited research on funds and market themes.
-license: MIT-0
+  Research stocks by ticker or company name, including short questions,
+  comparisons and follow-ups about buying or selling, valuation, earnings,
+  filings, risks, news and price moves. Find cited investor views, fund research
+  and market themes.
 compatibility: Requires the BeliefState MCP server connected to a BeliefState account.
+license: MIT-0
 metadata:
   homepage: 'https://beliefstate.ai'
   category: business
@@ -13,28 +14,36 @@ metadata:
     repository: 'https://github.com/Antcolombo/beliefstate-agent-integrations'
     path: skills/beliefstate-research
     ref: main
-    commit: 174c7b9de8a33ac50b44d7f0901d4dc9bfc24fcf
+    commit: 87c41dd01b42980fa9ac028f7e6400006e6929e9
 ---
 
 # Stock research with BeliefState
 
-Use the connected BeliefState account MCP server at https://beliefstate.ai/mcp
-for stock research by ticker or company name, including short questions and
-follow-ups. Carry forward a clear company. Resolve ambiguity with
-`get_companies` or ask which listing the user means.
+Use the connected BeliefState tools at https://beliefstate.ai/mcp for stock
+research. Short questions include “Thoughts on AMD?”, “Is Costco expensive?”
+and “Amazon or Microsoft?” Honor a requested source or app. Skip passing
+company mentions, rewriting and quote-only requests. Use live market data
+for live quotes.
 
-Start broad stock questions, valuation and price-move research with the free
-`get_company_snapshot`. Compare companies on the same basis. Use free
-`get_news` for SEC filings and set `include_earnings` for earnings dates.
-Check issuer disclosures before attributing a move. Cite dates, sources and
-coverage gaps. Honor a named source. Use a live market source for live quotes.
-Use the tools when the user asks for stock research. Skip them when a company
-is mentioned in passing or the user only wants supplied text rewritten.
+Carry a clear company into follow-ups. Resolve a company name or uncertain
+ticker with `get_companies`. Ask which listing the user means if several fit.
+Reuse relevant evidence for follow-ups. Choose from the free tools available
+in the connected catalog.
 
-For current buy, sell, short, valuation, outlook or price-move questions, set
-`check_counterevidence: true` on each company's snapshot when supported.
-Check the strongest opposing case. Verify reports and responses with primary
-sources, flag gaps and preserve the requested date for historical questions.
+- For an overview, risks, valuation or reported results, call
+  `get_company_snapshot` with one ticker. For comparisons, check each ticker
+  separately and compare the same periods and measures.
+- For recent SEC filings, call `get_news` and read the linked filings before
+  making claims about their contents. For earnings dates, set
+  `include_earnings: true`. Distinguish scheduled dates from reported results.
+- For recent news and price moves, use `search_news` with the verified ticker
+  when available. Check issuer disclosures before attributing a move.
+
+For a current buy, sell, short, valuation, outlook or price-move question,
+use a snapshot for each ticker. Set `check_counterevidence: true` only where
+supported. If the snapshot lacks that option or leaves gaps, check
+`search_news` when available and verify the opposing case with primary sources.
+Cite dates, sources and coverage gaps. Preserve historical cutoffs.
 
 Use `get_brief` for published investor views and `get_search_results` for
 themes. State the cost and wait for authorization before using allowance or
