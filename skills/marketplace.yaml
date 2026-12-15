@@ -1824,6 +1824,18 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/troubleshoot-cassandra
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/troubleshoot-cassandra/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/troubleshoot-cassandra.tar.gz
+  - id: foldrender
+    description: >-
+      Publish an HTML page (plan, diagram, RFC, report, dashboard) to FoldRender as a link openable on any device, read
+      published pages back as clean Markdown with the human's notes and tap-choice answers, and list your pages, using
+      the FoldRender MCP tools (publish, read, answers, ls). Use when asked to share this page, publish this HTML, give
+      me a link I can open on my phone, read or summarize a foldrender.dev artifact, or check what the human annotated
+      or chose on a page.
+    category: productivity
+    author: SunflowersLwtech
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/foldrender
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/foldrender/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/foldrender.tar.gz
   - id: integrate-anything
     description: >-
       This skill should be used only when an external-app action must be executed through the Membrane CLI and an
