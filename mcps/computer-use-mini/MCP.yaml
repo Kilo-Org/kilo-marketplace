@@ -1,0 +1,29 @@
+id: computer-use-mini
+name: computer-use-mini
+description: Fast open-source Rust MCP server and Chrome extension giving AI agents background control of your real signed-in Chrome browser, native desktop apps, persistent terminal PTYs, and filesystem without stealing your mouse.
+author: joenayer
+url: https://github.com/joenayer/computer-use-mini
+category: web-automation
+tags:
+  - web-automation
+  - browser-automation
+  - computer-use
+  - desktop-automation
+  - rust
+content:
+  - name: Local STDIO
+    prerequisites:
+      - computer-use-mini binary installed (Homebrew, Scoop, or GitHub Releases)
+    content: |
+      {
+        "command": "computer-use-mini",
+        "args": ["mcp"]
+      }
+  - name: Local Streamable HTTP
+    prerequisites:
+      - computer-use-mini daemon running locally
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8787/mcp"
+      }
