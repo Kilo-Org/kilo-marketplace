@@ -1,0 +1,16 @@
+id: secuveri
+name: secuveri (Official Remote)
+description: Hosted MCP server of secuveri GmbH for identity and age verification. Creates verification links, reads outcomes, builds workflows, manages block and allow lists and runs sanctions and PEP screenings, with sign-in through OAuth.
+author: secuveri
+url: https://github.com/secuveri/claude-plugin
+category: business
+prerequisites:
+  - secuveri account (free sandbox available)
+  - OAuth-capable MCP client
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.secuveri.com/mcp"
+      }
