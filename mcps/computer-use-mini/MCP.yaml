@@ -4,12 +4,6 @@ description: Fast open-source Rust MCP server and Chrome extension giving AI age
 author: joenayer
 url: https://github.com/joenayer/computer-use-mini
 category: web-automation
-tags:
-  - web-automation
-  - browser-automation
-  - computer-use
-  - desktop-automation
-  - rust
 content:
   - name: Local STDIO
     prerequisites:
