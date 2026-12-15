@@ -1,0 +1,23 @@
+id: shotbase
+name: Shotbase
+description: Capture Mac windows, edit screenshots and recordings, and share a reviewed demo with Shotbase.
+author: Shotbase
+url: https://github.com/Shotbase/shotbase-skills
+category: productivity
+prerequisites:
+  - Shotbase for macOS 1.12.2 (build 35) or newer with MCP support. Build 34 is incompatible.
+  - Screen recording permission for the requesting app when capturing
+  - Sign in to Shotbase for sharing
+content:
+  - name: Shotbase for macOS
+    content: |
+      {
+        "command": "{{SHOTBASE_BINARY_PATH}}",
+        "args": [
+          "--mcp"
+        ]
+      }
+parameters:
+  - name: Shotbase executable path
+    key: SHOTBASE_BINARY_PATH
+    placeholder: /Applications/Shotbase.app/Contents/MacOS/Shotbase
