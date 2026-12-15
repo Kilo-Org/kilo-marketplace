@@ -1,0 +1,13 @@
+id: darwin-income-mcp
+name: DARWIN Income MCP (x402 pay-per-call)
+description: Pay-per-call x402 MCP server: scam and drainer fingerprint scans, EVM address risk digests, bug-bounty scope intel, exchange API-shape digests and weekly fingerprint packs. Bills per call in USDC on Base via HTTP402 - no API keys, anonymous calls work.
+author: ryder777777
+url: https://github.com/ryder777777/darwin-omega-wealth-swarm
+category: development
+content:
+  - name: Remote MCP (HTTP)
+    content: |
+      {
+        "type": "http",
+        "url": "https://darwin-omega-wealth-swarm-grj8.onrender.com/mcp"
+      }
