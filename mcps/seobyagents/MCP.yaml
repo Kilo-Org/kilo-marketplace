@@ -1,0 +1,22 @@
+id: seobyagents
+name: SeoByAgents
+description: Research keywords, search results, rankings and AI visibility with visible per-call prices and account spending limits.
+author: SeoByAgents
+url: https://github.com/SeoByAgents/seobyagents
+category: business
+prerequisites:
+  - An activated SeoByAgents account and API key from https://seobyagents.com
+  - Available usage or credit for paid data tools; review the estimate before approving calls
+  - The general endpoint includes backlink purchasing tools; require explicit approval for purchases
+content: |
+  {
+    "type": "streamable-http",
+    "url": "https://seobyagents.com/mcp",
+    "headers": {
+      "Authorization": "Bearer {{SEOBYAGENTS_API_KEY}}"
+    }
+  }
+parameters:
+  - name: SeoByAgents API key
+    key: SEOBYAGENTS_API_KEY
+    placeholder: your_seobyagents_api_key
