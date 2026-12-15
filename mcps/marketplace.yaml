@@ -4141,8 +4141,7 @@ items:
         placeholder: your_sentry_auth_token_here
   - id: seobyagents
     name: SeoByAgents
-    description: Research keywords, search results, rankings and AI visibility with visible per-call prices and account
-      spending limits.
+    description: Research keywords, search results, rankings and AI visibility through the hosted SeoByAgents MCP.
     author: SeoByAgents
     url: https://github.com/SeoByAgents/seobyagents
     category: business
@@ -4150,12 +4149,15 @@ items:
       - business
     prerequisites:
       - An activated SeoByAgents account and API key from https://seobyagents.com
-      - Available usage or credit for paid data tools; review the estimate before approving calls
-      - The general endpoint includes backlink purchasing tools; require explicit approval for purchases
+      - Paid research uses account usage or credits; review https://seobyagents.com/pricing and account spend limits
+        before making calls
+      - Setup documentation is at https://seobyagents.com/docs
+      - This directory endpoint excludes backlink-purchase tools; project changes and public report sharing remain
+        available and require approval
     content: |
       {
         "type": "streamable-http",
-        "url": "https://seobyagents.com/mcp",
+        "url": "https://seobyagents.com/mcp/claude",
         "headers": {
           "Authorization": "Bearer {{SEOBYAGENTS_API_KEY}}"
         }
