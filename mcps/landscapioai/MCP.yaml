@@ -1,0 +1,13 @@
+id: landscapioai
+name: LandscapioAI
+description: Lawn care plans, garden jobs by month, planting borders and vegetable beds drawn to scale, and mulch, gravel, sod and paver calculators. 12 of 15 read-only tools need no sign-in or API key.
+author: Luli Labs Limited
+url: https://github.com/StoicEnso/landscapioai-mcp
+category: productivity
+content:
+  - name: Hosted Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.landscapioai.com/api/chatgpt/mcp"
+      }
