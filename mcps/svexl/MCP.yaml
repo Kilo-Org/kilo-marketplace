@@ -1,0 +1,15 @@
+id: svexl
+name: Svexl
+description: Read review comments that clients and teammates pin on live sites, apps, decks and videos, fix them in the right place and publish a new version.
+author: Svexl
+url: https://svexl.io/docs/mcp.md
+category: productivity
+prerequisites:
+  - Svexl account (sign in through the browser on first use, OAuth)
+content:
+  - name: Svexl
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://svexl.io/mcp"
+      }
