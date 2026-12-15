@@ -16,7 +16,7 @@ metadata:
   homepage: 'https://ai.opendata.best'
   repository: 'https://github.com/kaneliu120/opendata-best-mcp'
   mcp-url: 'https://ai.opendata.best/mcp'
-  category: search
+  category: web-automation
   source:
     repository: 'https://github.com/kaneliu120/opendata-best-mcp'
     path: plugins/opendata-best/skills/opendata-best
