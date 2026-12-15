@@ -1,0 +1,13 @@
+id: drug-patent-cliffs
+name: Drug Patent Expiration Tracker
+description: Search US drugs by FDA Orange Book and Purple Book patent and exclusivity expiry, with computed cliff dates and Paragraph IV challenges. Remote MCP server with a free daily allowance.
+author: Ghost Reports
+url: https://github.com/ghostreports/drug-patent-cliffs
+category: data
+content:
+  - name: Remote MCP (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://cliffs.ghostreports.com/mcp"
+      }
