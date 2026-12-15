@@ -2,13 +2,25 @@
 
 Server URL: `https://ai.opendata.best/mcp` (Streamable HTTP). Clients with MCP OAuth support only
 need the URL: the first connection opens a sign-in page at shop.opendata.best. Clients without
-OAuth send an API key from https://shop.opendata.best/pages/ai as
+OAuth send an API key from https://shop.opendata.best/pages/account/ai as
 `Authorization: Bearer <key>`; keep the key in an environment variable (`OPENDATA_API_KEY` below),
 not in a chat or a committed file.
 
 To browse the catalog with no account, use `https://ai.opendata.best/public/mcp` the same way.
 
+**Key safety for header commands.** Prefer OAuth, or the forms that read the key from an
+environment variable by name (Codex `bearer_token_env_var`, pi `--bearer-token-env-var`). The
+`--header "... $OPENDATA_API_KEY"` commands below expand the key into the command line, so it can
+show up in process lists and shell history, and the client usually stores the expanded value in its
+config file. Run them only on a machine you control, and check the variable first:
+`test -n "$OPENDATA_API_KEY" || echo "OPENDATA_API_KEY is empty"`.
+
 ## Plugin and extension packages
+
+These commands install code from the GitHub repository or npm package at its current version, and
+it runs with your permissions. Read the plugin in `plugins/opendata-best` before you enable it, or
+pin to a reviewed release tag where your client supports it. The URL-only MCP connection below
+installs no code.
 
 | Client | Install |
 |---|---|
@@ -98,6 +110,13 @@ Without an `Authorization` header Zed runs the MCP OAuth sign-in.
 
 **Goose**: `goose configure` → Add Extension → Remote Extension (Streamable HTTP) →
 URL `https://ai.opendata.best/mcp`.
+
+**Open WebUI** (v0.6.31 or later, admin account): Settings → Integrations → External Tool
+Servers → **+ Add Connection**. Set Type to **MCP (Streamable HTTP)**, Server URL to
+`https://ai.opendata.best/mcp`, and Auth to **OAuth 2.1** (sign in at shop.opendata.best) or
+**Bearer** with your API key. Save, then use **Access** to choose which users or groups get the
+tools. For catalog browsing with no account, use `https://ai.opendata.best/public/mcp` with Auth
+set to **None**.
 
 **Command Code**
 ```bash
