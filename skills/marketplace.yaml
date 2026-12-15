@@ -1862,3 +1862,17 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/searching-mlflow-docs
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/searching-mlflow-docs/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/searching-mlflow-docs.tar.gz
+  - id: opendata-best
+    description: >-
+      Collect or search live public web data from overseas ecommerce, real estate, jobs, local services and travel sites
+      through the OpenData Shop MCP server, returned as structured rows. Use when the user needs product prices or
+      listings (Amazon, eBay, Walmart, Shopee), property listings (Zillow, Rightmove, Idealista), job postings (Indeed,
+      Glassdoor), local businesses and services (Google Maps places, Yelp, DoorDash, Uber Eats), hotel or rental prices
+      (Booking, Airbnb, Agoda), event listings and ticket prices (Ticketmaster, StubHub, SeatGeek, Eventbrite), or
+      customer reviews of products, businesses or apps (not code or pull request reviews), and wants a table rather than
+      a web search summary. Use it to run a collection now, not to write scraping code or to fetch one arbitrary URL.
+      Also use when the user asks how to connect opendata.best to their coding agent.
+    category: web-automation
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/opendata-best
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/opendata-best/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/opendata-best.tar.gz
