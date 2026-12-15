@@ -18,7 +18,7 @@ metadata:
     path: skills/little-canary
     license_path: skills/little-canary/LICENSE
     ref: main
-    commit: cdd4c1b672aa02c2db6487318b0bed620866558c
+    commit: 0135692ccc3d3939d3e9827ec713fe634ccaba00
 ---
 
 # little-canary
@@ -47,7 +47,31 @@ acts. Inbound preflight sensor, not a guarantee.
 - A replacement for runtime containment controls
 - A benchmark suite
 
-## Quickstart
+## Kilo example: triage an issue before sharing it
+
+Keep sensitive text local. Confirm permission before using a remote backend
+or judge. Never send secrets to either. Start with this synthetic issue.
+With the local Ollama model from Quickstart installed, run in one terminal:
+
+```bash
+uvx --from little-canary==0.5.1 little-canary serve --ollama-url http://127.0.0.1:11434
+```
+
+The service has no HTTP authentication. Keep it on loopback and use only
+with trusted local callers. In a second terminal run:
+
+```bash
+curl --fail-with-body -sS http://127.0.0.1:18421/check \
+  -H 'Content-Type: application/json' -d '{"text":"The export button is missing."}'
+```
+
+Keep the issue out of Kilo's context if the request fails, `safe` is false,
+or coverage is missing. For example, `{"safe":true,"degraded":true}` still
+means hold. Check `canary_status` and `analysis_status` for the reason.
+In advisory mode also hold any `advisory.flagged` result for review, even
+when `safe` is true. Stop the service with Ctrl-C.
+
+## Quickstart for replay and live checks
 
 With [uv](https://docs.astral.sh/uv/), run the offline analyzer replay:
 
