@@ -1,0 +1,23 @@
+id: vitelnk
+name: vitelnk
+description: Official hosted MCP server for vitelnk, private video hosting with one tracked share link per viewer. Make
+  tracked share links, see who watched and how far, read viewer messages and manage the end-of-video call to action.
+author: vitelnk
+url: https://github.com/vitelnk/vitelnk-mcp
+category: business
+prerequisites:
+  - vitelnk account on a trial, paid plan or credit pack, with an API key from Settings > API keys
+content:
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://vitelnk.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{VITELNK_API_KEY}}"
+        }
+      }
+parameters:
+  - name: vitelnk API Key
+    key: VITELNK_API_KEY
+    placeholder: vl_live_your_api_key
