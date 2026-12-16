@@ -1,0 +1,26 @@
+id: vibecodepicks
+name: VibeCodePicks
+description: Directory of 584 active verified AI tools, with a live free MCP server (https://vibecodepicks.com/api/mcp) over Streamable HTTP and no account required.
+author: VibeCodePicks
+url: https://vibecodepicks.com
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://vibecodepicks.com/api/mcp"
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+
