@@ -1,0 +1,23 @@
+id: buildtree
+name: buildtree
+description: Share Android and iOS builds with testers. Detects Expo, React Native or Flutter, runs the build, uploads the
+  .apk or .ipa, and returns install links, a QR code image and tester feedback. The remote option shares existing builds
+  and reads feedback with browser sign-in; the local option can also build and upload.
+author: buildtree
+url: https://github.com/engineerdeep/buildtree-mcp
+category: development
+content:
+  - name: Remote (sign in with browser)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://buildtree.sh/api/mcp"
+      }
+  - name: Local (build and upload)
+    prerequisites:
+      - Node.js 20 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@buildtree/mcp"]
+      }
