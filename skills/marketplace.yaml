@@ -53,13 +53,14 @@ items:
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/meeting-insights-analyzer.tar.gz
   - id: sequenzy-email-marketing
     description: >-
-      Primary agent guide for operating Sequenzy as an AI-native email marketing tool. Use when an AI agent needs to
-      authenticate, inspect identity or workspace readiness, manage subscribers, create or edit
-      campaigns/sequences/templates, control the campaign lifecycle (send, schedule, cancel, pause, resume, delete,
-      duplicate), run campaign A/B tests, mutate lists/tags/segments, enroll subscribers into sequences, invite team
-      members, triage and reply to inbox conversations, manage outbound webhooks, generate draft email content, send
-      transactional email, read delivery stats or plan usage, or decide whether a requested Sequenzy email-marketing
-      workflow is currently supported. Prefer this over the generic sequenzy skill when both seem relevant.
+      Primary agent guide for operating Sequenzy (AI-native email marketing, lifecycle automation, and messaging
+      platform). Use when an AI agent needs to work in Sequenzy to authenticate, inspect workspace readiness or plan
+      usage, manage Sequenzy subscribers/lists/tags/segments, create or edit
+      campaigns/sequences/templates/forms/popups/landing pages, control the campaign lifecycle (send, schedule, cancel,
+      pause, resume, delete, duplicate), run A/B tests, enroll subscribers into sequences, send transactional email,
+      push, SMS, or in-app messages, manage warehouse/data exports, invite team members, triage inbox conversations,
+      manage outbound webhooks, read delivery stats, or check whether a Sequenzy workflow is currently supported. Prefer
+      this over the generic sequenzy skill when both seem relevant.
     category: business
     author: Sequenzy
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/sequenzy-email-marketing

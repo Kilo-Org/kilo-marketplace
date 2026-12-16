@@ -105,7 +105,7 @@ Ask for the missing ID instead of guessing.
 What works today:
 
 ```bash
-sequenzy subscribers add user@example.com --tag premium --attr name=John
+sequenzy subscribers add user@example.com --tag premium --first-name John
 sequenzy subscribers add user@example.com --tag premium --tag beta --company comp_123
 sequenzy subscribers get user@example.com
 sequenzy subscribers list --list "Master List" --json
@@ -114,7 +114,7 @@ sequenzy subscribers list --list "Master List" --json
 Guidance:
 
 - use `add` for single-recipient creation or upsert
-- use repeated `--attr key=value` pairs for metadata
+- use `--first-name` / `--last-name` for subscriber names (never `--attr name=...`), and repeated `--attr key=value` pairs only for custom metadata
 - repeated `--tag` values are supported
 - use `--company` when the API key can access multiple companies
 - use `subscribers get` when you need the full profile, list memberships, sequence enrollments, email stats, or recent activity
@@ -352,7 +352,7 @@ Guidance:
 - use `campaigns get` after an update when you want to confirm the saved reply-to details
 - use `campaigns schedule --at <future ISO datetime>` when the user asks to schedule a campaign; it requires a verified sending domain
 - use `--target-lists-json` or `--target-lists-file` only when the user explicitly needs new targeting at schedule time
-- there is no CLI command for immediately sending a campaign; schedule with a near-future `--at` timestamp instead
+- use `campaigns send <id> --yes` (MCP `send_campaign`) to send immediately on a draft or a campaign scheduled more than 60s out, only after explicit user confirmation; use `campaigns schedule --at <future ISO datetime>` for future or recurring sends
 - use `campaigns duplicate` to clone a campaign as a new draft; `--mode ab_test` also copies its A/B test and `--mode variant --variant-id <id>` copies one variant's content
 - `campaigns delete` only works once the campaign is not sending, scheduled, or paused; cancel it first
 - `campaigns test` queues a real email and returns `emailSendId` and `jobId`; queue acceptance does not confirm delivery. Inspect delivery with `sequenzy email-sends get EMAIL_SEND_ID`. The sending domain must be verified.
@@ -485,7 +485,7 @@ Guidance:
 Use:
 
 ```bash
-sequenzy sequences get seq_123 --json | jq '.sequence.emails[] | select(.nodeType == "action_ab_test") | .abTest.variants'
+sequenzy sequences get seq_123 --json
 sequenzy ab-tests update-variant ab_123 var_a --blocks-file ./variant-a.json --confirm-live-change
 sequenzy ab-tests update-variant ab_123 var_b --blocks-file ./variant-b.json --confirm-live-change
 ```
@@ -666,7 +666,7 @@ Guidance:
 Use:
 
 ```bash
-sequenzy api-keys create --name "CI deploy key" --company comp_123
+sequenzy api-keys create --preset transactional_sender --name "CI deploy key" --company comp_123
 sequenzy websites list --company comp_123
 sequenzy websites add example.com --company comp_123
 sequenzy websites check example.com --company comp_123
@@ -959,9 +959,11 @@ After a 409 conflict, report that the saved default changed, fetch the new state
 
 ## MCP effect disclosures
 
-The OpenAI directory uses `https://api.sequenzy.com/v1/mcp/openai`. Meta's Muse uses `https://api.sequenzy.com/v1/mcp/muse`, a smaller subset of about 70 everyday tools with the same names and inputs; for A/B tests, sequence graph edits, integrations, landing pages and other work outside that list, point the user to `https://api.sequenzy.com/v1/mcp` or the dashboard. The Claude Connectors Directory uses `https://api.sequenzy.com/v1/mcp/claude`, the Muse tools plus workspace/design briefs, template creation, suppression listing, previews, pre-send checks, segment creation and sending-domain health, where every tool that is not read-only is marked destructive. Tool hints cover every supported mode: irreversible messages and automation-triggering operations are destructive and open-world; replacement setters are destructive even when a user can restore an old value. Edits to email content that can be live in a sequence, A/B test or transactional send, or shown on a public share link, are destructive and open-world. Public forms, popups, share links, hosted uploads, provider changes and tools that fetch URLs or call outside services (link checks, AI drafts that can read URLs in a prompt or goal, gallery ranking) are open-world, as are changes that decide which contacts running sequences reach (applying or removing tags on contacts, list membership, segment rules, accounts, sync rules, integration list targeting, frequency caps), and changes to live email content, sender identity or public pages. A newly created private draft or additive internal note remains non-destructive. These annotations describe effects; they do not expand the authenticated user's permissions.
+In Muse, check `get_workspace_brief` for `sending.status`, `sending.sender.ready` and `permissions.canSendTest`. Offer an approved test to the user's own address with a ready shared sender before optional custom DNS setup. Check `emailSendId` with `get_email_send` before any retry. Check `canSendCampaigns` and `canSendTransactional` separately.
 
-Send `submit_feedback` only when the user explicitly asks. Tell them the message reaches the Sequenzy team through Telegram and automatically includes their company name/ID and account email for attribution. Keep the supplied feedback generalized and exclude subscriber/account data, credentials and raw diagnostic payloads. `submit_feedback` is not available on the OpenAI surface.
+The OpenAI directory uses `https://api.sequenzy.com/v1/mcp/openai`. Meta's Muse uses `https://api.sequenzy.com/v1/mcp/muse`, a smaller subset of about 80 everyday tools (including `get_workspace_brief`, sending domain setup and verification) with the same names and inputs; for A/B tests, sequence graph edits, integrations, landing pages and other work outside that list, point the user to `https://api.sequenzy.com/v1/mcp` or the dashboard. The Claude Connectors Directory uses `https://api.sequenzy.com/v1/mcp/claude`, the Muse tools plus the design brief, template creation, suppression listing, previews, pre-send checks, segment creation and sending-domain health, where every tool that is not read-only is marked destructive. Tool hints cover every supported mode: irreversible messages and automation-triggering operations are destructive and open-world; replacement setters are destructive even when a user can restore an old value. Edits to email content that can be live in a sequence, A/B test or transactional send, or shown on a public share link, are destructive and open-world. Public forms, popups, share links, hosted uploads, provider changes and tools that fetch URLs or call outside services (link checks, AI drafts that can read URLs in a prompt or goal, gallery ranking) are open-world, as are changes that decide which contacts running sequences reach (applying or removing tags on contacts, list membership, segment rules, accounts, sync rules, integration list targeting, frequency caps), and changes to live email content, sender identity or public pages. A newly created private draft or additive internal note remains non-destructive. These annotations describe effects; they do not expand the authenticated user's permissions.
+
+When a tool fails unexpectedly or a workflow is missing, offer to report it via `submit_feedback` (CLI: `sequenzy feedback`) and send it only after the user agrees. Tell them beforehand that the message reaches the Sequenzy team through Telegram and automatically includes their company name/ID and account email for attribution. Pass `message`, `source`, optional `category`/`context`, and generalized reproduction details (`userIntent`, `toolCalls`, `expected`, `actual`, `resourceIds`), excluding subscriber/account data, credentials, message content, and raw diagnostic payloads. `submit_feedback` is not available on the OpenAI or reviewed directory MCP surfaces.
 
 ## Tag a large contact audience
 
@@ -1009,18 +1011,7 @@ For multi-brand or multi-product workspaces that share one contact pool, use `se
 
 ### Capture submission history
 
-Use `sequenzy submissions <type> <id> --json` or MCP `list_capture_submissions`
-to inspect immutable accepted payloads and labels. Requires `subscribers:read` plus `widgets:read` for forms/popups or
-`landing_pages:read` for landing pages. Filter using `--field session --value morning` (MCP `field`
-and `value`); both are required together. Follow `nextCursor` with unchanged
-filters. CLI `--csv` exports all matching pages; MCP `format: "csv"` adds a CSV
-string for one page. Tracking covers forms, popups and landing pages. Reconstructed history is explicitly marked with `payload.recovery`; treat its date as an evidence event time, not a verified submission time.
-Records contain normalized accepted answers, not raw headers/tokens or current
-profile values, and are not proof of double opt-in. Contact/form/company deletion
-removes snapshots. Never invent historical answers or automatically resubmit a
-form to recover a missing record: retries can repeat subscriber side effects.
-
-For reconstructed submissions, preserve `payload.recovery` provenance and describe source attribution as inferred. CLI human output labels event time. CSV exports containing recovered rows append `record_origin`, `timestamp_meaning` and `recovered_at`. Do not fabricate missing answers or perform an operator recovery through subscriber writes.
+See [Capture submission history](command-reference.md#capture-submission-history) in `command-reference.md` for `sequenzy submissions <type> <id>` / `list_capture_submissions` filters, scopes, CSV exports, and `payload.recovery` provenance rules.
 
 ## React to Sequenzy events (MCP Events)
 
