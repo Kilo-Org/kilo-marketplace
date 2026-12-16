@@ -1,6 +1,6 @@
 id: ghost-reports
 name: Ghost Reports
-description: Fact-check API for AI agents. Verify npm and PyPI packages, known vulnerabilities, US case citations, research papers, companies, statutes and OFAC-listed crypto addresses, with a receipt (source URLs, UTC timestamp, SHA-256 hashes) on every answer.
+description: Fact-check API for AI agents. Verify npm and PyPI packages, known vulnerabilities, US case citations, research papers, companies, statutes and OFAC-listed crypto addresses, with a SHA-256 receipt (source URLs, UTC timestamp, hashes) on every successful check.
 author: Ghost Reports
 url: https://github.com/ghostreports/ghost-reports
 category: data
