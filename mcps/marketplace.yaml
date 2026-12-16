@@ -4103,9 +4103,8 @@ items:
         placeholder: us-east-1
   - id: searchapi
     name: SearchApi
-    description: Real-time search results as structured JSON from Google (Web, Maps, Shopping, Flights, Hotels, News,
-      Scholar, Images, Jobs, Trends), Bing, YouTube, Amazon, and 100+ other engines, through SearchApi's hosted MCP
-      server.
+    description: Real-time search results from Google (Web, Maps, Shopping, Flights, Hotels, News, Scholar, Images, Jobs,
+      Trends), Bing, YouTube, Amazon and other engines, through SearchApi's hosted MCP server.
     author: SearchApi
     url: https://www.searchapi.io/integrations/mcp
     category: search
