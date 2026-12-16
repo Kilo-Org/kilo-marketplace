@@ -1,0 +1,15 @@
+id: deviantly
+name: Deviantly
+description: Finds rising TikTok Shop, dropshipping and print-on-demand products with trend, niche saturation, short-video and creator data through Deviantly's hosted server; sign in with OAuth, no local installation is required.
+author: Deviantly
+url: https://github.com/deviationlab/deviantly-mcp
+category: business
+prerequisites:
+  - Deviantly account (7-day free trial)
+content:
+  - name: Deviantly remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.deviantly.ai/connect"
+      }
