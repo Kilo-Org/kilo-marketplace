@@ -9,8 +9,8 @@
 items:
   - id: "@finogeeks2026/finshield-kilo"
     name: FinShield for Kilo CLI (Windows)
-    description: Adds Windows AppContainer protection to Kilo CLI's local interactive TUI. Prepares native FinShield
-      components and reports current-process protection.
+    description: Adds AppContainer protection to Kilo CLI's local interactive TUI on Windows x64. First use downloads native
+      FinShield components and may request Windows administrator authorization.
     category: development
     tags:
       - development
