@@ -4106,7 +4106,7 @@ items:
     description: Free hosted MCP servers for Google Search Console, Google Analytics 4 and Google Ads, with Google sign-in,
       confirmed Google Ads changes and a free ChatGPT visibility check.
     author: SaveYourClicks
-    url: https://saveyourclicks.com/mcp/
+    url: https://saveyourclicks.com/mcp/?utm_source=kilo&utm_medium=directory
     category: data
     tags:
       - data
@@ -4130,6 +4130,12 @@ items:
           {
             "type": "streamable-http",
             "url": "https://saveyourclicks.com/mcp/ga4?via=kilo"
+          }
+      - name: Google Analytics 4 (full access)
+        content: |
+          {
+            "type": "streamable-http",
+            "url": "https://saveyourclicks.com/mcp/ga4-full?via=kilo"
           }
       - name: Google Ads
         content: |
