@@ -1,0 +1,13 @@
+id: strata-solana
+name: Strata Solana Tools
+description: Read-only Solana token due diligence for agents. Returns a 0-100 rug-pull risk score built from mint and freeze authority plus holder concentration, the authority flags on their own, live DEX price/liquidity/volume, and wallet portfolios priced in USD. No API key.
+author: Strata
+url: https://github.com/qhuanwrites/strata-mcp
+category: business
+content:
+  - name: Strata hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://strataagent.pythonanywhere.com/mcp"
+      }
