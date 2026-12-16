@@ -1,0 +1,15 @@
+id: ghost-reports
+name: Ghost Reports
+description: Fact-check API for AI agents. Verify npm and PyPI packages, known vulnerabilities, US case citations, research papers, companies, statutes and OFAC-listed crypto addresses, with a SHA-256 receipt (source URLs, UTC timestamp, hashes) on every successful check.
+author: Ghost Reports
+url: https://github.com/ghostreports/ghost-reports
+category: data
+prerequisites:
+  - Pay per call with x402 (USDC) or prepaid credits from https://ghostreports.com/credits
+content:
+  - name: Remote MCP (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://ghostreports.com/mcp"
+      }
