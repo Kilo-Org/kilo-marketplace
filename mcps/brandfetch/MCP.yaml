@@ -1,0 +1,30 @@
+id: brandfetch
+name: Brandfetch
+description: Official Brandfetch MCP server. Search brands and pull logos, colors, fonts, company data and LLM-ready brand context through the Brandfetch-hosted endpoint.
+author: Brandfetch
+url: https://github.com/Brandfetch/brandfetch-mcp-server
+category: productivity
+prerequisites:
+  - Brandfetch account (free plan available at https://developers.brandfetch.com/register)
+content:
+  - name: Brandfetch hosted remote server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.brandfetch.io/mcp"
+      }
+  - name: Brandfetch hosted remote server (MCP token)
+    prerequisites:
+      - Brandfetch MCP token from the Keys and MCP page at https://developers.brandfetch.com
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.brandfetch.io/mcp",
+        "headers": {
+          "Authorization": "Bearer {{BRANDFETCH_MCP_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Brandfetch MCP token
+    key: BRANDFETCH_MCP_TOKEN
+    placeholder: bf1.your_token
