@@ -1,0 +1,15 @@
+id: ojodefuego-radar
+name: Ojo de Fuego Radar
+description: Read-only data on firefighter (bombero) public job calls in Spain. Search open calls, read one call with
+  its official documents, list open application deadlines and upcoming calls. Hosted remote server, no account or API
+  key required.
+author: Ojo de Fuego
+url: https://ojodefuego.com/ia
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://ojodefuego.com/mcp"
+      }
