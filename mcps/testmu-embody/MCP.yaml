@@ -1,0 +1,16 @@
+id: testmu-embody
+name: TestMu Embody
+description: Leases real iPhones, real Android phones, Android emulators, iOS Simulators, macOS VMs and Linux desktops by the minute so agents can see the screen, tap, type, run shell commands, install builds and read device logs; each machine is wiped after its lease. Uses TestMu AI's hosted OAuth server.
+author: TestMu AI
+url: https://github.com/LambdaTest/embody
+category: development
+prerequisites:
+  - "TestMu AI account, created at https://www.testmuai.com/embody/ (free plan includes 500 credits, no card; paid plans are usage-based)"
+  - MCP client with OAuth support
+content:
+  - name: TestMu Embody hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://embody-mcp.lambdatest.com/mcp"
+      }
