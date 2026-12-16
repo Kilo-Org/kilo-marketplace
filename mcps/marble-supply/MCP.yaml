@@ -1,0 +1,13 @@
+id: marble-supply
+name: MARBLE.SUPPLY — Portuguese Stone
+description: Compare stone cutting layouts, slab yield and piece weights for Portuguese marble and limestone.
+author: MARBLE.SUPPLY
+url: https://github.com/m123k-2/marble-supply-mcp
+category: business
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.marble.supply/mcp"
+      }
