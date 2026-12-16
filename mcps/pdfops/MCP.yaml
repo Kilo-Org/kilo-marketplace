@@ -1,0 +1,21 @@
+id: pdfops
+name: PDFops
+description: Fill existing PDF forms such as invoice templates, merge PDFs, and extract text or tables. Try the hosted server with a limited keyless trial.
+author: PDFops
+url: https://github.com/pdfops/pdfops-mcp
+category: business
+content:
+  - name: Hosted HTTP (keyless trial)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://pdfops.dev/api/mcp"
+      }
+  - name: NPX (Node.js 20+)
+    prerequisites:
+      - Node.js 20+
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "pdfops-mcp"]
+      }
