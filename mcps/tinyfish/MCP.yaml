@@ -1,0 +1,16 @@
+id: tinyfish
+name: TinyFish
+description: Web search, page fetching that renders JavaScript and returns Markdown, and a browser agent that completes
+  goals on live websites, through TinyFish's hosted MCP server.
+author: tinyfish-io
+url: https://github.com/tinyfish-io/tinyfish-mcp-server
+category: search
+prerequisites:
+  - TinyFish account (sign in with OAuth on first connect)
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent.tinyfish.ai/mcp"
+      }
