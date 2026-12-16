@@ -8,6 +8,9 @@ url: https://github.com/engineerdeep/buildtree-mcp
 category: development
 content:
   - name: Remote (sign in with browser)
+    prerequisites:
+      - buildtree account (OAuth sign-in in the browser)
+      - At least one build already uploaded to buildtree
     content: |
       {
         "type": "streamable-http",
@@ -15,6 +18,7 @@ content:
       }
   - name: Local (build and upload)
     prerequisites:
+      - buildtree account
       - Node.js 20 or later
     content: |
       {
