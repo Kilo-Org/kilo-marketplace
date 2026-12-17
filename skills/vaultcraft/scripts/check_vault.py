@@ -27,9 +27,9 @@ import sys
 NAV_NOTES = {"00 - start here", "00 - dashboard", "readme_plugins", "01 - course map", "tables"}
 DEFINITION_MAX = 200
 LIST_CAP = 50
-SKIP_DIRS = {".obsidian", ".vaultcraft", ".trash", ".git"}
+SKIP_DIRS = {".obsidian", ".vaultcraft", ".trash", ".git", "_templates", "templates"}
 
-VISUAL_RE = re.compile(r"^```mermaid|!\[\[[^\]]+\.(?:png|jpe?g|gif|svg|webp)(?:\|[^\]]*)?\]\]|!\[[^\]]*\]\([^)]+\.(?:png|jpe?g|gif|svg|webp)\)", re.M | re.I)
+VISUAL_RE = re.compile(r"^(?:\s*>)*\s*(?:```|~~~)\s*mermaid|!\[\[[^\]]+\.(?:png|jpe?g|gif|svg|webp)(?:\|[^\]]*)?\]\]|!\[[^\]]*\]\([^)]+\.(?:png|jpe?g|gif|svg|webp)\)", re.M | re.I)
 LINK_RE = re.compile(r"(!?)\[\[([^\]|#^]+)(?:[|#^][^\]]*)?\]\]")
 
 
@@ -54,7 +54,9 @@ def frontmatter(text):
 def aliases(fm):
     m = re.search(r"^aliases:\s*\[(.*?)\]", fm, re.M)
     if m:
-        return [a.strip().strip("\"'") for a in m.group(1).split(",") if a.strip()]
+        # Split on commas outside quotes: ["Fit, predict", CV] is two aliases.
+        parts = re.findall(r'"([^"]*)"|\'([^\']*)\'|([^,]+)', m.group(1))
+        return [next(x for x in t if x).strip() for t in parts if any(x.strip() for x in t)]
     block = re.search(r"^aliases:\s*\n((?:\s*-\s*.+\n?)+)", fm, re.M)
     return [a.strip().lstrip("-").strip().strip("\"'") for a in block.group(1).splitlines()] if block else []
 
@@ -79,7 +81,7 @@ def has_example(text):
 def read_vault(root):
     notes, files = {}, set()
     for d, dirs, fs in os.walk(root):
-        dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
+        dirs[:] = [x for x in dirs if x.lower() not in SKIP_DIRS]
         for f in fs:
             rel = os.path.relpath(os.path.join(d, f), root)
             files.add(key(f))
@@ -138,6 +140,11 @@ def check(root):
         for a in aliases(frontmatter(notes[p])):
             alias_keys.setdefault(key(a), p)
 
+    def resolve(raw):
+        """Find a note the way Obsidian does: by name, path or alias."""
+        raw = raw.rstrip("\\").strip()
+        return by_key.get(key(base_name(raw))) or alias_keys.get(key(raw))
+
     inbound = {p: 0 for p in paths}
     inbound_from = {p: set() for p in paths}
     outbound = {}
@@ -146,7 +153,7 @@ def check(root):
         linked, seen = set(), set()
         for embed, raw in LINK_RE.findall(strip_code(notes[path])):
             raw = raw.rstrip("\\").strip()
-            target = by_key.get(key(base_name(raw))) or alias_keys.get(key(raw))
+            target = resolve(raw)
             if target:
                 if target != path:
                     linked.add(target)
@@ -178,7 +185,7 @@ def check(root):
         if len(outbound[path]) < 2:
             gaps["under_2_links"].append(name)
         m = re.search(r"^source:\s*[\"']?\[\[([^\]|#]+)", fm, re.M)
-        lecture = by_key.get(key(m.group(1))) if m else None
+        lecture = resolve(m.group(1)) if m else None
         if lecture and path not in outbound.get(lecture, set()):
             gaps["lecture_misses_concept"].append(f"{base_name(lecture)} -> {name}")
 
@@ -191,7 +198,7 @@ def check(root):
     # Sources: a lecture/lab/paper note needs a real (non-navigation) inbound link, and
     # every note an extract names must link back to that extract's source note.
     declared = source_notes(root)
-    source_paths = {by_key.get(key(n)) for n in declared.values()} - {None}
+    source_paths = {resolve(n) for n in declared.values()} - {None}
     # A folder note ("Lectures/Lectures.md") is an index, not a source note.
     source_paths |= {p for p in paths if is_lecture(p, frontmatter(notes[p]))
                      and key(base_name(p)) != key(os.path.basename(os.path.dirname(p)))}
@@ -203,8 +210,8 @@ def check(root):
     stale = set()
     for item, src in named_items(root):
         target = declared.get(src)
-        s_path = by_key.get(key(target)) if target else None
-        n_path = by_key.get(key(item)) or alias_keys.get(key(item))
+        s_path = resolve(target) if target else None
+        n_path = resolve(item)
         if s_path and n_path and n_path != s_path and s_path not in outbound[n_path]:
             stale.add(f"{base_name(n_path)} -> {base_name(s_path)}")
 

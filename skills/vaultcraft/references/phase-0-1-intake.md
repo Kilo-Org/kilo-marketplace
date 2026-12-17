@@ -102,7 +102,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
 
 1. **What kind of vault is this?** - pick one. This is the most load-bearing answer; everything below adapts to it:
    - **`studies`** - academic course notes, exam prep. (Default if user mentions a course / exam / lecture.) Folder structure: `Lectures/`, `Concepts/`, `Labs/`, `Examples/`. Generates exam questions, `Tables.md`, oral-exam pitches.
-   - **`work`** - professional knowledge base for a job, project, or domain. Folder structure: `Topics/`, `Concepts/`, `Playbooks/`, `Decisions/`, `People/` (orgs and stakeholders), `Meetings/`. No exam questions; Tables.md becomes a "decision matrix" instead. Tone: professional but plain.
+   - **`work`** - professional knowledge base for a job, project, or domain. Folder structure (canonical, see the work layout in `references/phase-2-3-extract.md`): `00 - Dashboard.md`, `Projects/`, `Meetings/`, `Stakeholders/` (`People/`, `Companies/`), `Decisions/`, `Concepts/`, `Documents/`, `Assets/`. No exam questions; Tables.md becomes a "decision matrix" instead. Tone: professional but plain.
    - **`personal`** - hobbies, life skills, curiosity-driven learning. Folder structure: `Topics/`, `Concepts/`, `Practice/` (skill drills), `Inspiration/`, `Journal/`. No exam questions; ELI5 default explanation style; flashcards optional.
    - **`research`** - paper / literature notes for academic or industry research. Folder structure: `Papers/`, `Concepts/`, `Methods/`, `Hypotheses/`, `Data/`, `Bibliography/`. Heavy on citations, BibTeX-compatible frontmatter. No exam questions; instead "open questions" sections.
    - **`reference`** - technical documentation reference, internal API docs, runbook collection. Folder structure: `Topics/`, `Concepts/`, `Procedures/`, `Troubleshooting/`. Heavy on copy-pasteable code, terse, no analogies needed.
@@ -165,10 +165,10 @@ Wait for confirmation before Phase 2.
 
 ## Phase 1.5 - Budget Plan & Progress File
 
-Before Phase 2, do a rough budget estimate and initialize progress tracking. You have `maxTurns=150` turns per run; each concept note costs ~1 Read + 1 Write = 2 uses, each lecture ~3 uses (read slides + verify concepts + write), each lab ~2 uses.
+Before Phase 2, do a rough budget estimate and initialize progress tracking. If your host caps tool turns per run (the Claude Code agent has `maxTurns=150`; use your own host's limit, or skip the budget when there is none): each concept note costs ~1 Read + 1 Write = 2 uses, each lecture ~3 uses (read slides + verify concepts + write), each lab ~2 uses.
 
 ```text
-budget_total = 150  (maxTurns per run)
+budget_total = <turn cap>  (150 for the Claude Code agent)
 reserved_for_audit = 10
 budget_work = 140
 ```

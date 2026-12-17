@@ -23,10 +23,10 @@ which pdfimages || echo "poppler missing: ask the user before running brew insta
 
 # 2. Extract all embedded images from the PDF
 # -png: output as PNG, -p: prefix filenames with page number
-pdfimages -png -p "<source.pdf>" <vault>/.vaultcraft/tmp/fig-extract
+pdfimages -png -p "<source.pdf>" "<vault>/.vaultcraft/tmp/fig-extract"
 
 # 3. Inspect what was extracted (reject very small images - likely icons/bullets)
-ls -lh <vault>/.vaultcraft/tmp/fig-extract-*.png | awk '$5 > 20k'
+find "<vault>/.vaultcraft/tmp" -name 'fig-extract-*.png' -size +20k
 ```
 
 After extraction:

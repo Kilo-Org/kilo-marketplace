@@ -61,7 +61,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
    **Diagram and chart standard: Pele.** Every diagram and chart is a ```` ```mermaid ```` block that parses with [Pele](https://pele.run), the Mermaid renderer built for Obsidian (Mermaid 12.1 syntax, themed SVG). Rules:
    - **Visuals are a MUST, not optional.** Every concept note and every lecture note contains at least one visual: a Pele-valid Mermaid diagram or chart, an image extracted from the source slides/PDFs, or an openly licensed web image (downloaded into `Assets/`, caption with source and licence). Prefer the real slide when one shows the concept; never hand-draw images or invent data. In lecture notes each slide image sits inline, directly under the paragraph it illustrates, with a one-line caption; never a "slide gallery" block. The goal check `scripts/check_vault.py` fails (`missing_visual`) on any concept or lecture note without one.
-   - **Charts are Mermaid too, not images.** Numbers from the material go into `xychart` (bar/line), `pie`, `quadrantChart`, `sankey`, `radar-beta` or `treemap-beta`; dates into `timeline` or `gantt`. A PNG chart is only for a figure extracted from the source slides.
+   - **Charts are Mermaid too, not images.** Numbers from the material go into `xychart-beta` (bar/line), `pie`, `quadrantChart`, `sankey-beta`, `radar-beta` or `treemap-beta`; dates into `timeline` or `gantt`. A PNG chart is only for a figure extracted from the source slides.
    - **Only types today's Obsidian also draws** (it still ships Mermaid 11.13): never `swimlane-beta`, `agentflow-beta`, `railroad-*`, `treeView-beta`, `cynefin-beta`, `wardley-beta`, `eventmodeling`, `usecase-beta`.
    - **No colour in the diagram.** No `%%{init}%%` theme, no `themeVariables`: Pele ignores them. Colour comes from the theme through the `--pele-*` CSS variables.
    - **Plain labels.** No HTML in labels; bold, italic and line breaks only. No `click` callbacks (links are fine).
@@ -169,7 +169,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    `references/goal-checks.md` is empty) and every source has its lecture, lab or paper note.* The run is not finished until the goal is met.
 
    (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`)
-   **The goal check** is `python3 <SKILL_DIR>/scripts/check_vault.py <vault>` (add `--json`
+   **The goal check** is `python3 "<SKILL_DIR>/scripts/check_vault.py" "<vault>"` (add `--json`
    for a list you can split into fix briefs). It needs only Python's standard library and
    runs in every host with code execution, so it costs nothing extra. It reports coverage
    (named items in `.vaultcraft/extract/*.md` without a note), broken links, orphans, concept

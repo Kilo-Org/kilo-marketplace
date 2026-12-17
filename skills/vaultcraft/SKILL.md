@@ -4,8 +4,8 @@ description: >-
   Turn scattered materials (lecture slides, lab scripts, project docs, meeting
   notes, research papers) into a richly visual, linked Obsidian knowledge vault.
   Use when the user wants to build, bootstrap, or extend an Obsidian study, work
-  or research vault from raw inputs. Trigger on '/vaultcraft', 'build a vault',
-  'vaultcraft', or 'make an Obsidian vault from my materials'.
+  or research vault from raw inputs. Trigger on '/vaultcraft', 'build an
+  Obsidian vault', 'vaultcraft', or 'make an Obsidian vault from my materials'.
 metadata:
   category: productivity
   author: MikolajSapek
@@ -14,7 +14,7 @@ metadata:
     path: skills/vaultcraft
     license_path: LICENSE
     ref: main
-    commit: bbd00fa7b38e3263dd28fb3becb2f7ed6fbb4ec4
+    commit: 55dfc13b8cc8161696db76e5426a3c4fb9bc0352
 ---
 
 # vaultcraft
@@ -47,11 +47,11 @@ Then one status line, e.g. `→ Bootstrap mode. Starting intake.`
 
 ## Step 2 — Quick mode detection
 
-If the user's prompt names a vault path you can read, glob it: `.obsidian/` present +
-notes in standard folders → **INCREMENTAL** (only ask what's new; new material also updates the existing
-notes it covers, see Phase 3.5 in `references/phase-4-notes.md`). `.vault-progress.md`
-present → offer **Resume** (Resume / Start over / Inspect). Otherwise → **BOOTSTRAP**
-(full intake). Announce the detected mode.
+If the user's prompt names a vault path you can read, glob it and check in this order:
+`.vault-progress.md` present (an unfinished run) → offer **Resume** (Resume / Start over / Inspect).
+Else `.obsidian/` present + notes in standard folders → **INCREMENTAL** (only ask what's new; new
+material also updates the existing notes it covers, see Phase 3.5 in `references/phase-4-notes.md`).
+Otherwise → **BOOTSTRAP** (full intake). Announce the detected mode.
 
 ## Step 3 — Intake
 

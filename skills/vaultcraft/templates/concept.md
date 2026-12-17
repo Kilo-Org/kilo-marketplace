@@ -60,8 +60,8 @@ For theoretical concepts: a real-world scenario.
 
 ## Relations
 
-- Generalization of: [[Specific Variant]]
-- Specialization: [[Broader Concept]]
+- Broader concept: [[Broader Concept]]
+- Narrower variants: [[Specific Variant]]
 - Contrast: [[Similar But Different]]
 - Used in: [[L0X - Lecture]]
 

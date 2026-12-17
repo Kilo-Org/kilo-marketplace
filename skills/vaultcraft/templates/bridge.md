@@ -27,6 +27,20 @@ created: YYYY-MM-DD
 - Worked example or formulation
 - → See: [[COURSE_B/Concepts/Specific Note]]
 
+## Diagram
+
+One Pele-valid Mermaid diagram of how the courses connect. Replace the names.
+
+```mermaid
+flowchart LR
+  A[COURSE_A framing] --> C[Concept Name]
+  B[COURSE_B framing] --> C
+```
+
+## Example
+
+One concrete case seen through both framings: the same numbers or scenario, worked once in each course's vocabulary.
+
 ## Where the framings overlap
 
 What the courses agree on. What's the shared core idea?

@@ -60,8 +60,10 @@ function* mermaidBlocks(text) {
 }
 
 function firstKeyword(source) {
-  return source.split('\n').map((l) => l.trim())
-    .find((l) => l && !l.startsWith('%%') && l !== '---') ?? '';
+  // Skip a leading YAML frontmatter block (--- ... ---) and %% comments.
+  const body = source.replace(/^\s*---\r?\n[\s\S]*?\r?\n\s*---\s*(\r?\n|$)/, '');
+  return body.split('\n').map((l) => l.trim())
+    .find((l) => l && !l.startsWith('%%')) ?? '';
 }
 
 async function main() {

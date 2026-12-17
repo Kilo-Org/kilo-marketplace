@@ -65,7 +65,7 @@ These are edge cases that burned prior runs - be aware:
 
 9. **Status field values** must be strings Obsidian can filter. Use bare words: `new`, `review`, `mastered`. If including spaces: `"in review"` (quoted). Do not mix languages in the same vault's status values.
 
-10. **Heading-level wikilinks.** `[[Note#Heading]]` jumps to a specific heading; block refs use `[[Note^block-id]]`. Only use these when the target note is long and you want to jump to a specific section - for atomic notes, prefer simple `[[Note]]`.
+10. **Heading-level wikilinks.** `[[Note#Heading]]` jumps to a specific heading; block refs use `[[Note#^block-id]]`. Only use these when the target note is long and you want to jump to a specific section - for atomic notes, prefer simple `[[Note]]`.
 
 ## Research Best Practices (for Web Supplements)
 

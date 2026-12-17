@@ -14,7 +14,7 @@ which soffice || echo "LibreOffice missing: ask the user before running brew ins
 # Path on macOS: /Applications/LibreOffice.app/Contents/MacOS/soffice
 
 # Convert pptx/docx → pdf (preserves layout, tables, images)
-soffice --headless --convert-to pdf --outdir <vault>/<Course>/Slides/ <input.pptx>
+soffice --headless --convert-to pdf --outdir "<vault>/<Course>/Slides/" "<input.pptx>"
 ```
 
 For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` then Chrome `--headless --print-to-pdf` — works for docx, fails for pptx.
@@ -25,7 +25,7 @@ For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` 
 2. Identify lecture-to-file mapping by content peek (`pdftotext "$f" - | head -10` or `unzip -p file.pptx 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
 3. Create `<vault>/<Course>/Slides/` directory if missing.
 4. Copy each file with a stable normalized name: `L01_slides.pdf`, `L02_slides.pdf`, ..., `S00_slides.pdf` (DPD uses S## for sessions). For Examples / problem sets: `<vault>/<Course>/Examples/Slides/PS01_solutions.pdf`.
-5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. Delete the source pptx/docx from the vault after a successful conversion (the PDF carries identical content; keeping both wastes 100–500 MB across a course).
+5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. The `.pptx`/`.docx` files in the vault are your own copies (step 4); the user's originals stay where they are. Ask the user once whether to remove those vault copies after every PDF exists and opens (the PDF carries the same content; keeping both costs 100–500 MB per course). Remove nothing without a yes.
 6. For each lecture note, insert this callout immediately after the frontmatter closing `---`:
 
    ```markdown
@@ -60,12 +60,14 @@ def insert_slide_callout(note_path: Path, slide_filename: str, bonus: list[str] 
     note_path.write_text(txt[:insert_at] + callout + txt[insert_at:], encoding='utf-8')
     return True
 
-# Walk lectures and embed matching slides
-for note in sorted((VAULT / "ML" / "Lectures").glob("*.md")):
+# Walk lectures and embed matching slides. Set these two for the vault you are building.
+VAULT = Path("<vault>")
+COURSE = "<Course>"
+for note in sorted((VAULT / COURSE / "Lectures").glob("*.md")):
     m = re.match(r'L(\d+)', note.stem)
     if not m: continue
     n = int(m.group(1))
-    slide = VAULT / "ML" / "Slides" / f"L{n:02d}_slides.pdf"
+    slide = VAULT / COURSE / "Slides" / f"L{n:02d}_slides.pdf"
     if slide.exists():
         insert_slide_callout(note, slide.name)
 ```
@@ -87,8 +89,8 @@ for note in sorted((VAULT / "ML" / "Lectures").glob("*.md")):
 **File naming hygiene after the import:**
 
 - Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content (`pdftotext "$f" - | head -10` reveals title/author).
-- Delete duplicate PDFs (compare with `md5 -q`).
-- After conversion, delete `.pptx` / `.docx` sources from `<vault>/<Course>/Slides/` — the PDF replaces them, embeds work, and you save 50–80% disk space.
+- Duplicate PDFs inside the vault (same `md5 -q`): list them and ask the user before removing the extra copies.
+- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/<Course>/Slides/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
 
 **Cleanup of source folders:**
 Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
@@ -146,7 +148,7 @@ Before declaring done:
 - **Depth check (CRITICAL)** - for each lecture, re-read slides and verify: "Did I create a note for every named technique, variant, algorithm, metric, or method? If a slide lists {A, B, C, D}, do I have notes for A, B, C, and D?" If a named sub-technique is only in prose inside another note, extract it.
 - Scan for orphan notes (0 backlinks) - add wikilinks from a natural parent to connect them. Exclude MOC and README from this check.
 - Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks; ≥ 2 flashcards only when the user turned flashcards on at intake.
-- Verify every diagram with Pele: `node <skill-dir>/scripts/check_diagrams.mjs <vault>` must print `DONE` (exit 0). It needs Node, npm and the `pele` package, and never installs anything itself: if `pele` is missing it exits 3 and prints the `npm install` command. Ask the user, run that command only on a yes, then rerun the check; on a no, check the diagrams by hand. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
+- Verify every diagram with Pele: `node "<skill-dir>/scripts/check_diagrams.mjs" "<vault>"` must print `DONE` (exit 0). It needs Node, npm and the `pele` package, and never installs anything itself: if `pele` is missing it exits 3 and prints the `npm install` command. Ask the user, run that command only on a yes, then rerun the check; on a no, check the diagrams by hand. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
 - If Canvas exists: verify it's valid JSON and references real note paths.
 - Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):
 
