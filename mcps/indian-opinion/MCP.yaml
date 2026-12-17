@@ -5,10 +5,9 @@ author: Indian Opinion
 url: https://github.com/IndianOpinion/mcp
 category: search
 content:
- - name: Streamable HTTP
- content: |
- {
- "type": "streamable-http",
- "url": "https://indianopinion.org/mcp"
- }
-
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://indianopinion.org/mcp"
+      }
