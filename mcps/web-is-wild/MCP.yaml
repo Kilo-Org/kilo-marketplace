@@ -1,0 +1,14 @@
+id: web-is-wild
+name: Web Is Wild MCP
+description: Find browser games, 3D worlds, films and tools by mood, game mechanic or camera move.
+  Get a short description and a link to each project on Web Is Wild. Free, read-only and available without an API key.
+author: Thomas Geelens
+url: https://github.com/w1ckedxt/web-is-wild-mcp
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://webiswild.com/mcp"
+      }
