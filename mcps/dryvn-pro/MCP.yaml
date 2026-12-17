@@ -1,0 +1,15 @@
+id: dryvn-pro
+name: Dryvn Pro
+description: Check jobs, estimates, tasks and invoices for trades contractors and prepare follow-ups in Dryvn Pro.
+author: brentmelsom1005-max
+url: https://github.com/brentmelsom1005-max/dryvn-pro-mcp
+category: business
+prerequisites:
+  - Dryvn Pro account and a client that supports MCP OAuth
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.dryvn.ca/mcp"
+      }
