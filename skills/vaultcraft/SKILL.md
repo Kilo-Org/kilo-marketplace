@@ -13,7 +13,7 @@ metadata:
     repository: 'https://github.com/MikolajSapek/vaultcraft'
     path: skills/vaultcraft
     license_path: LICENSE
-    ref: v0.6.21
+    ref: main
     commit: 73ff5967dd0a7e22616b7ae722fc79d482891a57
 ---
 
