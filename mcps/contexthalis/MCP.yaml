@@ -1,0 +1,16 @@
+id: contexthalis
+name: Contexthalis
+description: Save project ideas, decisions and context, then recall them across AI conversations. User-requested assistant-prepared updates with replay protection.
+author: fullstackragab
+url: https://github.com/fullstackragab/contexthalis-mcp
+category: productivity
+prerequisites:
+  - A Contexthalis account (Free or Pro)
+  - OAuth authorization with memory:read and memory:write
+content:
+  - name: Hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://contexthalis.com/mcp"
+      }
