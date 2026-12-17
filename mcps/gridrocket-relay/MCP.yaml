@@ -1,0 +1,39 @@
+id: gridrocket-relay
+name: GridRocket Relay
+description: Official hosted MCP server for GridRocket Relay. Connect AI coding assistants to local Windows Delphi or Free Pascal compilers over a remote relay. List paired relays, inspect compiler versions and target platforms, upload project source zips, trigger builds, read compiler diagnostics, and retrieve compiled build artifacts. Supports OAuth 2.1 or a Relay Bearer tool token.
+author: Peacekeeper Enterprises, LLC
+url: https://gridrocket.dev/relay
+category: development
+prerequisites:
+  - "GridRocket account with Relay ($9.99/mo standalone or included with any paid GridRocket server)"
+  - "Local GridRocketRelay connector running next to your own Delphi (Windows) or Free Pascal compiler (https://gridrocket.dev/docs/relay-connector)"
+  - MCP client with OAuth support, or a Relay tool token generated from the GridRocket console
+content:
+  - name: GridRocket Relay hosted OAuth server
+    prerequisites:
+      - "GridRocket account with Relay ($9.99/mo standalone or included with any paid GridRocket server)"
+      - "Local GridRocketRelay connector running next to your own Delphi (Windows) or Free Pascal compiler (https://gridrocket.dev/docs/relay-connector)"
+      - MCP client with OAuth support
+      - Review requested OAuth scopes and confirm before uploading project sources or running builds
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://gridrocket.dev/mcp/relay"
+      }
+  - name: GridRocket Relay hosted server (Bearer token)
+    prerequisites:
+      - "GridRocket account with Relay ($9.99/mo standalone or included with any paid GridRocket server)"
+      - "Local GridRocketRelay connector running next to your own Delphi (Windows) or Free Pascal compiler (https://gridrocket.dev/docs/relay-connector)"
+      - Relay tool token generated from the GridRocket console (use global installation so the token is not committed to a repository)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://gridrocket.dev/mcp/relay",
+        "headers": {
+          "Authorization": "Bearer {{GRIDROCKET_RELAY_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: GridRocket Relay tool token
+        key: GRIDROCKET_RELAY_TOKEN
+        placeholder: your_relay_tool_token
