@@ -1299,9 +1299,6 @@ items:
     category: data
     tags:
       - data
-    skills:
-      - id: dojazdomat
-        content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/dojazdomat.tar.gz
     content:
       - name: Remote Server
         content: |

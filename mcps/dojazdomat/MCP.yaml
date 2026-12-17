@@ -4,8 +4,6 @@ description: Warsaw and Kraków commute times vs rental asking prices. Rank neig
 author: MikolajSapek
 url: https://github.com/MikolajSapek/dojazdomat-mcp
 category: data
-skills:
-  - dojazdomat
 content:
   - name: Remote Server
     content: |
