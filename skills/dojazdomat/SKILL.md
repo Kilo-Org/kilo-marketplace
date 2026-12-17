@@ -16,7 +16,7 @@ metadata:
     repository: 'https://github.com/MikolajSapek/dojazdomat-mcp'
     path: skills/dojazdomat
     license_path: LICENSE
-    ref: v1.8.0
+    ref: main
     commit: 34a1ef782edda7c8127bb9ed5ce8b5c259678321
 ---
 
