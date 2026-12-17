@@ -1,0 +1,13 @@
+id: mini-glass-bottle
+name: Mini Glass Bottle — Cosmetic & Perfume Packaging MCP
+description: Official hosted MCP server from Guangzhou Mini Glass Bottle Co., Ltd. Search mini perfume sample and decant bottles, glass vials, mini spray bottles, dropper and serum bottles, essential oil bottles, jars and freeze-dried skincare packaging; check MOQ, compare products, match components and prepare RFQ drafts.
+author: Guangzhou Mini Glass Bottle Co., Ltd.
+url: https://miniglassbottle.com/developers/
+category: business
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://miniglassbottle.com/api/mcp"
+      }
