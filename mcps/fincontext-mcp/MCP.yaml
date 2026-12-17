@@ -14,3 +14,16 @@ content:
         "type": "streamable-http",
         "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp"
       }
+  - name: Self-hosted (Terraform in your Yandex Cloud)
+    prerequisites:
+      - Terraform
+      - Yandex Cloud account
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "{{FINCONTEXT_ENDPOINT}}/mcp"
+      }
+parameters:
+  - name: FinContext endpoint URL
+    key: FINCONTEXT_ENDPOINT
+    placeholder: https://your-api-gateway.apigw.yandexcloud.net
