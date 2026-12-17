@@ -1,3 +1,4 @@
+id: wren
 name: Wren
 description: Wren gives Kilo handwriting, so it can write and draw in your notebook as editable ink. Ask it to write a page for your notebook, draw a diagram, sketch a graph, or work through a problem step by step, and Wren puts it in your notes as real ink, the kind you can edit, move, and write on top of. It even handles Arabic handwriting, right to left, with the letters joined up properly.
 author: Wren
@@ -8,10 +9,6 @@ prerequisites:
   - Internet connection
 content: |-
   {
-    "mcpServers": {
-      "wren": {
-        "type": "streamable-http",
-        "url": "https://mcp.wrenapp.ai/mcp"
-      }
-    }
+    "type": "streamable-http",
+    "url": "https://mcp.wrenapp.ai/mcp"
   }
