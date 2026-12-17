@@ -1,0 +1,17 @@
+id: pulado-arcade-studio
+name: Pulado Arcade Studio
+description: Official hosted MCP server for Pulado Arcade Studio. Design, customize, play-test, and publish HTML5 browser arcade games. Browse your games, apply templates, edit player, enemy, level, and power-up specs and gameplay mods, wire built-in or generated sprites and music, play-test drafts in a browser with sprite verification, and publish live pulado.app links. Connects via OAuth 2.1.
+author: Peacekeeper Enterprises, LLC
+url: https://www.pulado.com/connect
+category: development
+prerequisites:
+  - "Pulado account (https://www.pulado.com; free to start with 30 credits, 3 free art generations, and up to 3 free games; paid plans from $10/mo founding price)"
+  - MCP client with OAuth support
+  - AI edits and art generation consume account credits; confirm before generating assets or publishing live pulado.app links
+content:
+  - name: Pulado Arcade Studio hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.pulado.com/mcp"
+      }
