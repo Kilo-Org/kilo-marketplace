@@ -1,0 +1,17 @@
+id: ion7
+name: ion7
+description: Official hosted MCP server for ion7. Build, preview, and deploy full-stack Object Pascal (Free Pascal + HTMX) and PHP web apps through your AI assistant. Inspect available runtimes and projects, create or duplicate apps, steer builds, approve plans, ask read-only codebase questions, check live previews, and publish live URLs. Connects via OAuth 2.1.
+author: Peacekeeper Enterprises, LLC
+url: https://ion7.com/docs/agent-integrations
+category: development
+prerequisites:
+  - "ion7 account (https://ion7.com; free tier has limited access and paid plans start at $20/mo with monthly agent credits)"
+  - MCP client with OAuth support
+  - Review requested OAuth scopes and confirm before creating builds, approving plans, or publishing live URLs
+content:
+  - name: ion7 hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://ion7.com/mcp"
+      }
