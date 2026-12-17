@@ -1,0 +1,15 @@
+id: sprites-ads-mcp
+name: Sprites Ads MCP
+description: Hosted MCP server for creating, managing and optimizing ads on Google, Meta, LinkedIn, TikTok, Reddit, Microsoft and Apple Ads, with every change proposed for approval first. Authenticates with OAuth.
+author: Sprites
+url: https://github.com/sprites-ai/ads-mcp-servers
+category: business
+prerequisites:
+  - Sprites account (https://www.sprites.ai)
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sprites.ai/mcp"
+      }
