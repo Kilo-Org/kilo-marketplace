@@ -24,7 +24,7 @@ import os
 import re
 import sys
 
-NAV_NOTES = {"00 - start here", "readme_plugins", "01 - course map", "tables"}
+NAV_NOTES = {"00 - start here", "00 - dashboard", "readme_plugins", "01 - course map", "tables"}
 DEFINITION_MAX = 200
 LIST_CAP = 50
 SKIP_DIRS = {".obsidian", ".vaultcraft", ".trash", ".git"}
@@ -69,7 +69,7 @@ def definition(text):
 
 
 def is_lecture(path, fm):
-    return "Lectures" in path.replace(os.sep, "/").split("/")[:-1] or bool(re.search(r"^tags:.*lecture", fm, re.M))
+    return "Lectures" in path.replace(os.sep, "/").split("/")[:-1] or bool(re.search(r"^tags:.*\blecture\b", fm, re.M) or re.search(r"^\s*-\s*lecture\s*$", fm, re.M))
 
 
 def has_example(text):
@@ -85,7 +85,7 @@ def read_vault(root):
             files.add(key(f))
             files.add(key(os.path.splitext(f)[0]))
             files.add(key(rel))
-            if f.lower().endswith(".md"):
+            if f.lower().endswith(".md") and not f.startswith("."):  # .vault-progress.md is state, not a note
                 with open(os.path.join(d, f), encoding="utf-8", errors="replace") as fh:
                     notes[rel] = fh.read()
     return notes, files

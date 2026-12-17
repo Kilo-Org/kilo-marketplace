@@ -7,7 +7,8 @@ done only when every check below reports nothing. Work through the notes in batc
 until every list is empty.
 
 Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`. Navigation notes never count as orphans:
-`00 - Start here`, `README_plugins`, `01 - Course map`, `Tables` (any letter case).
+`00 - Start here`, `00 - Dashboard`, `README_plugins`, `01 - Course map`, `Tables` (any letter case). Files whose
+name starts with a dot, such as `.vault-progress.md`, are build state, not notes.
 
 ## 1. Coverage
 
