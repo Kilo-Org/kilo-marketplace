@@ -1,0 +1,31 @@
+id: appweft
+name: App Weft
+description: Pass questions and selected files between Claude Code and Codex on a shared thread. Save reviews, test plans and generated images in a project on macOS or Windows.
+author: vishalbg02
+url: https://github.com/vishalbg02/AppWeft
+category: development
+prerequisites:
+  - A dedicated trusted project folder. Connected clients can read project files and job history and save new outputs.
+  - Sign in to Claude Code or Codex locally. Two-way handoffs need both. Selected content goes to the requested provider.
+  - Use an absolute project path with forward slashes, including on Windows.
+content:
+  - name: uvx
+    prerequisites:
+      - Install uv and put uvx on the client PATH. First launch downloads the App Weft wheel, Python if needed and dependencies.
+    content: |
+      {
+        "command": "uvx",
+        "args": ["--no-config", "--python", "3.12", "--from", "https://github.com/vishalbg02/AppWeft/releases/download/v0.3.0/appweft-0.3.0-py3-none-any.whl", "appweft", "--project", "{{PROJECT_DIR}}", "mcp"]
+      }
+  - name: Installed CLI
+    prerequisites:
+      - Follow the terminal install in the App Weft README and make appweft available on the client PATH.
+    content: |
+      {
+        "command": "appweft",
+        "args": ["--project", "{{PROJECT_DIR}}", "mcp"]
+      }
+parameters:
+  - name: Trusted project folder
+    key: PROJECT_DIR
+    placeholder: /absolute/path/to/project
