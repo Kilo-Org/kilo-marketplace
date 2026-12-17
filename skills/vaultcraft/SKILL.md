@@ -14,7 +14,7 @@ metadata:
     path: skills/vaultcraft
     license_path: LICENSE
     ref: main
-    commit: 2ff0d5f788cd59e001a3dea8f380dbed70820a0a
+    commit: bbd00fa7b38e3263dd28fb3becb2f7ed6fbb4ec4
 ---
 
 # vaultcraft

@@ -96,7 +96,7 @@ For every concept in the inventory, produce one atomic note. Template:
 ---
 tags: [concept]
 aliases: [<synonyms>]
-source: [[L0X - Lecture Title]]   # OR [[Lab0X - Lab Title]] OR "paper: Author et al. (Year)" OR "textbook: <ref>"
+source: "[[L0X - Lecture Title]]"   # OR [[Lab0X - Lab Title]] OR "paper: Author et al. (Year)" OR "textbook: <ref>"
 status: new
 difficulty: 2
 created: <YYYY-MM-DD>
@@ -194,7 +194,7 @@ These replace the study concept-note template. Same hover-definition rule applie
 tags: [meeting]
 date: <YYYY-MM-DD>
 attendees: [<Name>, <Name>]
-project: [[<Project>]]
+project: "[[<Project>]]"
 status: open
 created: <YYYY-MM-DD>
 ---
@@ -298,7 +298,7 @@ created: <YYYY-MM-DD>
 ---
 tags: [decision]
 date: <YYYY-MM-DD>
-project: [[<Project>]]
+project: "[[<Project>]]"
 status: decided
 created: <YYYY-MM-DD>
 ---
@@ -347,7 +347,7 @@ created: <YYYY-MM-DD>
 ---
 tags: [person]
 aliases: [<first name>, <nickname>]
-company: [[<Company>]]
+company: "[[<Company>]]"
 role: <job title>
 email: <email>
 phone: <phone>
@@ -399,7 +399,7 @@ created: <YYYY-MM-DD>
 tags: [project]
 aliases: [<short name>]
 status: active
-owner: [[<Name>]]
+owner: "[[<Name>]]"
 deadline: <YYYY-MM-DD>
 created: <YYYY-MM-DD>
 ---

@@ -18,6 +18,15 @@ course: COURSE_NAME
 
 2–4 sentences in plain language. Explain it the way you'd explain it to a classmate over coffee. Use an analogy if helpful.
 
+## Diagram
+
+One Pele-valid Mermaid diagram of the structure, or the slide image that shows it (`![[L0X_slide07.png]]`). Replace this flow with the concept's own parts.
+
+```mermaid
+flowchart LR
+  A[Input] --> B[Concept Name] --> C[Result]
+```
+
 ## Formal details
 
 Formal definition with conditions, assumptions, properties. If there's a formula:
