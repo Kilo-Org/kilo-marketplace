@@ -1,0 +1,17 @@
+id: gridrocket
+name: GridRocket
+description: Official hosted MCP server for GridRocket. Browse available server plans across regions, inspect server status and health checks, launch, reboot, or destroy dedicated AI agent machines (Hermes, Paperclip, PasClaw, OpenClaw, OpenCode), and send HTTP requests to deployed agents with server-side token injection. Connects via OAuth 2.1.
+author: Peacekeeper Enterprises, LLC
+url: https://gridrocket.dev/connect
+category: development
+prerequisites:
+  - "GridRocket account (https://gridrocket.dev; dedicated servers are paid monthly subscriptions starting at $99/mo, cancel any time)"
+  - MCP client with OAuth support
+  - Review requested OAuth scopes and confirm before launching, rebooting, or irreversibly destroying machines
+content:
+  - name: GridRocket hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://gridrocket.dev/mcp"
+      }
