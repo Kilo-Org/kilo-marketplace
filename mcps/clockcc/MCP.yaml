@@ -1,0 +1,16 @@
+id: clockcc
+name: ClockCC
+description: Free, read-only, no-API-key remote MCP server for world time, time zone conversion, daylight saving time, and calendar and date calculations (10 tools).
+author: stagbar-vape
+url: https://github.com/stagbar-vape/clockcc-mcp
+category: productivity
+prerequisites: []
+parameters: []
+content: |
+  {
+    "mcpServers": {
+      "clockcc": {
+        "url": "https://clockcc.com/mcp"
+      }
+    }
+  }
