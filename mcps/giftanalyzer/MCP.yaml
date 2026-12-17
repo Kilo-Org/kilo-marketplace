@@ -1,0 +1,29 @@
+id: giftanalyzer
+name: GiftAnalyzer
+description: Remote AI gift finder MCP and HTTP x402 server that analyzes public social profiles (Instagram, Pinterest, LinkedIn, X, TikTok) and curates real shoppable gifts across eBay, Etsy, Amazon, and Open Library within budget and delivery deadlines (5 free discovery/browse tools + 3 paid AI tools).
+author: GiftAnalyzer
+url: https://giftanalyzer.com/mcp-server
+category: search
+prerequisites:
+  - Optional Bearer API key from Stripe Checkout passes ($9+) or HTTP x402 Base Mainnet USDC ($0.15-$0.50/call) for paid AI tools; 5 discovery/browse tools require no auth
+content:
+  - name: Remote Streamable HTTP (Free Discovery & x402)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://giftanalyzer.com/mcp"
+      }
+  - name: Remote Streamable HTTP (Bearer API Key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://giftanalyzer.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{GIFTANALYZER_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: GiftAnalyzer API Key
+        key: GIFTANALYZER_API_KEY
+        placeholder: gfa_live_...
+        optional: true
