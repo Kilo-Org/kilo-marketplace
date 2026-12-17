@@ -1,0 +1,29 @@
+id: fincontext-mcp
+name: FinContext MCP
+description: Self-hosted finance context for a Russian SMB - real cash across bank accounts, payment check, statement reconciliation and cash-gap forecast.
+author: alterfo
+url: https://github.com/alterfo/fincontext-mcp
+category: business
+prerequisites:
+  - Yandex Cloud account (Terraform deploy)
+  - Read-only bank API token
+content:
+  - name: Remote demo (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp"
+      }
+  - name: Self-hosted (Terraform in your Yandex Cloud)
+    prerequisites:
+      - Terraform
+      - Yandex Cloud account
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "{{FINCONTEXT_ENDPOINT}}/mcp"
+      }
+parameters:
+  - name: FinContext endpoint URL
+    key: FINCONTEXT_ENDPOINT
+    placeholder: https://your-api-gateway.apigw.yandexcloud.net
