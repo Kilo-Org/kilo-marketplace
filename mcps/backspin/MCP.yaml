@@ -1,0 +1,34 @@
+id: backspin
+name: Backspin
+description: Hosted Streamable HTTP MCP server for direct employer ATS job postings across 68 hiring platforms (zero LinkedIn or Indeed scraping). Includes 40 model tools for O*NET occupation and US metro lookup, zero-quota filter sizing, company hiring dossiers, runnable /v1/changes sync codegen, hosted XML/CSV job feeds, and recurring job watchlists. Authenticates via OAuth 2.1, a Bearer API key, or keyless edge tools.
+author: 854 Labs
+url: https://github.com/854Labs/backspin-mcp
+category: data
+prerequisites:
+  - A Backspin account for OAuth 2.1 or API key tools (14-day / 1,000-job free trial at https://backspin.io; keyless taxonomy and sync codegen tools require no account)
+content:
+  - name: Remote (OAuth 2.1)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.backspin.io/mcp/oauth"
+      }
+  - name: Remote (API Key — Read-Only)
+    parameters:
+      - name: Backspin API Key
+        key: BACKSPIN_API_KEY
+        placeholder: bsk_live_...
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.backspin.io/mcp",
+        "headers": {
+          "Authorization": "Bearer {{BACKSPIN_API_KEY}}"
+        }
+      }
+  - name: Remote (Keyless Edge Tools)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.backspin.io/mcp"
+      }
