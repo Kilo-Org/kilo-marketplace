@@ -1,0 +1,15 @@
+id: dojazdomat
+name: Dojazdomat
+description: Warsaw and Kraków commute times vs rental asking prices. Rank neighborhoods for a workplace, compare areas, list rental ad links and rank offices from staff postcodes. Hosted, read-only, no account needed.
+author: MikolajSapek
+url: https://github.com/MikolajSapek/dojazdomat-mcp
+category: data
+skills:
+  - dojazdomat
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://dojazdomat.pl/mcp"
+      }
