@@ -1,7 +1,9 @@
 id: '@finogeeks2026/finshield-kilo'
 name: FinShield for Kilo CLI (Windows)
 description: >-
-  Adds AppContainer protection to Kilo CLI's local interactive TUI on Windows x64.
+  Protect private files and limit unwanted file changes, system operations and desktop interference
+  with configured Windows sandbox permissions. View protection status in Kilo CLI's local interactive TUI.
+  Windows x64 only.
   First use downloads native FinShield components and may request Windows administrator authorization.
 category: development
 author: Finogeeks
