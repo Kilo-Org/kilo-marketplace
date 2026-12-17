@@ -1,0 +1,16 @@
+id: village
+name: Village
+description: Finds the warmest intro path to anyone through your own network, and searches and enriches people and companies with work email lookup, through Village's hosted OAuth server.
+author: Village
+url: https://docs.village.ai/api-reference/mcp
+category: search
+prerequisites:
+  - Village account (free sign-up at https://village.ai)
+  - MCP client with OAuth support
+content:
+  - name: Village hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.village.ai/mcp"
+      }
