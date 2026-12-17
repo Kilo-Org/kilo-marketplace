@@ -1,0 +1,13 @@
+id: dyor-tax
+name: DYOR.tax Tools
+description: Find Coinbase and Binance export instructions, open a local CSV checker, look up tax authority sources and explore a synthetic ETH sale. The public server accepts no personal files or credentials.
+author: DYOR.tax
+url: https://github.com/m123k-2/dyor-tax-mcp
+category: business
+content:
+  - name: DYOR.tax hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.dyor.tax/mcp"
+      }
