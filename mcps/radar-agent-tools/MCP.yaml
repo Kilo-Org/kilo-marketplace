@@ -6,15 +6,20 @@ description: Hosted Streamable-HTTP MCP server exposing 1,100+ deterministic B2B
   USDC pay-per-call on Base, Arbitrum, Polygon, Avalanche and Solana.
 author: Radarbg
 url: https://github.com/Radarbg/radar-mcp-server
-category: finance
+category: business
 prerequisites:
   - Optional: free trial API key (100 calls) via POST https://radarbg.com/api/trial-key
 content:
   - name: Remote Server (Streamable HTTP)
+    prerequisites:
+      - Optional: free 100-call trial API key from https://radarbg.com/api/trial-key
     content: |
       {
         "type": "streamable-http",
-        "url": "https://radarbg.com/mcp"
+        "url": "https://radarbg.com/mcp",
+        "headers": {
+          "X-API-Key": "{{RADAR_API_KEY}}"
+        }
       }
   - name: Remote Server (x402-core keyless pack)
     content: |
@@ -22,3 +27,8 @@ content:
         "type": "streamable-http",
         "url": "https://radarbg.com/mcp/x402-core"
       }
+parameters:
+  - name: Radar API Key (optional free trial)
+    key: RADAR_API_KEY
+    placeholder: rk_your_trial_key_here
+    optional: true
