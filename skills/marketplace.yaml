@@ -643,6 +643,19 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/deploying-airflow
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/deploying-airflow/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/deploying-airflow.tar.gz
+  - id: dojazdomat
+    description: >-
+      Answer questions about renting a flat in Warsaw or Kraków against commute time, using the Dojazdomat MCP tools:
+      where rent is low within N minutes of a workplace, which neighborhood suits two people with two workplaces, how
+      neighborhoods compare, current rental ads near a point, the rent trend, and which office suits a team given the
+      employees' postcodes. Use when the user asks where to live or rent in Warsaw or Kraków, how long a commute takes
+      there, what rent costs in a neighborhood there, or where a company in either city should rent an office. Warsaw
+      and Kraków only.
+    category: data
+    author: MikolajSapek
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/dojazdomat
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/dojazdomat/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/dojazdomat.tar.gz
   - id: dynamic-tables-tutorial
     description: >-
       Interactive tutorial that teaches Snowflake Dynamic Tables hands-on. The agent guides users step-by-step through
