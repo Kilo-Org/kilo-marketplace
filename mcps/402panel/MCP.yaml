@@ -1,0 +1,16 @@
+id: 402panel
+name: 402panel
+description: Wholesale social media services (followers, likes, views, subscribers) on 9 platforms for AI agents. Hosted
+  server, no account or API key; paid tools answer with an x402 payment request in USDC on Base.
+author: 402panel
+url: https://github.com/402panel/402panel-mcp
+category: business
+prerequisites:
+  - An x402-capable wallet with USDC on Base to pay for orders (listing services and quotes are free)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.402panel.com/mcp"
+      }
