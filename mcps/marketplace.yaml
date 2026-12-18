@@ -226,15 +226,15 @@ items:
       - Sign in to Claude Code or Codex locally. Two-way handoffs need both. Selected content goes to the requested
         provider.
       - Install App Weft before enabling this server. Verify the downloaded file against SHA256SUMS at
-        https://github.com/vishalbg02/AppWeft/releases/tag/v0.4.0 before opening it.
+        https://github.com/vishalbg02/AppWeft/releases/tag/v0.4.1 before opening it.
       - Use absolute paths with forward slashes, including on Windows.
     content:
       - name: Verified standalone app
         prerequisites:
           - Extract the matching ZIP and point APPWEFT_EXE at appweft on Apple Silicon or appweft.exe on Windows x64.
             Keep the rest of the folder intact.
-          - "macOS arm64 ZIP SHA-256: f4f9832a11f9bf552821eb490ba0baa79e9de7bec6e535d76301b2592841fc49"
-          - "Windows x64 ZIP SHA-256: 5b8ac149fa3010080c0a1ccb2562d35e6ebed25c2ba44a4ab11df8c0d515a926"
+          - "macOS arm64 ZIP SHA-256: b20056ea85350673d943dab96c6214f6bdfaba900a348e1ce1bd1ada742ae816"
+          - "Windows x64 ZIP SHA-256: 7c27c34089f1019e8622ee90216515a985eb3f86dabb29bb5fff604f5d1af055"
         content: |
           {
             "command": "{{APPWEFT_EXE}}",
@@ -243,7 +243,7 @@ items:
       - name: Installed CLI
         prerequisites:
           - Install the verified App Weft wheel and make appweft available on the client PATH.
-          - "appweft-0.4.0-py3-none-any.whl SHA-256: 4547ce0071c68546386cac733bd0d473b48f53a86d0e8948487d719db681f791"
+          - "appweft-0.4.1-py3-none-any.whl SHA-256: a190ee669154b77a669b51589425caf0505810e00b871c612042c81e103b14d1"
         content: |
           {
             "command": "appweft",
