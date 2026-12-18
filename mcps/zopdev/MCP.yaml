@@ -24,8 +24,7 @@ content:
           "Authorization": "Bearer {{ZOPDEV_TOKEN}}"
         }
       }
-parameters:
-  - name: zopdev personal access token (token option only; create it in Settings > API & MCP)
-    key: ZOPDEV_TOKEN
-    placeholder: zn_pat_your_token_here
-    optional: true
+    parameters:
+      - name: zopdev personal access token (create it in Settings > API & MCP)
+        key: ZOPDEV_TOKEN
+        placeholder: zn_pat_your_token_here
