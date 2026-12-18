@@ -1,0 +1,16 @@
+id: blitzgraph
+name: BlitzGraph
+description: Build and host React apps with a graph database and workflows. Connect an agent to one BlitzGraph Space to define the schema, query records and build the frontend.
+author: Blitzapps
+url: https://github.com/Blitzapps/agent-plugins
+category: development
+prerequisites:
+  - A BlitzGraph account and a Space
+  - An MCP client with OAuth Client ID Metadata Document support
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://blitzgraph.com/mcp"
+      }
