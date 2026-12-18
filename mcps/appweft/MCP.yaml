@@ -1,25 +1,29 @@
 id: appweft
 name: App Weft
-description: Pass questions and selected files between Claude Code and Codex on a shared thread. Save reviews, test plans and generated images in a project on macOS or Windows.
+description: Share a review thread between Claude Code and Codex. Choose the model and reasoning effort for each request, then save reports or generated images on macOS or Windows.
 author: vishalbg02
 url: https://github.com/vishalbg02/AppWeft
 category: development
 prerequisites:
-  - A dedicated trusted project folder. Connected clients can read project files and job history and save new outputs.
+  - Choose a dedicated trusted project folder. Connected clients can read project files and job history and save new outputs.
   - Sign in to Claude Code or Codex locally. Two-way handoffs need both. Selected content goes to the requested provider.
-  - Use an absolute project path with forward slashes, including on Windows.
+  - Install App Weft before enabling this server. Verify the downloaded file against SHA256SUMS at https://github.com/vishalbg02/AppWeft/releases/tag/v0.4.0 before opening it.
+  - Use absolute paths with forward slashes, including on Windows.
 content:
-  - name: uvx
+  - name: Verified standalone app
     prerequisites:
-      - Install uv and put uvx on the client PATH. First launch downloads the App Weft wheel, Python if needed and dependencies.
+      - Extract the matching ZIP and point APPWEFT_EXE at appweft on Apple Silicon or appweft.exe on Windows x64. Keep the rest of the folder intact.
+      - "macOS arm64 ZIP SHA-256: f4f9832a11f9bf552821eb490ba0baa79e9de7bec6e535d76301b2592841fc49"
+      - "Windows x64 ZIP SHA-256: 5b8ac149fa3010080c0a1ccb2562d35e6ebed25c2ba44a4ab11df8c0d515a926"
     content: |
       {
-        "command": "uvx",
-        "args": ["--no-config", "--python", "3.12", "--from", "https://github.com/vishalbg02/AppWeft/releases/download/v0.4.0/appweft-0.4.0-py3-none-any.whl", "appweft", "--project", "{{PROJECT_DIR}}", "mcp"]
+        "command": "{{APPWEFT_EXE}}",
+        "args": ["--project", "{{PROJECT_DIR}}", "mcp"]
       }
   - name: Installed CLI
     prerequisites:
-      - Follow the terminal install in the App Weft README and make appweft available on the client PATH.
+      - Install the verified App Weft wheel and make appweft available on the client PATH.
+      - "appweft-0.4.0-py3-none-any.whl SHA-256: 4547ce0071c68546386cac733bd0d473b48f53a86d0e8948487d719db681f791"
     content: |
       {
         "command": "appweft",
@@ -29,3 +33,7 @@ parameters:
   - name: Trusted project folder
     key: PROJECT_DIR
     placeholder: /absolute/path/to/project
+  - name: App Weft executable for the standalone option
+    key: APPWEFT_EXE
+    placeholder: /absolute/path/to/appweft
+    optional: true
