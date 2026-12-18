@@ -7,17 +7,17 @@ category: development
 prerequisites:
   - Choose a dedicated trusted project folder. Connected clients can read project files and job history and save new outputs.
   - Sign in to Claude Code or Codex locally. Two-way handoffs need both. Selected content goes to the requested provider.
-  - Install App Weft before enabling this server. For manual GitHub downloads, verify the file against SHA256SUMS at https://github.com/vishalbg02/AppWeft/releases/tag/v0.4.3 before opening it.
+  - Install App Weft before enabling this server. For manual GitHub downloads, verify the file against SHA256SUMS at https://github.com/vishalbg02/AppWeft/releases/tag/v0.4.4 before opening it.
   - Use absolute paths with forward slashes, including on Windows.
 content:
   - name: Absolute executable path
     prerequisites:
       - Set APPWEFT_EXE to the full path of an installed executable. This option works even when Kilo cannot see appweft on PATH.
       - For a standalone install, extract the ZIP and use appweft on Apple Silicon or appweft.exe on Windows x64. Keep the rest of the folder intact.
-      - For Python 3.11+, run python -m pip install appweft==0.4.3 in a virtual environment. Use its bin/appweft on macOS or Scripts/appweft.exe on Windows.
-      - "appweft-0.4.3-py3-none-any.whl SHA-256: 192ea03c2e3c4f427bd6be61ca505ec7e6c12d43446417b3dda347152e684a57"
-      - "macOS arm64 ZIP SHA-256: 30a7a2f09174a3f3a9fb180833bd135323658533e19d1a74b203fa6f7606cdc6"
-      - "Windows x64 ZIP SHA-256: 8634991514a3e5f295d10190633b380d5a1bb75294e6fcd47f88123b7e490b0d"
+      - For Python 3.11+, run python -m pip install appweft==0.4.4 in a virtual environment. Use its bin/appweft on macOS or Scripts/appweft.exe on Windows.
+      - "appweft-0.4.4-py3-none-any.whl SHA-256: e4b144ef5a001d4cf50cad6f9739deba4b258272c0c096f97ba8b218a18d2884"
+      - "macOS arm64 ZIP SHA-256: c7fd8327b4995cb68df9361e7d6536e495599166e19b0c1638ab1889481ea18f"
+      - "Windows x64 ZIP SHA-256: 2e8691dcb48234a7eb65ffe752da1daaed2a39591d7dbaa39d58ecde52eef074"
     content: |
       {
         "command": "{{APPWEFT_EXE}}",
@@ -26,10 +26,10 @@ content:
   - name: CLI on PATH
     prerequisites:
       - Use this option only when appweft is on the PATH inherited by Kilo. Otherwise choose Absolute executable path.
-      - For Python 3.11+, install with python -m pip install appweft==0.4.3 and ensure Kilo inherits the environment PATH.
-      - For npm on Node 20+ with Apple Silicon or Windows x64, run npm install --global appweft@0.4.3 then appweft tools before connecting. The launcher downloads the native ZIP on first use and checks its SHA-256.
-      - "appweft-0.4.3.tgz SHA-256: e11c66acc658dff628692f7baf45a5c0d35ca970ed7d6d4cadd6ac20f0e4eb7f"
-      - "appweft-0.4.3-py3-none-any.whl SHA-256: 192ea03c2e3c4f427bd6be61ca505ec7e6c12d43446417b3dda347152e684a57"
+      - For Python 3.11+, install with python -m pip install appweft==0.4.4 and ensure Kilo inherits the environment PATH.
+      - For npm on Node 20+ with Apple Silicon or Windows x64, run npm install --global appweft@0.4.4 then appweft tools before connecting. The launcher downloads the native ZIP on first use and checks its SHA-256.
+      - "appweft-0.4.4.tgz SHA-256: 461bd662e2cc5ded82301c3c2024ac3a00ffe0aa2308b92eeea37ff4a75fa3eb"
+      - "appweft-0.4.4-py3-none-any.whl SHA-256: e4b144ef5a001d4cf50cad6f9739deba4b258272c0c096f97ba8b218a18d2884"
     content: |
       {
         "command": "appweft",
