@@ -1,0 +1,16 @@
+id: local-business-leads
+name: "VOYGR: Local Business Leads"
+description: Finds US local businesses by type and city and returns the owner's name, business email and phone number, plus open/closed status and hours. Searches 16M+ US places. Builds lead lists and fills in a CSV you bring.
+author: VOYGR
+url: https://github.com/voygr-tech/local-business-leads
+category: business
+prerequisites:
+  - VOYGR account (OAuth sign-in in the browser, no API key)
+  - MCP client with OAuth support
+content:
+  - name: VOYGR hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.voygr.tech/places/mcp"
+      }
