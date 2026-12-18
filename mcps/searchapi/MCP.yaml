@@ -6,7 +6,7 @@ author: SearchApi
 url: https://www.searchapi.io/integrations/mcp
 category: search
 prerequisites:
-  - SearchApi account (free tier available)
+  - SearchApi account
 content:
   - name: Hosted server (OAuth)
     prerequisites:

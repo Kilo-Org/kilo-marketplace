@@ -4111,7 +4111,7 @@ items:
     tags:
       - search
     prerequisites:
-      - SearchApi account (free tier available)
+      - SearchApi account
     content:
       - name: Hosted server (OAuth)
         prerequisites:
