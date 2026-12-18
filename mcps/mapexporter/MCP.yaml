@@ -1,9 +1,9 @@
 id: mapexporter
 name: MapExporter
-description: Hosted remote MCP server for Google Maps data: search places, read reviews and list public photos as structured JSON.
+description: "Hosted remote MCP server for Google Maps data: search places, read reviews and list public photos as structured JSON."
 author: MapExporter
 url: https://mapexporter.app/google-maps-scraper-mcp/
-category: data
+category: web-automation
 prerequisites:
   - MapExporter API key (free tier of 100 requests per month)
 content:
