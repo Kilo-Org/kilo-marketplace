@@ -68,11 +68,14 @@ def tags(fm):
     m = re.search(r"^tags:[ \t]*(.*)$", fm, re.M)
     if not m:
         return set()
-    inline = m.group(1).strip()
+    inline = re.sub(r"(?:^|\s+)#.*$", "", m.group(1)).strip()  # YAML comment: "#" at the start or after a space
     if inline:
         return {t.strip().strip("\"'#").lower() for t in inline.strip("[]").split(",") if t.strip()}
     block = re.match(r"((?:[ \t]*-[ \t]*.+\n?)+)", fm[m.end() + 1:])
-    return {t.strip().lstrip("-").strip().strip("\"'#").lower() for t in block.group(1).splitlines()} if block else set()
+    if not block:
+        return set()
+    items = (re.sub(r"\s+#.*$", "", t).strip().lstrip("-").strip().strip("\"'#").lower() for t in block.group(1).splitlines())
+    return {t for t in items if t}
 
 
 def has_tag(fm, name):
@@ -161,7 +164,8 @@ def check(root):
         for a in aliases(frontmatter(notes[p])):
             alias_keys.setdefault(key(a), p)
 
-    norm = lambda s: re.sub(r"[\W_]+", "", key(s))  # keeps letters of every script
+    # Letters, marks and digits of every script stay; punctuation, symbols and spaces drop out.
+    norm = lambda s: "".join(c for c in key(s) if unicodedata.category(c)[0] in "LMN")
     norm_keys = {}
     for k, p in list(by_key.items()) + list(alias_keys.items()):
         if norm(k):
@@ -171,7 +175,7 @@ def check(root):
         """Find a note the way Obsidian does: by name, path or alias.
         loose also ignores punctuation; only for names copied from extracts, never for links."""
         raw = raw.rstrip("\\").strip()
-        hit = path_keys.get(key(raw)) or by_key.get(key(base_name(raw))) or alias_keys.get(key(raw))
+        hit = path_keys.get(key(re.sub(r"\.md$", "", raw, flags=re.I))) or by_key.get(key(base_name(raw))) or alias_keys.get(key(raw))
         return hit or (norm_keys.get(norm(base_name(raw))) if loose and norm(base_name(raw)) else None)
 
     inbound = {p: 0 for p in paths}

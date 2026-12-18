@@ -18,7 +18,7 @@ Every item under `## Named items` in each `.vaultcraft/extract/*.md` file needs 
 ## 2. Links
 
 - Read every `[[wikilink]]` and `![[embed]]` outside code spans and code blocks. Cut the part after `|`, `#` or `^`.
-- A link resolves when a note has that file name or alias, or when a file with that name (with or without extension, or that
+- A link resolves when a note has that path from the vault root (`[[A/Foo]]` or `[[A/Foo.md]]`), file name or alias, or when a file with that name (with or without extension, or that
   relative path) exists in the vault.
 - **Broken links:** every link that does not resolve, listed once per note.
 - **Orphan notes:** every note that no other note links to (links from a note to itself do not count), except the
@@ -26,7 +26,7 @@ Every item under `## Named items` in each `.vaultcraft/extract/*.md` file needs 
 
 ## 3. Concept notes
 
-A concept note has the whole tag `concept` in its `tags` (`concepts` or `concept-drift` do not count). For each one:
+A concept note has the whole tag `concept` or a nested `concept/...` tag in its `tags` (`concepts` or `concept-drift` do not count; a YAML comment after `#` is not a tag). For each one:
 
 - **Definition:** a `> [!definition]` callout must exist and its text (without the `>` markers) must be at most 200 characters.
 - **Example:** a `> [!example]` callout or a heading (level 2 to 4) that contains the word "example".
@@ -54,7 +54,7 @@ For every ` ```mermaid ` block (also inside callouts, where each line starts wit
 - **Source unlinked:** every lecture, lab or paper note (in a `Lectures` folder, tagged `lecture`, or named by an extract
   file's `note: [[...]]` line) needs a link from at least one note that is not a navigation note.
 - **Extract without note:** every extract file with `## Named items` needs a `note: [[<source note>]]` line under its
-  title. Report each file without one.
+  title, and that note must exist. Report each file without one, and each `<file> -> [[<note>]] (note missing)`.
 - **Stale notes:** for each extract file with a `note: [[<source note>]]` line, every note that matches one of its
   `## Named items` (file name or alias) must link to that source note, for example through its `## Update from` section.
   Report `<note> -> <source note>`.

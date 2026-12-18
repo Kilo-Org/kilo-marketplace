@@ -22,11 +22,11 @@ ls -la "$VP/.obsidian/" 2>/dev/null; \
   cat "$VP/.vault-progress.md" 2>/dev/null
 ```
 
-**Three possible modes:**
+**Three possible modes.** Check them in this order and take the first that matches: RESUME, then INCREMENTAL, then BOOTSTRAP.
 
 | Mode | Trigger | Pipeline |
 |---|---|---|
-| **BOOTSTRAP** | `.obsidian/` missing, or the vault has no notes yet (an existing `.obsidian/` is kept: merge into it, see Phase 2.5) | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
+| **BOOTSTRAP** | `.obsidian/` missing, or the vault has no notes yet and no `.vault-progress.md` below phase 9 (an existing `.obsidian/` is kept: merge into it, see Phase 2.5) | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
 | **INCREMENTAL** | `.obsidian/` exists AND notes exist in standard folders | Phase 1 (reduced - ask only what's new) → 1.5 → 2 (extract new inputs only) → skip 2.5 & 3 → 3.5 (reconcile with existing notes) → 4/5 (new notes only) → 8 (add new rows to `Tables.md` and the MOC) → 9 (goal check on the whole vault) |
 | **RESUME** | `.vault-progress.md` exists with `last_completed_phase` < 9 | Read progress file → announce "Resuming from <step>. Pending: <list>" → start from `next_action`, skip completed work |
 
@@ -37,7 +37,7 @@ ls -la "$VP/.obsidian/" 2>/dev/null; \
 - Do NOT rename or delete existing notes.
 - Do NOT overwrite existing content - APPEND new sections or create new notes.
 - DO reconcile (Phase 3.5): every existing note that the new material covers gets an `## Update from [[<new source note>]]` section. Old notes are never left unaware of new sources.
-- The only edits allowed inside existing notes: appended `## Update from` sections, new `aliases` entries in front matter, and new rows or links in `Tables.md`, the MOC and the start note. Everything already written stays word for word.
+- The only edits allowed inside existing notes: appended `## Update from` sections, new `aliases` entries in front matter, new rows or links in `Tables.md`, the MOC and the start note, and the Phase 6 slide callout once the user has approved it for the listed notes. Everything already written stays word for word.
 - Announce explicitly: *"Detected existing vault with N notes. Running INCREMENTAL MODE - preserving all config and existing notes. I will ADD new notes and append update sections to the existing notes the new material covers."*
 
 Announce the detected mode before proceeding to Phase 1.5.
@@ -57,7 +57,7 @@ Announce the detected mode before proceeding to Phase 1.5.
 
 **Batch sequence (always in this order):**
 
-**Resume chip (Batch 0 - only if `.vault-progress.md` exists in detected vault path):**
+**Resume chip (Batch 0 - only if `.vault-progress.md` exists in detected vault path with `last_completed_phase` below 9; a finished vault goes to INCREMENTAL without this question):**
 Single question, header `Mode`, options: `Resume from last step (Recommended)` / `Start over fresh` / `Inspect progress first`. If user picks Resume, skip to the saved `next_action`. If Start over, ask the user how to proceed: offer to start a new vault in a new folder and leave the existing one untouched. Never move or delete the old vault, and quote every path in shell commands. If Inspect, print the progress file then re-ask.
 
 **Batch A - Vault shape (always first, 4 questions, all single-select):**

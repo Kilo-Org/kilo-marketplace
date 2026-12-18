@@ -9,7 +9,6 @@ source: COURSE-L0X_slides.pdf
 status: new
 created: YYYY-MM-DD
 exam-likely: true
-course: COURSE_CODE
 topic-area: [primary theme, secondary theme]
 description: "One sentence naming what this lecture establishes and why it matters."
 ---
