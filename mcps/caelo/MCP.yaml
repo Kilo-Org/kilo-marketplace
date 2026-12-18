@@ -1,0 +1,36 @@
+id: caelo
+name: Caelo
+description: >-
+  Local security checks for AI-built projects by Irth Labs. Scan for exposed
+  secrets and supported configuration risks, preview repair plans, compare
+  findings after edits, summarize scan coverage, and draft Guard policies.
+  These MCP tools are free and do not apply repairs or activate monitoring.
+author: Irth Labs
+url: https://github.com/arthi-arumugam-git/caelo
+category: development
+prerequisites:
+  - Node.js 18 or newer and npm available on PATH
+  - A local project folder that you have permission to inspect
+  - Internet access for the initial npm package download
+  - Choose optional paid Quick Fix or Guard services separately at https://caelo.sh
+content:
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "caelo@0.1.8", "--mcp"],
+        "env": {
+          "npm_config_ignore_scripts": "true"
+        }
+      }
+  - name: Windows Command Prompt
+    prerequisites:
+      - Windows with Node.js and npm available on PATH
+    content: |
+      {
+        "command": "cmd",
+        "args": ["/d", "/c", "npx", "-y", "caelo@0.1.8", "--mcp"],
+        "env": {
+          "npm_config_ignore_scripts": "true"
+        }
+      }
