@@ -1,0 +1,13 @@
+id: health-vietnam
+name: Health Vietnam
+description: Search 15-language evidence-based medical guides, WHO Asia-Pacific clinical calculators (BMI, eGFR, Cockcroft-Gault, FINDRISC, BMR/TDEE), nutrition & Vietnam healthcare salary/job insights (educational, non-diagnostic).
+author: Health Vietnam
+url: https://github.com/healthvietnam/healthvietnam.com
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://healthvietnam.com/mcp"
+      }
