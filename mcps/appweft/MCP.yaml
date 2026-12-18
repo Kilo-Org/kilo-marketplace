@@ -7,7 +7,7 @@ category: development
 prerequisites:
   - Choose a dedicated trusted project folder. Connected clients can read project files and job history and save new outputs.
   - Sign in to Claude Code or Codex locally. Two-way handoffs need both. Selected content goes to the requested provider.
-  - Install App Weft before enabling this server. Verify the downloaded file against SHA256SUMS at https://github.com/vishalbg02/AppWeft/releases/tag/v0.4.1 before opening it.
+  - Install App Weft before enabling this server. For manual GitHub downloads, verify the file against SHA256SUMS at https://github.com/vishalbg02/AppWeft/releases/tag/v0.4.1 before opening it.
   - Use absolute paths with forward slashes, including on Windows.
 content:
   - name: Verified standalone app
@@ -22,7 +22,9 @@ content:
       }
   - name: Installed CLI
     prerequisites:
-      - Install the verified App Weft wheel and make appweft available on the client PATH.
+      - For Python 3.11+, run python -m pip install appweft==0.4.1 in a virtual environment. Make appweft available on the client PATH or set APPWEFT_EXE to the installed executable above.
+      - For npm on Node 20+ with Apple Silicon or Windows x64, run npm install --global appweft@0.4.1 then appweft tools before connecting. The launcher downloads the native ZIP on first use and checks its SHA-256.
+      - "appweft-0.4.1.tgz SHA-256: 5e9a88bcb4d45778a576678c9ba8b15970b41fbd5af247ad5a56edfc526ac8a2"
       - "appweft-0.4.1-py3-none-any.whl SHA-256: a190ee669154b77a669b51589425caf0505810e00b871c612042c81e103b14d1"
     content: |
       {
