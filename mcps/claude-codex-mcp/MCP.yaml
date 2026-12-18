@@ -1,0 +1,21 @@
+id: claude-codex-mcp
+name: Claude × Codex
+description: Bridge to the OpenAI Codex desktop app on Windows. Generate and edit raster images with verified
+  transparency, make GIF/APNG/WebP animations, and get second opinions or delegate tasks to Codex through your
+  ChatGPT account (no OpenAI API key).
+author: x0doit
+url: https://github.com/x0doit/claude-codex-mcp
+category: development
+prerequisites:
+  - Windows 10/11
+  - OpenAI Codex desktop app, signed in with a ChatGPT account
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 18+
+      - Git
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "github:x0doit/claude-codex-mcp#f616b3fbed3f7d0c6f5d2def0bd82185efd2ea53"]
+      }
