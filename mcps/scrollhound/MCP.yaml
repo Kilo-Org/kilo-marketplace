@@ -1,0 +1,16 @@
+id: scrollhound
+name: Scrollhound
+description: Find public bug reports, customer questions and requests for alternatives across 17 platforms. Compare what users say and check each quote at its source.
+author: DoddleSoft
+url: https://github.com/DoddleSoft/scrollhound-mcp
+category: search
+prerequisites:
+  - Sign in to Scrollhound with OAuth when prompted. New accounts include 50 credits.
+  - Check the connection with get_usage. Hacker News searches are free. Other searches can use credits.
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.scrollhound.com/mcp"
+      }
