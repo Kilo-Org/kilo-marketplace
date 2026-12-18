@@ -812,10 +812,11 @@ items:
       - name: NPX
         prerequisites:
           - Node.js 18+
+          - Git
         content: |
           {
             "command": "npx",
-            "args": ["-y", "github:x0doit/claude-codex-mcp"]
+            "args": ["-y", "github:x0doit/claude-codex-mcp#f616b3fbed3f7d0c6f5d2def0bd82185efd2ea53"]
           }
   - id: clickup
     name: ClickUp
