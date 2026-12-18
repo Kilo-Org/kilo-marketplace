@@ -15,7 +15,7 @@ content:
     content: |
       {
         "command": "uvx",
-        "args": ["--no-config", "--python", "3.12", "--from", "https://github.com/vishalbg02/AppWeft/releases/download/v0.3.0/appweft-0.3.0-py3-none-any.whl", "appweft", "--project", "{{PROJECT_DIR}}", "mcp"]
+        "args": ["--no-config", "--python", "3.12", "--from", "https://github.com/vishalbg02/AppWeft/releases/download/v0.4.0/appweft-0.4.0-py3-none-any.whl", "appweft", "--project", "{{PROJECT_DIR}}", "mcp"]
       }
   - name: Installed CLI
     prerequisites:
