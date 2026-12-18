@@ -5,7 +5,7 @@ author: MapExporter
 url: https://mapexporter.app/google-maps-scraper-mcp/
 category: data
 prerequisites:
-  - MapExporter API key (free tier of 20 requests per month)
+  - MapExporter API key (free tier of 100 requests per month)
 content:
   - name: Remote MCP - Streamable HTTP
     content: |
