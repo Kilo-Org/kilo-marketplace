@@ -1,0 +1,31 @@
+id: zopdev
+name: zopdev
+description: Provision infrastructure, deploy services, cut cloud cost and control AI spend on AWS, GCP, Azure and Kubernetes. Hosted server; read-only by default.
+author: zopdev
+url: https://github.com/zopdev/mcp
+category: development
+prerequisites:
+  - zopdev account with MCP turned on by an organization admin (Settings > Organisation > MCP Server)
+content:
+  - name: zopdev hosted OAuth server
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.zop.dev/mcp-server"
+      }
+  - name: zopdev hosted server with a personal access token
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.zop.dev/mcp-server",
+        "headers": {
+          "Authorization": "Bearer {{ZOPDEV_TOKEN}}"
+        }
+      }
+parameters:
+  - name: zopdev personal access token (token option only; create it in Settings > API & MCP)
+    key: ZOPDEV_TOKEN
+    placeholder: zn_pat_your_token_here
+    optional: true
