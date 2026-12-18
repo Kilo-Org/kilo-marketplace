@@ -1,0 +1,21 @@
+id: nodewright-registry
+name: NodeWright Registry
+description: Search, browse, and inspect servers in the official MCP Registry, and live-check whether their remote endpoints are reachable and need a sign-in. Read-only, no API key.
+author: NodeWright LLC
+url: https://github.com/nodewright-llc/mcp-registry
+category: search
+content:
+  - name: Remote (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.nodewright.com/mcp"
+      }
+  - name: Local (npx, Node.js 18+)
+    prerequisites:
+      - Node.js 18 or newer
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "nodewright-mcp-registry"]
+      }
