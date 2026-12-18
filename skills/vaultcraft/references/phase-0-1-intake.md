@@ -131,7 +131,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
    - `lean` - atomic notes 150–300w, study sheets 300–500w. **~40% cheaper.**
    - `standard` - atomic 250–500w, study sheets 400–750w. **Default.**
    - `thorough` - atomic 400–700w, study sheets 600–900w. For term papers, deep references.
-8. **Explanation style** - pick 1–3 (default: `eli5` + `worked-example` for math, just `worked-example` for `reference` vault):
+8. **Explanation style** - the `Styles` question in Batch B (up to 4, defaults by vault type listed there). The styles:
    - **`eli5`** - analogy with everyday objects (toys, cooking, sports). Best for hard / abstract concepts. *Default for `studies`, `personal`, `teaching`.*
    - **`technical-analogy`** - analogy aimed at adults with technical background. No dumbing down. *"Attention is essentially key-value lookup, but where keys come from queries via softmax."*
    - **`historical`** - how the concept evolved, who invented it, what problem motivated it. Adds memorability via story.

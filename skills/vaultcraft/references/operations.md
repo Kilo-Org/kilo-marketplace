@@ -84,7 +84,7 @@ When supplementing with web research:
 
 **You:**
 
-1. **Phase 1** - ask the 10 intake questions (course, purpose, priorities, exam format, date, lecture format, depth, vault path, sources, language). Wait for answers.
+1. **Phase 1** - run the intake from `SKILL.md` Step 3 (Batches A, B and C). Wait for answers.
 2. **Phase 0** - check the provided path; empty → BOOTSTRAP MODE announced.
 3. **Phase 1.5** - compute budget; write initial `.vault-progress.md`.
 4. **Phase 2** - read PDFs + labs; invoke `docs` skill to verify library APIs in lab code; build concept inventory with depth check ("K named sub-techniques unpacked").
