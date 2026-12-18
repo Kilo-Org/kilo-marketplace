@@ -1,0 +1,16 @@
+id: scanley
+name: Scanley
+description: Review AI search visibility, turn approved website fixes into code changes, and use Marketing Brain notes to draft content and plan CRM follow-ups.
+author: 21Rates
+url: https://meetscanley.com/coding-agents
+category: business
+prerequisites:
+  - A Scanley account with connected AI tools enabled for your organization
+  - An OAuth-capable MCP client. Sign in, select one company and choose the access level you need.
+content:
+  - name: Scanley hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://meetscanley.com/mcp"
+      }
