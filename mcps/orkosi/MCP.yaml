@@ -1,0 +1,31 @@
+id: orkosi
+name: Orkosi
+description: Builds, deploys and hosts web apps and sites from a prompt, and runs the marketing of a site (search
+  audit, blog, social posts, ads, e-mail) through Orkosi's official hosted MCP endpoint.
+author: Orkosi
+url: https://github.com/Orkosi/orkosi-mcp
+category: development
+prerequisites:
+  - Orkosi account (free to create on the sign-in screen)
+  - MCP client with OAuth support, or an Orkosi API key
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://orkosi.com/api/v1/public/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://orkosi.com/api/v1/public/mcp",
+        "headers": {
+          "Authorization": "Bearer {{ORKOSI_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Orkosi API Key
+    key: ORKOSI_API_KEY
+    placeholder: your_orkosi_api_key
+    optional: true
