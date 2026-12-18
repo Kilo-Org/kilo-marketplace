@@ -1,0 +1,16 @@
+id: placecall
+name: VOYGR PlaceCall
+description: Lets your AI agent call US businesses to book or cancel reservations and appointments, ask about hours, prices and availability, and get quotes. Gets through phone menus and hold, and returns the verified outcome and full transcript. First calls free.
+author: VOYGR
+url: https://github.com/voygr-tech/placecall
+category: productivity
+prerequisites:
+  - VOYGR account (OAuth sign-in in the browser, or a VOYGR API key)
+  - MCP client with OAuth support for the OAuth option
+content:
+  - name: VOYGR hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.voygr.tech/mcp"
+      }
