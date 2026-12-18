@@ -1,0 +1,29 @@
+id: graphon
+name: Graphon
+description: AI search and memory for PDFs, videos and documents, with a citation for every fact. Store files in
+  S3-compatible buckets, then run keyword, hybrid or agentic search or ask questions and get cited answers.
+author: Graphon Labs
+url: https://docs.graphon.ai/mcp
+category: search
+prerequisites:
+  - Graphon account (free tier available at https://graphon.ai)
+content:
+  - name: Remote Server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.graphon.ai/mcp"
+      }
+  - name: Remote Server (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.graphon.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{GRAPHON_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Graphon API key
+        key: GRAPHON_API_KEY
+        placeholder: your_graphon_api_key
