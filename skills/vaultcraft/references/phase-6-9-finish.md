@@ -14,7 +14,7 @@ which soffice || echo "LibreOffice missing: ask the user before running brew ins
 # Path on macOS: /Applications/LibreOffice.app/Contents/MacOS/soffice
 
 # Convert pptx/docx → pdf (preserves layout, tables, images)
-soffice --headless --convert-to pdf --outdir "<vault>/<Course>/Slides/" "<input.pptx>"
+soffice --headless --convert-to pdf --outdir "<vault>/Assets/" "<input.pptx>"
 ```
 
 For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` then Chrome `--headless --print-to-pdf` — works for docx, fails for pptx.
@@ -22,15 +22,15 @@ For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` 
 **Workflow:**
 
 1. Locate source files (ask user where they live: typical paths are `~/Desktop/<Course>/`, `~/Downloads/`, OneDrive folders).
-2. Identify lecture-to-file mapping by content peek (`pdftotext "$f" - | head -10` or `unzip -p file.pptx 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
-3. Create `<vault>/<Course>/Slides/` directory if missing.
-4. Copy each file with a stable normalized name: `L01_slides.pdf`, `L02_slides.pdf`, ..., `S00_slides.pdf` (DPD uses S## for sessions). For Examples / problem sets: `<vault>/<Course>/Examples/Slides/PS01_solutions.pdf`.
+2. Identify lecture-to-file mapping by content peek, for each source file `$f` (`pdftotext "$f" - | head -10` or `unzip -p "$f" 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
+3. Create `<vault>/Assets/` if missing (in a multi-course vault, `<vault>/<Course>/Assets/`, as in the folder tree in `phase-2-3-extract.md`).
+4. Copy each file with a stable normalized name: `COURSE-L01_slides.pdf`, `COURSE-L02_slides.pdf`, ..., `COURSE-S00_slides.pdf` (use S## when the course calls them sessions), where `COURSE` is the course code, the same one used in the lecture note. For Examples / problem sets: `<vault>/Assets/COURSE-PS01_solutions.pdf`. All slide files sit flat in `Assets/`; the `COURSE-` prefix keeps names unique across courses. In INCREMENTAL or RESUME mode on a vault that already keeps slides elsewhere (for example `<Course>/Slides/L01_slides.pdf`), keep that folder and naming; the `Assets/COURSE-` layout is for new vaults only.
 5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. The `.pptx`/`.docx` files in the vault are your own copies (step 4); the user's originals stay where they are. Ask the user once whether to remove those vault copies after every PDF exists and opens (the PDF carries the same content; keeping both costs 100–500 MB per course). Remove nothing without a yes.
-6. For each lecture note, insert this callout immediately after the frontmatter closing `---`:
+6. For each lecture note created in this run, insert this callout immediately after the frontmatter closing `---`. In INCREMENTAL or RESUME mode, notes from earlier runs are not rewritten: list the older lecture notes that lack the callout and ask the user before inserting it into them. The insert adds the callout only; it never changes other text.
 
    ```markdown
    > [!example]+ 🎞️ Course slides (auto-embedded)
-   > ![[L01_slides.pdf]]
+   > ![[COURSE-L01_slides.pdf]]
    ```
 
    - The `+` after `[!example]` means expanded by default. Use `-` (collapsed) if the user prefers slides hidden until clicked.
@@ -60,14 +60,16 @@ def insert_slide_callout(note_path: Path, slide_filename: str, bonus: list[str] 
     note_path.write_text(txt[:insert_at] + callout + txt[insert_at:], encoding='utf-8')
     return True
 
-# Walk lectures and embed matching slides. Set these two for the vault you are building.
+# Walk lectures and embed matching slides. Set these for the vault you are building.
+# Single-course vault: ROOT = VAULT. Multi-course vault: ROOT = VAULT / "<Course>".
 VAULT = Path("<vault>")
-COURSE = "<Course>"
-for note in sorted((VAULT / COURSE / "Lectures").glob("*.md")):
+ROOT = VAULT
+COURSE = "<COURSE>"  # course code, as in the slide filenames
+for note in sorted((ROOT / "Lectures").glob("*.md")):
     m = re.match(r'L(\d+)', note.stem)
     if not m: continue
     n = int(m.group(1))
-    slide = VAULT / COURSE / "Slides" / f"L{n:02d}_slides.pdf"
+    slide = ROOT / "Assets" / f"{COURSE}-L{n:02d}_slides.pdf"
     if slide.exists():
         insert_slide_callout(note, slide.name)
 ```
@@ -76,7 +78,7 @@ for note in sorted((VAULT / COURSE / "Lectures").glob("*.md")):
 
 ```markdown
 > [!example]+ 📄 Solution PDF
-> ![[PS01_solutions.pdf]]
+> ![[COURSE-PS01_solutions.pdf]]
 ```
 
 **Same pattern for Readings** — embed full paper PDF in the reading summary note:
@@ -88,9 +90,9 @@ for note in sorted((VAULT / COURSE / "Lectures").glob("*.md")):
 
 **File naming hygiene after the import:**
 
-- Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content (`pdftotext "$f" - | head -10` reveals title/author).
+- Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content, for each PDF `$f` (`pdftotext "$f" - | head -10` reveals title/author).
 - Duplicate PDFs inside the vault (same `md5 -q`): list them and ask the user before removing the extra copies.
-- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/<Course>/Slides/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
+- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/Assets/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
 
 **Cleanup of source folders:**
 Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
@@ -100,7 +102,7 @@ Always copy first (`cp`), never move (`mv`) — vault must have an independent c
 **Scratch cleanup:** delete `<vault>/.vaultcraft/tmp/` at the end of the run, and leave it out of the zip in a sandbox.
 
 **Audit after embedding:**
-Run the broken-embed check from Phase 9 — `![[L01_slides.pdf]]` should resolve in every lecture note. Slide files become "orphan" in some naive audits because the same filename (`L01_slides.pdf`) exists in multiple courses; a path-aware resolver (Phase 9) avoids that false positive.
+Run the broken-embed check from Phase 9 — `![[COURSE-L01_slides.pdf]]` should resolve in every lecture note. The `COURSE-` prefix keeps slide filenames unique across courses, so a bare filename never collides.
 
 ---
 
@@ -153,22 +155,30 @@ Before declaring done:
 - Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):
 
   ```python
-  import os, re
-  vault = '<path>'
-  existing = set()
+  import os, re, sys
+  vault = sys.argv[1]  # run as: python3 - "<vault>" <<'PY' ... PY
+  existing = set()     # every file name, with and without extension (embeds of PDFs and images count)
   for root, _, fs in os.walk(vault):
       if '.obsidian' in root: continue
       for f in fs:
-          if f.endswith('.md'): existing.add(f[:-3])
+          existing.update({f.lower(), os.path.splitext(f)[0].lower()})
+          if f.endswith('.md'):
+              fm = re.match(r'^---\n(.*?)\n---', open(os.path.join(root, f), encoding='utf-8').read(), re.S)
+              m = fm and re.search(r'^aliases:\s*\[(.*?)\]', fm.group(1), re.M)
+              if m:
+                  existing.update(a.strip().strip('"\'').lower() for a in re.findall(r'\s*("[^"]*"|\'[^\']*\'|[^,]+)', m.group(1)) if a.strip())
   def strip_code(t): return re.sub(r'```.*?```', '', t, flags=re.DOTALL)
   broken = []
   for root, _, fs in os.walk(vault):
       if '.obsidian' in root: continue
       for f in fs:
           if not f.endswith('.md'): continue
-          with open(os.path.join(root, f)) as fh: c = strip_code(fh.read())
+          with open(os.path.join(root, f), encoding='utf-8') as fh: c = strip_code(fh.read())
           for m in re.findall(r'\[\[([^\]|#\^]+)(?:[|#\^][^\]]*)?\]\]', c):
-              if m.strip() not in existing: broken.append((f, m.strip()))
+              t = m.rstrip('\\').strip()  # [[Note\|alias]] inside a table escapes the pipe
+              if t.lower() not in existing and os.path.basename(t).lower() not in existing:
+                  broken.append((f, t))
+  print(broken)
   ```
 
   Fix every hit (wrong target → correct; missing but ≥3 refs → stub; missing and <3 refs → plain italic text).
@@ -177,28 +187,32 @@ Before declaring done:
 Every concept note has `source: [[LXX - ...]]` in frontmatter. Every lecture note has `## Concepts introduced` with wikilinks. These must match. Run this check:
 
 ```python
-import os, re, yaml
+import os, re
 vault = '<path>'
-# Build: concept → declared source lecture
+# Build: concept -> declared source lecture
 concept_sources = {}
 for root, _, fs in os.walk(vault):
+    if '.obsidian' in root: continue
     for f in fs:
-        if not f.endswith('.md') or '.obsidian' in root: continue
-        txt = open(os.path.join(root, f)).read()
+        if not f.endswith('.md'): continue
+        try:
+            with open(os.path.join(root, f), encoding='utf-8') as fh: txt = fh.read()
+        except (OSError, ValueError):
+            continue
         fm = re.match(r'^---\n(.*?)\n---', txt, re.DOTALL)
-        if fm:
-            try:
-                meta = yaml.safe_load(fm.group(1))
-                if meta.get('tags') and 'concept' in str(meta.get('tags', '')):
-                    src = str(meta.get('source', ''))
-                    lec = re.search(r'\[\[(.+?)\]\]', src)
-                    if lec: concept_sources[f[:-3]] = lec.group(1)
-            except: pass
+        if not fm: continue
+        head = fm.group(1)
+        if not re.search(r'^\s*-\s*concept\s*$|^tags:.*\bconcept\b', head, re.M): continue
+        lec = re.search(r'^source:\s*"?\[\[(.+?)\]\]', head, re.M)
+        if lec: concept_sources[f[:-3]] = lec.group(1)
 # Check each lecture's "Concepts introduced" section contains its declared concepts
 for concept, lecture in concept_sources.items():
     lec_path = os.path.join(vault, 'Lectures', lecture + '.md')  # adjust path as needed
     if not os.path.exists(lec_path): continue
-    lec_txt = open(lec_path).read()
+    try:
+        with open(lec_path, encoding='utf-8') as fh: lec_txt = fh.read()
+    except (OSError, ValueError):
+        continue
     if f'[[{concept}]]' not in lec_txt:
         print(f'MISSING BACKLINK: {lecture} should list [[{concept}]]')
 ```

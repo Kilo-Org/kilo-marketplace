@@ -65,13 +65,13 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    - **Only types today's Obsidian also draws** (it still ships Mermaid 11.13): never `swimlane-beta`, `agentflow-beta`, `railroad-*`, `treeView-beta`, `cynefin-beta`, `wardley-beta`, `eventmodeling`, `usecase-beta`.
    - **No colour in the diagram.** No `%%{init}%%` theme, no `themeVariables`: Pele ignores them. Colour comes from the theme through the `--pele-*` CSS variables.
    - **Plain labels.** No HTML in labels; bold, italic and line breaks only. No `click` callbacks (links are fine).
-   - **Goal check:** `node <skill-dir>/scripts/check_diagrams.mjs <vault>` parses every block with Pele and exits 0 only when all pass. Fix every line it prints. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
+   - **Goal check:** `node "<skill-dir>/scripts/check_diagrams.mjs" "<vault>"` parses every block with Pele and exits 0 only when all pass. Fix every line it prints. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
 
 6. **Build for recall, not just reference** - structure notes so they can be self-tested: a definition callout that stands alone, an Example section, and Exam cues with model answers. Flashcards are OPTIONAL and OFF by default: only generate a `## Flashcards` section when the user explicitly asked for spaced repetition in intake. Never add one to a vault that does not already use them, and never reintroduce them when rewriting a note that has none.
 
 7. **Respect Obsidian Flavored Markdown** - use wikilinks `[[Note]]`, embeds `![[Note]]`, callouts `> [!definition]`, frontmatter properties, Mermaid fenced blocks. Do not output GitHub-flavored markdown where Obsidian syntax is richer.
 
-8. **Aesthetic matters** - a vault the user *wants* to open is a vault the user *studies in*. Configure `.obsidian/` with clean defaults (theme, hotkeys, path-based graph colors, CSS snippets for callouts). Use callout variety: `definition` (blue), `example` (green), `question` (purple, for exam questions), `tldr` (default), `warning`/`important` (red), `tip`/`note` (default). Use emoji icons sparingly in callout titles only, never in body prose.
+8. **Aesthetic matters** - a vault the user *wants* to open is a vault the user *studies in*. Configure `.obsidian/` with clean defaults (theme, hotkeys, path-based graph colors, CSS snippets for callouts). Use callout variety: `definition` (blue), `example` (green), `question` (purple, for exam questions), `tldr` (default), `warning`/`important` (red), `tip`/`note` (default). Emoji are allowed only in callout titles (sparingly); never use them as icons anywhere else (headings, tables, lists, body prose).
 
 9. **Minimal tags - structure over tags (CRITICAL)** - tags create orphan nodes in the graph view and add noise. Use tags ONLY as folder-level classifiers, one per note:
    - `concept` for `Concepts/`
@@ -87,7 +87,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
 11. **Filename consistency (CRITICAL)** - every `[[wikilink]]` target must match an existing filename exactly. Common drift patterns to avoid: plural/singular mismatch ("N-gram Language Models" vs "N-gram Language Model"), title variants ("LLMs and Transformers" vs "Large Language Models & Transformers"), topic shortenings ("Text Preprocessing" vs "L02 - Text Preprocessing"). Before writing a wikilink, confirm the target exists or create a stub.
 
-12. **Stub notes for cross-referenced concepts** - if during generation you find ≥3 wikilinks pointing to a concept without a note, create a minimal stub (frontmatter + definition callout + 2-line intuition + relations list + 1 flashcard + `status: new`). Better a stub than a broken (grey) graph node.
+12. **Stub notes for cross-referenced concepts** - if during generation you find ≥3 wikilinks pointing to a concept without a note, create a minimal stub (frontmatter + definition callout + 2-line intuition + relations list + 1 flashcard only when flashcards are on + `status: new`). Better a stub than a broken (grey) graph node.
 
 13. **Exam questions on every lecture** - every `Lectures/L0X.md` ends with a `## Potential Exam Questions` section, 8–12 questions across 4 categories: Theory/Definitions, Understanding/Comparison, Application/Worked problem, Critical thinking. Short answer pointers (1–2 lines) with wikilinks.
 
@@ -108,7 +108,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 - **Lecture notes** → `templates/lecture-golden.md` (Golden Template) or `templates/lecture.md` (classic skeleton)
 - **Concept notes** → `templates/concept.md`
 
-   If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
+   If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections, except the optional `## Flashcards` section, which stays out unless flashcards were turned on). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
 
 1. **Comparison tables by DEFAULT (not on request)** - `Tables.md` at vault root is mandatory output in Phase 8, not an optional add-on. It is the single most exam-useful file for oral exams. Identify 5–8 comparison dimensions from the course content (classifiers, text representations, smoothing methods, topic models, attention variants, decoding strategies, preprocessing steps, evaluation metrics, loss functions - pick dimensions that match the course) and build comparison tables with these columns: name, type, key formula/idea, when to use, gotcha, and a **"Say this"** column with a one-sentence elevator pitch the student can recite verbatim in an oral exam. End the file with an "Elevator pitch bank" - one memorized sentence per major concept. Skip `Tables.md` only if user explicitly opts out.
 
@@ -159,7 +159,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    | `vaultcraft-drafter` | Sonnet | Exemplar notes, hard concepts (difficulty 4-5), lecture walkthroughs, `Tables.md`, MOC, bridges |
 
    Dispatch them with the Agent tool, `subagent_type` set to the worker name (from the
-   plugin: `vaultcraft:vaultcraft-writer` and so on). Workers write files and reply with at
+   plugin: `vaultcraft:writer`, `vaultcraft:drafter`, `vaultcraft:extractor`). Workers write files and reply with at
    most 10 lines, so your own context stays small: never ask a worker to paste note text
    back, and read a written note only to judge it.
 

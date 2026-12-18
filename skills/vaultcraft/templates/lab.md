@@ -1,5 +1,5 @@
 ---
-tags: [lab, course/COURSE_SHORT_NAME]
+tags: [lab]
 lab: X
 source-file: lab_XX_filename.ipynb
 related-lecture: "[[L0X - Lecture Title]]"

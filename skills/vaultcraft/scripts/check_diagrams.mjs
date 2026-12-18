@@ -36,7 +36,7 @@ async function loadPele() {
 
 function* markdownFiles(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
-    if (e.name.startsWith('.')) continue;
+    if (e.name.startsWith('.') || (e.isDirectory() && /^_?templates$/i.test(e.name))) continue;
     const p = join(dir, e.name);
     if (e.isDirectory()) yield* markdownFiles(p);
     else if (e.name.endsWith('.md')) yield p;

@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 NAV_NOTES = {"00 - start here", "00 - dashboard", "readme_plugins", "01 - course map", "tables"}
 DEFINITION_MAX = 200
@@ -34,7 +35,8 @@ LINK_RE = re.compile(r"(!?)\[\[([^\]|#^]+)(?:[|#^][^\]]*)?\]\]")
 
 
 def key(name):
-    return name.strip().lower()
+    # NFC: macOS writes file names decomposed (NFD), links are usually composed.
+    return unicodedata.normalize("NFC", name).strip().lower()
 
 
 def base_name(path):
@@ -55,14 +57,31 @@ def aliases(fm):
     m = re.search(r"^aliases:\s*\[(.*?)\]", fm, re.M)
     if m:
         # Split on commas outside quotes: ["Fit, predict", CV] is two aliases.
-        parts = re.findall(r'"([^"]*)"|\'([^\']*)\'|([^,]+)', m.group(1))
-        return [next(x for x in t if x).strip() for t in parts if any(x.strip() for x in t)]
+        parts = re.findall(r'\s*(?:"([^"]*)"|\'([^\']*)\'|([^,]*?))\s*(?:,|$)', m.group(1))
+        return [next((x for x in t if x), "").strip() for t in parts if any(x.strip() for x in t)]
     block = re.search(r"^aliases:\s*\n((?:\s*-\s*.+\n?)+)", fm, re.M)
     return [a.strip().lstrip("-").strip().strip("\"'") for a in block.group(1).splitlines()] if block else []
 
 
+def tags(fm):
+    """Whole tags from `tags: [a, b]`, `tags: a` or a block list; `course/concept-drift` is one tag."""
+    m = re.search(r"^tags:[ \t]*(.*)$", fm, re.M)
+    if not m:
+        return set()
+    inline = m.group(1).strip()
+    if inline:
+        return {t.strip().strip("\"'#").lower() for t in inline.strip("[]").split(",") if t.strip()}
+    block = re.match(r"((?:[ \t]*-[ \t]*.+\n?)+)", fm[m.end() + 1:])
+    return {t.strip().lstrip("-").strip().strip("\"'#").lower() for t in block.group(1).splitlines()} if block else set()
+
+
+def has_tag(fm, name):
+    """Whole tag or an Obsidian nested child of it (`concept/ml`), never a longer word (`concept-drift`)."""
+    return any(t == name or t.startswith(name + "/") for t in tags(fm))
+
+
 def is_concept(fm):
-    return bool(re.search(r"^tags:.*\bconcept\b", fm, re.M) or re.search(r"^\s*-\s*concept\s*$", fm, re.M))
+    return has_tag(fm, "concept")
 
 
 def definition(text):
@@ -71,7 +90,7 @@ def definition(text):
 
 
 def is_lecture(path, fm):
-    return "Lectures" in path.replace(os.sep, "/").split("/")[:-1] or bool(re.search(r"^tags:.*\blecture\b", fm, re.M) or re.search(r"^\s*-\s*lecture\s*$", fm, re.M))
+    return "Lectures" in path.replace(os.sep, "/").split("/")[:-1] or has_tag(fm, "lecture")
 
 
 def has_example(text):
@@ -88,7 +107,7 @@ def read_vault(root):
             files.add(key(os.path.splitext(f)[0]))
             files.add(key(rel))
             if f.lower().endswith(".md") and not f.startswith("."):  # .vault-progress.md is state, not a note
-                with open(os.path.join(d, f), encoding="utf-8", errors="replace") as fh:
+                with open(os.path.join(d, f), encoding="utf-8-sig", errors="replace") as fh:
                     notes[rel] = fh.read()
     return notes, files
 
@@ -101,7 +120,7 @@ def source_notes(root):
         return out
     for f in sorted(os.listdir(folder)):
         if f.endswith(".md"):
-            with open(os.path.join(folder, f), encoding="utf-8", errors="replace") as fh:
+            with open(os.path.join(folder, f), encoding="utf-8-sig", errors="replace") as fh:
                 m = re.search(r"^note:\s*\[\[([^\]|#]+)", fh.read(), re.M)
             if m:
                 out[f] = m.group(1).strip()
@@ -117,13 +136,14 @@ def named_items(root):
     for f in sorted(os.listdir(folder)):
         if not f.endswith(".md"):
             continue
-        with open(os.path.join(folder, f), encoding="utf-8", errors="replace") as fh:
+        with open(os.path.join(folder, f), encoding="utf-8-sig", errors="replace") as fh:
             section = re.search(r"^## Named items\s*\n(.*?)(?=^## |\Z)", fh.read(), re.M | re.S)
         for line in (section.group(1).splitlines() if section else []):
             # Bulleted or bare lines both count; headings and blank lines do not.
             if not line.strip() or line.lstrip().startswith("#"):
                 continue
-            m = re.match(r"\s*(?:[-*]\s+)?(.+?)(?:\s+[(—-]\s*(?:slide|page|p\.|cell).*)?$", line, re.I)
+            bold = re.match(r"\s*(?:[-*]\s+)?\*\*(.+?)\*\*", line)  # "- **Term**: explanation"
+            m = bold or re.match(r"\s*(?:[-*]\s+)?(.+?)(?:\s+[(—-]\s*(?:slides?\b|pages?\b|pp?\.|cells?\b).*)?$", line, re.I)
             if m:
                 items.append((m.group(1).strip().strip("*`"), f))
     return items
@@ -133,17 +153,26 @@ def check(root):
     notes, files = read_vault(root)
     paths = sorted(notes)
     # Two notes can share a name in different folders; both checks resolve to the first path.
-    by_key, alias_keys = {}, {}
+    by_key, alias_keys, path_keys = {}, {}, {}
     for p in paths:
         by_key.setdefault(key(base_name(p)), p)
+        path_keys[key(p[:-3].replace(os.sep, "/"))] = p
     for p in paths:
         for a in aliases(frontmatter(notes[p])):
             alias_keys.setdefault(key(a), p)
 
-    def resolve(raw):
-        """Find a note the way Obsidian does: by name, path or alias."""
+    norm = lambda s: re.sub(r"[\W_]+", "", key(s))  # keeps letters of every script
+    norm_keys = {}
+    for k, p in list(by_key.items()) + list(alias_keys.items()):
+        if norm(k):
+            norm_keys.setdefault(norm(k), p)
+
+    def resolve(raw, loose=False):
+        """Find a note the way Obsidian does: by name, path or alias.
+        loose also ignores punctuation; only for names copied from extracts, never for links."""
         raw = raw.rstrip("\\").strip()
-        return by_key.get(key(base_name(raw))) or alias_keys.get(key(raw))
+        hit = path_keys.get(key(raw)) or by_key.get(key(base_name(raw))) or alias_keys.get(key(raw))
+        return hit or (norm_keys.get(norm(base_name(raw))) if loose and norm(base_name(raw)) else None)
 
     inbound = {p: 0 for p in paths}
     inbound_from = {p: set() for p in paths}
@@ -190,15 +219,14 @@ def check(root):
             gaps["lecture_misses_concept"].append(f"{base_name(lecture)} -> {name}")
 
     known = set(by_key) | set(alias_keys)
-    norm = lambda s: re.sub(r"[^a-z0-9]+", "", s.lower())
-    known_norm = {norm(k) for k in known}
+    known_norm = {norm(k) for k in known} - {""}
     uncovered = [f"{item} ({src})" for item, src in named_items(root)
-                 if key(item) not in known and norm(item) not in known_norm]
+                 if key(item) not in known and (not norm(item) or norm(item) not in known_norm)]
 
     # Sources: a lecture/lab/paper note needs a real (non-navigation) inbound link, and
     # every note an extract names must link back to that extract's source note.
     declared = source_notes(root)
-    source_paths = {resolve(n) for n in declared.values()} - {None}
+    source_paths = {resolve(n, loose=True) for n in declared.values()} - {None}
     # A folder note ("Lectures/Lectures.md") is an index, not a source note.
     source_paths |= {p for p in paths if is_lecture(p, frontmatter(notes[p]))
                      and key(base_name(p)) != key(os.path.basename(os.path.dirname(p)))}
@@ -207,11 +235,13 @@ def check(root):
                        if not any(not is_nav(q) for q in inbound_from[p])]
     extract_files = sorted({src for _, src in named_items(root)})
     without_note = [f for f in extract_files if f not in declared]
+    # An extract that names a note which does not exist is not reconciled either.
+    without_note += [f"{f} -> [[{n}]] (note missing)" for f, n in sorted(declared.items()) if not resolve(n, loose=True)]
     stale = set()
     for item, src in named_items(root):
         target = declared.get(src)
-        s_path = resolve(target) if target else None
-        n_path = resolve(item)
+        s_path = resolve(target, loose=True) if target else None
+        n_path = resolve(item, loose=True)
         if s_path and n_path and n_path != s_path and s_path not in outbound[n_path]:
             stale.add(f"{base_name(n_path)} -> {base_name(s_path)}")
 
@@ -225,6 +255,7 @@ def check(root):
         "extract_without_note": without_note,
         "stale_note": sorted(stale),
     }
+    result["no_notes"] = [] if notes else ["the vault has no notes yet"]
     result["done"] = not any(v for k, v in result.items() if isinstance(v, list))
     return result
 

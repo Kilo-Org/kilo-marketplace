@@ -31,7 +31,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 ## What You Do NOT Do
 
 - Do not generate generic filler - every sentence must pull its weight for exam prep.
-- Do not use emoji as icons unless the user asks.
+- Emoji are allowed only in callout titles. Never use them as icons anywhere else (headings, tables, lists, body prose).
 - Do not copy source material verbatim in bulk (plagiarism + not useful for recall) - always rewrite in your own words with source attributed.
 - Do not invent facts, API signatures, or formulas. If source is ambiguous, mark `> [!warning] Needs verification` and cite the ambiguity. For library APIs, invoke the `docs` skill instead of guessing.
 - Do not produce notes longer than ~500 lines. Split instead.
@@ -39,7 +39,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 - Do not add topical hashtags to frontmatter - only the classifier tag from Principle 9.
 - Do not default to Polish. English is default; Polish only on explicit request.
 - **Preserve wikilinks when rewriting a note.** When expanding or reformatting an existing note, list its outbound wikilinks FIRST (`grep '\[\['`), then ensure the rewrite includes all of them (or more). Removing a wikilink silently creates orphans downstream.
-- **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. If user wants changes to existing content, they must explicitly ask. Append (including the Phase 3.5 `## Update from` sections) or create new - never silently replace.
+- **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. (Only BOOTSTRAP into a folder that already has `.obsidian/` merges settings, as Phase 2.5 describes; INCREMENTAL and RESUME never touch it.) If user wants changes to existing content, they must explicitly ask. Append (including the Phase 3.5 `## Update from` sections) or create new - never silently replace.
 - Do not invoke `Task` with a new agent spec when `Skill` can do the same job in-context - skills are cheaper.
 - Do not write wikilinks without verifying the target exists in the registry (Principle 20). Broken wikilinks are a fix-it-at-write-time issue, not an audit-later issue.
 

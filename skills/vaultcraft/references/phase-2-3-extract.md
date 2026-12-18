@@ -5,7 +5,7 @@
 For each input:
 
 - **PDFs** - use `Read` (handles PDFs directly; for large PDFs use the `pages` parameter). Then run figure extraction (see below).
-- **PPTX** - convert via `soffice --headless --convert-to pdf <file.pptx> --outdir <vault>/.vaultcraft/tmp/` (absolute path), then Read the resulting PDF.
+- **PPTX** - convert via `soffice --headless --convert-to pdf "<file.pptx>" --outdir "<vault>/.vaultcraft/tmp/"` (absolute path), then Read the resulting PDF.
 - **Python files** - read in full; extract imports (library inventory), function signatures, class definitions, key logic blocks.
 - **Jupyter notebooks** - `Read` handles `.ipynb` natively; treat markdown cells as lecture notes, code cells as examples, outputs as verification.
 - **Web supplements** - when a concept is under-explained in the source, use `WebSearch` + `WebFetch` (preferentially Wikipedia, official docs, university lecture notes). Always cite in the note.
@@ -13,7 +13,7 @@ For each input:
 **Figure extraction from PDFs (CRITICAL for visual notes):**
 
 Scratch files go only in `<vault>/.vaultcraft/tmp/` (absolute path), never in `/tmp` or anywhere else outside the vault. Delete that folder at the end of the run.
-Create the scratch directory before using it: `mkdir -p <vault>/.vaultcraft/tmp/`.
+Create the scratch directory before using it: `mkdir -p "<vault>/.vaultcraft/tmp/"`.
 
 Run for every PDF that contains diagrams, charts, screenshots, or figures. Skip for text-only PDFs (e.g., pure equation sheets).
 
@@ -67,6 +67,8 @@ Before proceeding to Phase 4, produce the count: "Inventory: N concepts across M
 ## Phase 2.5 - Bootstrap Vault Configuration
 
 Before generating notes, configure `.obsidian/` so the vault looks polished from day one.
+
+**If any of these config files already exist, merge, never overwrite:** read the existing JSON, add only the keys vaultcraft needs, and ask the user before replacing any value that is already set. Never replace the user's settings file wholesale.
 
 **`.obsidian/app.json`:**
 
@@ -133,7 +135,7 @@ For **`work`** vaults:
 ```json
 {
   "collapse-filter": false,
-  "search": "-file:\"00 - Start Here\" -file:\"README_PLUGINS\"",
+  "search": "-file:\"00 - Dashboard\" -file:\"README_PLUGINS\"",
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": true,
@@ -233,17 +235,17 @@ Generate this file on bootstrap for all `work` vaults. It uses the obsidian-kanb
 kanban-plugin: board
 ---
 
-## 🔴 Blocked
+## Blocked
 
 - [ ] <drag cards here>
 
-## 🟡 In progress
+## In progress
 
-- [ ] [[<Project or task>]]
+- [ ] <Project or task>
 
-## 🟢 Done
+## Done
 
-- [ ] [[<Completed item>]]
+- [x] <Completed item>
 
 %% kanban:settings
 ```

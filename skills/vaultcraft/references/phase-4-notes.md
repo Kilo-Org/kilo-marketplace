@@ -47,11 +47,11 @@ Keep your own budget for decisions: inventory deduplication, the depth-check, so
 
 Before writing any note, initialize an in-memory set of valid wikilink targets:
 
-Create the scratch directory first if it does not exist: `mkdir -p <vault>/.vaultcraft/tmp/`.
+Create the scratch directory first if it does not exist: `mkdir -p "<vault>/.vaultcraft/tmp/"`.
 
 ```bash
 # Existing notes
-find <vault> -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > <vault>/.vaultcraft/tmp/registry.txt
+find "<vault>" -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > "<vault>/.vaultcraft/tmp/registry.txt"
 ```
 
 Add every note you plan to create to this registry BEFORE writing the notes that reference it. When composing a wikilink, verify the target is in the registry. If not: (a) add a stub and register the name first, (b) use italic fallback `*concept* (see [[Closest Existing]])`, or (c) add as alias to an existing note via frontmatter.
@@ -59,33 +59,38 @@ Add every note you plan to create to this registry BEFORE writing the notes that
 After Phase 4 completes, do a pre-audit sweep:
 
 ```bash
-python3 -c "
-import os, re
-vault = '<path>'
-existing = {f[:-3] for r,_,fs in os.walk(vault) for f in fs if f.endswith('.md') and '.obsidian' not in r}
+python3 - "<vault>" <<'PY'
+import os, re, sys
+vault = sys.argv[1]
+existing = set()  # every file name, with and without extension (embeds of PDFs and images count)
+for r,_,fs in os.walk(vault):
+    if '.obsidian' in r: continue
+    for f in fs:
+        existing.update({f.lower(), os.path.splitext(f)[0].lower()})
 aliases = set()
 for r,_,fs in os.walk(vault):
     if '.obsidian' in r: continue
     for f in fs:
         if not f.endswith('.md'): continue
-        with open(os.path.join(r,f)) as fh:
+        with open(os.path.join(r,f), encoding='utf-8') as fh:
             for line in fh:
                 m = re.match(r'^aliases:\s*\[(.*?)\]', line)
                 if m:
-                    aliases.update(a.strip() for a in m.group(1).split(','))
+                    aliases.update(a.strip().strip('"\'').lower() for a in re.findall(r'\s*("[^"]*"|\'[^\']*\'|[^,]+)', m.group(1)) if a.strip())
 valid = existing | aliases
-def strip_code(t): return re.sub(r'\`\`\`.*?\`\`\`', '', t, flags=re.DOTALL)
+def strip_code(t): return re.sub(r'```.*?```', '', t, flags=re.DOTALL)
 broken = []
 for r,_,fs in os.walk(vault):
     if '.obsidian' in r: continue
     for f in fs:
         if not f.endswith('.md'): continue
-        with open(os.path.join(r,f)) as fh: c = strip_code(fh.read())
+        with open(os.path.join(r,f), encoding='utf-8') as fh: c = strip_code(fh.read())
         for m in re.findall(r'\[\[([^\]|#\^]+)', c):
-            if m.strip() not in valid: broken.append((f, m.strip()))
+            tgt = m.rstrip('\\').strip()  # [[Note\|alias]] inside a table escapes the pipe
+            if tgt.lower() not in valid and os.path.basename(tgt).lower() not in valid: broken.append((f, tgt))
 print(f'Broken: {len(broken)}')
 for b in broken[:20]: print(b)
-"
+PY
 ```
 
 Fix every hit before moving to Phase 5. This catches filename drift (plural/singular, L0X prefix) at write time, not post-delivery.
@@ -289,7 +294,7 @@ created: <YYYY-MM-DD>
 
 - Competitor of: [[<Other Company>]]
 - Partner with: [[<Partner>]]
-- Covered in: [[Lead Radar — scan #<N>]]
+- Covered in: [[Lead Radar — scan <N>]]
 ```
 
 **Decision log note:**
@@ -431,9 +436,9 @@ flowchart LR
 
 | Phase | Status | Owner | Due |
 |-------|--------|-------|-----|
-| Research | ✅ done | [[<Name>]] | <date> |
-| Design | 🔄 in progress | [[<Name>]] | <date> |
-| Build | ⬜ pending | — | <date> |
+| Research | done | [[<Name>]] | <date> |
+| Design | in progress | [[<Name>]] | <date> |
+| Build | pending | — | <date> |
 
 ## Decisions
 

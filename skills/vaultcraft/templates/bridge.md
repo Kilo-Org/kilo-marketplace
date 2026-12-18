@@ -1,5 +1,5 @@
 ---
-tags: [concept, bridge]
+tags: [concept]
 aliases: []
 applies-to: [COURSE_A, COURSE_B]
 status: new

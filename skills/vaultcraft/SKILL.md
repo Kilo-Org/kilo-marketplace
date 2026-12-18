@@ -14,7 +14,7 @@ metadata:
     path: skills/vaultcraft
     license_path: LICENSE
     ref: main
-    commit: 55dfc13b8cc8161696db76e5426a3c4fb9bc0352
+    commit: a921316d6dc268946738cb7e1e45d8c0440eeef6
 ---
 
 # vaultcraft
@@ -48,10 +48,10 @@ Then one status line, e.g. `→ Bootstrap mode. Starting intake.`
 ## Step 2 — Quick mode detection
 
 If the user's prompt names a vault path you can read, glob it and check in this order:
-`.vault-progress.md` present (an unfinished run) → offer **Resume** (Resume / Start over / Inspect).
+`.vault-progress.md` present with `last_completed_phase` below 9 (an unfinished run) → offer **Resume** (Resume / Start over / Inspect).
 Else `.obsidian/` present + notes in standard folders → **INCREMENTAL** (only ask what's new; new
 material also updates the existing notes it covers, see Phase 3.5 in `references/phase-4-notes.md`).
-Otherwise → **BOOTSTRAP** (full intake). Announce the detected mode.
+Otherwise → **BOOTSTRAP** (full intake; an existing `.obsidian/` is merged into, never overwritten, see Phase 2.5). Announce the detected mode.
 
 ## Step 3 — Intake
 

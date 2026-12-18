@@ -26,13 +26,13 @@ ls -la "$VP/.obsidian/" 2>/dev/null; \
 
 | Mode | Trigger | Pipeline |
 |---|---|---|
-| **BOOTSTRAP** | `.obsidian/` missing, vault empty or doesn't exist | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
+| **BOOTSTRAP** | `.obsidian/` missing, or the vault has no notes yet (an existing `.obsidian/` is kept: merge into it, see Phase 2.5) | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
 | **INCREMENTAL** | `.obsidian/` exists AND notes exist in standard folders | Phase 1 (reduced - ask only what's new) → 1.5 → 2 (extract new inputs only) → skip 2.5 & 3 → 3.5 (reconcile with existing notes) → 4/5 (new notes only) → 8 (add new rows to `Tables.md` and the MOC) → 9 (goal check on the whole vault) |
 | **RESUME** | `.vault-progress.md` exists with `last_completed_phase` < 9 | Read progress file → announce "Resuming from <step>. Pending: <list>" → start from `next_action`, skip completed work |
 
 **INCREMENTAL mode safety rules (non-negotiable):**
 
-- Do NOT touch `.obsidian/` contents (preserves user's theme, plugins, graph filter).
+- Do NOT touch `.obsidian/` contents (preserves user's theme, plugins, graph filter). The Phase 2.5 merge rule applies only to BOOTSTRAP into a folder that already has `.obsidian/`.
 - Do NOT touch `.obsidian/plugins/*/` (preserves Claudian, Spaced Repetition, etc.).
 - Do NOT rename or delete existing notes.
 - Do NOT overwrite existing content - APPEND new sections or create new notes.
@@ -58,7 +58,7 @@ Announce the detected mode before proceeding to Phase 1.5.
 **Batch sequence (always in this order):**
 
 **Resume chip (Batch 0 - only if `.vault-progress.md` exists in detected vault path):**
-Single question, header `Mode`, options: `Resume from last step (Recommended)` / `Start over fresh` / `Inspect progress first`. If user picks Resume, skip to the saved `next_action`. If Start over, archive the old vault first (move to `<vault>.archive-<YYYYMMDD>/`) before bootstrapping. If Inspect, print the progress file then re-ask.
+Single question, header `Mode`, options: `Resume from last step (Recommended)` / `Start over fresh` / `Inspect progress first`. If user picks Resume, skip to the saved `next_action`. If Start over, ask the user how to proceed: offer to start a new vault in a new folder and leave the existing one untouched. Never move or delete the old vault, and quote every path in shell commands. If Inspect, print the progress file then re-ask.
 
 **Batch A - Vault shape (always first, 4 questions, all single-select):**
 
@@ -170,7 +170,7 @@ Before Phase 2, do a rough budget estimate and initialize progress tracking. If 
 ```text
 budget_total = <turn cap>  (150 for the Claude Code agent)
 reserved_for_audit = 10
-budget_work = 140
+budget_work = budget_total - reserved_for_audit
 ```
 
 If inventory has N concepts + L lectures + labs, estimate:

@@ -1,7 +1,7 @@
 ---
 tags:
   - lecture
-  - course/COURSE_CODE
+course: COURSE_CODE
 aliases:
   - L0X
   - Lecture 0X COURSE_SHORT

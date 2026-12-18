@@ -1,5 +1,5 @@
 ---
-tags: [lecture, course/COURSE_SHORT_NAME]
+tags: [lecture]
 aliases: [L0X, Lecture 0X COURSE]
 source: lectureXX.pdf
 status: review
