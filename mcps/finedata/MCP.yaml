@@ -1,0 +1,34 @@
+id: finedata
+name: FineData MCP Server
+description: Web scraping, anti-bot bypass, TLS fingerprinting, JS rendering, residential proxies, batch/async scraping, and
+  structured Google Search via MCP.
+author: Quality Networks
+url: https://github.com/quality-network/finedata-mcp
+category: web-automation
+prerequisites:
+  - FineData account
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.finedata.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{FINEDATA_API_KEY}}"
+        }
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@finedata/mcp-server"],
+        "env": {
+          "FINEDATA_API_KEY": "{{FINEDATA_API_KEY}}"
+        }
+      }
+parameters:
+  - name: FineData API Key
+    key: FINEDATA_API_KEY
+    placeholder: fd_your_api_key_here
