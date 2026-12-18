@@ -1,0 +1,32 @@
+id: textbee
+name: textbee
+description: Sends and reads SMS through your own Android phone and number. Check delivery status, answer conversations and use saved message templates.
+author: textbee
+url: https://github.com/textbee/textbee-mcp
+category: productivity
+prerequisites:
+  - textbee account
+  - Android phone with the textbee app
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.textbee.dev/mcp"
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js 20 or newer
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@textbee/mcp"],
+        "env": {
+          "TEXTBEE_API_KEY": "{{TEXTBEE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: textbee API Key
+    key: TEXTBEE_API_KEY
+    placeholder: your_textbee_api_key
+    optional: true
