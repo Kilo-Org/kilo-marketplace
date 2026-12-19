@@ -1,0 +1,17 @@
+id: crawler
+name: Crawler
+description: Read-only code recon for coding agents. One call returns a folder map of classes and functions with line numbers, one method with every call site, or an exact line range instead of whole files, so the agent reads 9-14x less and makes 7x fewer calls (reproducible: bench/bench.py in the repo, three public repositories).
+author: Yaroslav Kupriyanov
+url: https://gitlab.com/YKupriyanov/Crawler
+category: development
+prerequisites:
+  - macOS 11 or later on Apple Silicon
+  - Homebrew
+  - "The crawler binary on PATH (release build from the project's own GitLab releases): brew tap YKupriyanov/tap https://gitlab.com/YKupriyanov/homebrew-tap.git && brew trust YKupriyanov/tap && brew install --cask YKupriyanov/tap/crawler"
+content:
+  - name: Local binary (stdio)
+    content: |
+      {
+        "command": "crawler",
+        "args": ["--mcp"]
+      }
