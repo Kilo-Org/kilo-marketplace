@@ -1,0 +1,24 @@
+id: syro
+name: Syro
+description: Connects agents to Syro's hosted MCP service to inspect storefront products, pages, orders, and bookings, and propose website or catalog edits on Draft Branches for owner review before Deploy.
+author: Syro
+url: https://api.syro.ai/api/v1/mcp
+category: business
+prerequisites:
+  - Syro workspace (paid plan with MCP enabled)
+content:
+  - name: Syro hosted remote server (OAuth 2.1 + PKCE)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.syro.ai/api/v1/mcp"
+      }
+  - name: Syro local stdio server (API key)
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@syroai/syro-mcp-server@0.1.0"],
+        "env": {
+          "SYRO_API_KEY": "${env:SYRO_API_KEY}"
+        }
+      }
