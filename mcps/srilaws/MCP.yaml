@@ -1,0 +1,16 @@
+id: srilaws
+name: SriLaws MCP
+description: Provides read-only access to the Constitution of Sri Lanka and Acts of Parliament in official English translation linked to official government sources.
+author: Aturio
+url: https://srilaws.com/legal-ai
+category: search
+prerequisites:
+  - Free SriLaws account (OAuth 2.1)
+  - MCP client with OAuth support
+content:
+  - name: SriLaws hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://srilaws.com/mcp"
+      }

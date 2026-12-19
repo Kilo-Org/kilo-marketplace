@@ -1,0 +1,16 @@
+id: bruneilaws
+name: BruneiLaws MCP
+description: Provides read-only access to the Brunei Darussalam Constitution, Acts, Orders, subsidiary legislation, and Judiciary judgments linked to official Attorney General's Chambers sources.
+author: Aturio
+url: https://bruneilaws.com/legal-ai
+category: search
+prerequisites:
+  - Free BruneiLaws account (OAuth 2.1)
+  - MCP client with OAuth support
+content:
+  - name: BruneiLaws hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://bruneilaws.com/mcp"
+      }

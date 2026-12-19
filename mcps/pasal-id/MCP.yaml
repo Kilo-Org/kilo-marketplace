@@ -1,0 +1,16 @@
+id: pasal-id
+name: Pasal.id MCP
+description: Provides read-only access to 200,000+ Indonesian national and regional regulations and Constitutional Court (MK) decisions, including citation resolution, amendment status, and verbatim article retrieval linked to official sources.
+author: Aturio
+url: https://pasal.id/en/hubungkan
+category: search
+prerequisites:
+  - Free Pasal.id account (OAuth 2.1)
+  - MCP client with OAuth support
+content:
+  - name: Pasal.id hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.pasal.id/mcp"
+      }
