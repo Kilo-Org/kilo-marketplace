@@ -1,0 +1,17 @@
+id: bridetobefinds
+name: Bride To Be Finds
+description: Searches AliExpress for bachelorette (hen party), bridal shower and wedding products by theme, colour and
+  item, typed in any language, with prices in the delivery country's currency and labels for what a listing cannot
+  prove (925 silver is the seller's claim, gold-coloured means plated, glass can break in transit, balloons arrive
+  flat, check the veil length); removes adult novelty and unlicensed character listings; and searches and returns the
+  site's planning guides. Read-only, no account or API key. Listing links are affiliate links.
+author: skazi1976
+url: https://github.com/skazi1976/bridetobefinds
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://bridetobefinds.com/mcp"
+      }
