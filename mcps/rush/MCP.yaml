@@ -7,7 +7,7 @@ author: Phoenix
 url: https://github.com/phnx-labs/rush-mcp
 category: development
 prerequisites:
-  - Rush account (https://getrush.ai)
+  - Rush account (https://getrush.ai/?utm_source=kilo-marketplace)
   - MCP client with OAuth support
   - For tasks on code, the Rush GitHub App installed on the repository
 content:
