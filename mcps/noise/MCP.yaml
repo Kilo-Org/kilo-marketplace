@@ -1,0 +1,13 @@
+id: noise
+name: Noise
+description: Searches podcast transcripts, topics and trends, and reads shows, episodes and guests from the Noise catalog through its public hosted MCP endpoint. Read-only; no key or account is required.
+author: Noise
+url: https://bringnoise.com/docs
+category: search
+content:
+  - name: Noise hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.bringnoise.com/mcp"
+      }
