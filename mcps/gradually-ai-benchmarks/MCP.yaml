@@ -1,0 +1,13 @@
+id: gradually-ai-benchmarks
+name: Gradually AI Benchmarks
+description: Look up the Gradually Meta-Score for language models and GraduallyBench results for image and speech models.
+author: Finn Hillebrandt
+url: https://www.gradually.ai/
+category: data
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.gradually.ai/mcp"
+      }
