@@ -1,0 +1,16 @@
+id: kling-ai-cn
+name: Kling AI Official MCP (China Mainland)
+description: Official Kling AI China Mainland (可灵 AI 国内站) remote Streamable HTTP MCP server with OAuth 2.1 DCR. Generate 3–45s videos with Kling 4.5 Preview (480p draft to 1080p lossless upgrade via draft_to_final_video), Kling 4.0, Kling Image 4.0, Kling Audio 1.0, Omni-Reference, Motion Control, and reusable Elements.
+author: KLING AI Pte Ltd
+url: https://klingai.com/app/mcp/guide
+category: productivity
+prerequisites:
+  - Kling AI China Mainland account (https://klingai.com)
+  - MCP client with Streamable HTTP and OAuth 2.1 DCR support
+content:
+  - name: Kling AI China Mainland Remote MCP (OAuth 2.1)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://klingai.com/mcp/plugin"
+      }
