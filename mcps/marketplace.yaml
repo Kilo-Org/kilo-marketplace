@@ -4181,7 +4181,7 @@ items:
         content: |
           {
             "type": "streamable-http",
-            "url": "https://app.skillfiles.dev/mcp"
+            "url": "https://skillfiles.io/mcp"
           }
   - id: slack
     name: Slack
