@@ -7,7 +7,7 @@ category: development
 prerequisites:
   - macOS 11 or later on Apple Silicon
   - Homebrew
-  - "The crawler binary on PATH (release build from the project's own GitLab releases): brew tap YKupriyanov/tap https://gitlab.com/YKupriyanov/homebrew-tap.git && brew trust YKupriyanov/tap && brew install --cask crawler"
+  - "The crawler binary on PATH (release build from the project's own GitLab releases): brew tap YKupriyanov/tap https://gitlab.com/YKupriyanov/homebrew-tap.git && brew trust YKupriyanov/tap && brew install --cask YKupriyanov/tap/crawler"
 content:
   - name: Local binary (stdio)
     content: |
