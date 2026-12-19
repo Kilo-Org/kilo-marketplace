@@ -1,0 +1,13 @@
+id: strong-tower-freight-ai-mcp
+name: Strong Tower Consulting Freight & AI
+description: Zero-authentication remote Streamable HTTP freight engineering MCP server by Strong Tower Consulting, LLC (Forest City, Iowa; serving freight since 2008) with 10 live tools for USDOT/MC carrier safety, 12-point fraud audit, Class 7/8 truck VIN recalls, weekly EIA diesel FSC, ANSI X12 EDI, and LTL NMFC density.
+author: stjmelliott
+url: https://github.com/stjmelliott/strong-tower-freight-ai-mcp
+category: business
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://strongtoweronline.com/mcp"
+      }
