@@ -3186,7 +3186,7 @@ items:
     name: OLKOT
     description: Find APIs by task, compare access requirements and read documentation sections. No OLKOT key needed.
     author: OLKOT
-    url: https://github.com/asyabodrova-droid/olkot
+    url: https://github.com/olkot-project/olkot
     category: search
     tags:
       - search
