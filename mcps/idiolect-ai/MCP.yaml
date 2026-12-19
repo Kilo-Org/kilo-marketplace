@@ -2,7 +2,7 @@ id: idiolect-ai
 name: Idiolect AI
 description: Writes and revises emails, messages, posts and docs in your own style, using your Idiolect AI Writing Profile, and lets you build and manage that profile.
 author: Idiolect AI
-url: https://github.com/Moshpit-Labs/idiolect-mcp
+url: https://github.com/idiolect-ai/idiolect-mcp
 category: productivity
 prerequisites:
   - Idiolect AI account
@@ -17,12 +17,12 @@ content:
       }
   - name: NPX
     prerequisites:
-      - Node.js
+      - Node.js 18 or newer
       - Idiolect AI API key
     content: |
       {
         "command": "npx",
-        "args": ["-y", "idiolect-mcp@0.10.2"],
+        "args": ["-y", "idiolect-mcp@0.11.0"],
         "env": {
           "IDIOLECT_API_KEY": "{{IDIOLECT_API_KEY}}"
         }
