@@ -1,0 +1,15 @@
+id: chargebackdesk
+name: ChargebackDesk
+description: Find the disputes (chargebacks) on your Stripe account, see each deadline, answer the questions a response needs, and read the response written from Stripe's records and yours. Sending happens on the ChargebackDesk website.
+author: ChargebackDesk
+url: https://thechargebackdesk.com/assistants/mcp?ref=kilo
+category: business
+prerequisites:
+  - A ChargebackDesk account with your Stripe account connected (you sign in through OAuth when the client first connects)
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.thechargebackdesk.com/mcp"
+      }
