@@ -221,8 +221,10 @@ items:
     tags:
       - business
     prerequisites:
-      - Arche account (free tier, no card)
-      - MCP client with OAuth support, or an Arche API key
+      - None to read Apple, Microsoft, NVIDIA, Amazon, Alphabet, Meta, Berkshire Hathaway, JPMorgan Chase, Exxon Mobil
+        and Walmart, one company per call, up to 100 calls a day from each address
+      - For other companies, a free Arche account (no card) covering 25 companies you choose and 2,000 calls a month,
+        through an MCP client with OAuth support or an Arche API key
     content:
       - name: Arche hosted OAuth server
         content: |
