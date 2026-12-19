@@ -1,0 +1,7 @@
+id: git/gitlab.com/kilo-tools/kilo-parallel-search
+name: Parallel Search
+description: Parallel Search and Extract tools for Kilo Code (web search with modes and filters, URL extraction with excerpts or full markdown).
+category: search
+author: msh
+url: https://gitlab.com/kilo-tools/kilo-parallel-search
+content: git:https://gitlab.com/kilo-tools/kilo-parallel-search@v1
