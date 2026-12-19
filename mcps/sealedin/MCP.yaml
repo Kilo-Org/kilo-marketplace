@@ -1,0 +1,27 @@
+id: sealedin
+name: SealedIn MCP
+description: >-
+  Discover live models, prices and official docs for SealedIn, a private AI router
+  with no account, email or registration required, offering uncensored models and
+  abliterated routes. Inference uses an Intel TDX gateway with in-enclave TLS and
+  encrypted requests to attested CPU/GPU environments. Both configurations below
+  enable public discovery without a key. The local npm client separately supports
+  opt-in paid inference with a prepaid key; see the project documentation.
+author: sealedin
+url: https://github.com/sealedin/sealedin.github.io/tree/main/mcp
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://sealedin-mcp.vercel.app/mcp"
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js 22 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "sealedin-mcp@0.2.0"]
+      }
