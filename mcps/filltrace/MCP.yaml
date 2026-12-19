@@ -1,0 +1,21 @@
+id: filltrace
+name: Filltrace
+description: Inspect Polymarket settlement rules, order book liquidity and estimated fees without connecting a wallet or submitting trades.
+author: edtool79-collab
+url: https://github.com/edtool79-collab/filltrace-mcp
+category: business
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://filltrace.citedcart.com/mcp"
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js 22 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "filltrace-mcp@1.0.0"]
+      }
