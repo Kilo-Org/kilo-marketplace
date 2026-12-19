@@ -1,0 +1,16 @@
+id: laws-sg
+name: Laws.sg MCP
+description: Provides read-only access to the Constitution of Singapore, Acts of Parliament, subsidiary legislation, and court judgments at the section level with links to official sources.
+author: Aturio
+url: https://laws.sg/legal-ai
+category: search
+prerequisites:
+  - Free Laws.sg account (OAuth 2.1)
+  - MCP client with OAuth support
+content:
+  - name: Laws.sg hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://laws.sg/mcp"
+      }

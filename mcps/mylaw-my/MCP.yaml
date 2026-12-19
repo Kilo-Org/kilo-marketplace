@@ -1,0 +1,16 @@
+id: mylaw-my
+name: MyLaw.my MCP
+description: Provides read-only access to Malaysian federal and state legislation in English and Malay, plus available court judgments, linked to official Attorney General's Chambers sources.
+author: Aturio
+url: https://mylaw.my/legal-ai
+category: search
+prerequisites:
+  - Free MyLaw.my account (OAuth 2.1)
+  - MCP client with OAuth support
+content:
+  - name: MyLaw.my hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mylaw.my/mcp"
+      }
