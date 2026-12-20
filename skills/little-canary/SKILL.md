@@ -106,6 +106,9 @@ curl --fail-with-body -sS http://127.0.0.1:18421/check \
 
 Before forwarding text, read `safe` and `advisory.flagged` for routing
 and check `degraded`, `canary_status`, and `analysis_status` for coverage.
+Keep the text out of Kilo's context if the request fails, `safe` is false
+or missing, or coverage is missing or degraded (including `safe: true`
+with `degraded: true`).
 In advisory mode, `safe: true` allows forwarding at the service level even
 when `advisory.flagged: true`. Hold flagged input for review and hold when
 required coverage is degraded or unexercised.
