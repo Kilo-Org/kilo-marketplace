@@ -1,0 +1,28 @@
+id: spork
+name: Spork
+description: More tools than you can shake a fork or spoon at. Website screenshots, URL to Markdown/JSON, HTML to PDF, background removal, image transforms, zero-retention audio transcription, and image generation over one hosted Streamable HTTP MCP server.
+author: spork-run
+url: https://spork.run
+category: web-automation
+prerequisites:
+  - Spork account (1,000 free trial credits on signup at https://spork.run)
+content:
+  - name: Hosted MCP (OAuth 2.1)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.spork.run/mcp"
+      }
+  - name: Hosted MCP (API Key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.spork.run/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SPORK_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Spork API Key
+        key: SPORK_API_KEY
+        placeholder: spork_live_...
