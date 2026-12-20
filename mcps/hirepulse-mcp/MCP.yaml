@@ -1,0 +1,17 @@
+id: hirepulse-mcp
+name: HirePulse MCP
+description: >-
+  Company research for AI agents from a domain: technology stack, hiring
+  signals, open jobs, Google Ads and published contacts. Free sandbox and
+  daily free calls; paid results via x402 USDC on Base.
+author: edtool79-collab
+url: https://github.com/edtool79-collab/hirepulse-mcp
+category: business
+content: |
+  {
+    "mcpServers": {
+      "hirepulse": {
+        "url": "https://gethirepulse.xyz/mcp?profile=b2b"
+      }
+    }
+  }
