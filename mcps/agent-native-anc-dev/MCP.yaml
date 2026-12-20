@@ -1,0 +1,15 @@
+id: agent-native-anc-dev
+name: Agent Native (anc.dev)
+description: >-
+  Scores websites and CLI tools against the agent-native standard and serves its principles, spec text and
+  leaderboards over MCP. auth: none; no account or API key.
+author: anc.dev
+url: https://anc.dev/mcp-skill
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://anc.dev/mcp"
+      }
