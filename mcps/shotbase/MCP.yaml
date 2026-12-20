@@ -5,7 +5,7 @@ author: Shotbase
 url: https://github.com/Shotbase/shotbase-skills
 category: productivity
 prerequisites:
-  - Shotbase for macOS 1.12.2 (build 35) or newer with MCP support. Build 34 is incompatible.
+  - Shotbase for macOS 1.13.0 (build 36) or later.
   - Screen recording permission for the requesting app when capturing
   - Sign in to Shotbase for sharing
 content:
