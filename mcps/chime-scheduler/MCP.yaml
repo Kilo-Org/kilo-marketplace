@@ -1,7 +1,7 @@
 id: chime-scheduler
 name: Chime Scheduler
-description: Schedules, publishes, edits and cancels posts on your own LinkedIn, X, YouTube, Pinterest, Bluesky, Mastodon,
-  Dev.to, Slack, Discord and other accounts at a time on your clock, via Chime Scheduler's hosted OAuth server.
+description: Schedules, publishes, edits and cancels posts on your own LinkedIn, X, Facebook Page, Instagram, Threads,
+  YouTube, Pinterest, Bluesky, Mastodon and other accounts (18 networks) at a time on your clock, via Chime Scheduler's hosted OAuth server.
 author: Wednesday Solutions
 url: https://github.com/wednesday-solutions/chime-scheduler
 category: productivity
