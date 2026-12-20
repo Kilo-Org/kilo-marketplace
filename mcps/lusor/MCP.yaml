@@ -1,0 +1,17 @@
+id: lusor
+name: Lusor
+description: Connect AI agents to real iPhones, Android phones, and Lusor Cloud Android phones through Lusor's hosted OAuth MCP server to scrape, crawl, map, inspect, and automate native mobile apps.
+author: Lusor
+url: https://docs.lusor.ai/connect
+category: development
+prerequisites:
+  - Lusor account
+  - MCP client with OAuth support
+  - A connected iPhone, Android phone, or Lusor Cloud Android phone
+content:
+  - name: Lusor hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.lusor.ai/mcp"
+      }
