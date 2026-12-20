@@ -1,0 +1,15 @@
+id: rake-mcp
+name: Rake
+description: Rake turns your PCB design into a simulated board so your coding agent can run your firmware, find bugs and test fixes.
+author: Rake Labs
+url: https://github.com/rakelabs-ai/rake-mcp
+category: development
+prerequisites:
+  - Rake account
+content:
+  - name: Hosted server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.rakelabs.ai/mcp"
+      }
