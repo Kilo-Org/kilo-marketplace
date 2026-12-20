@@ -1,0 +1,26 @@
+id: zaptoll
+name: ZapToll
+description: Pay-per-call data for AI agents from Northwest Enterprises Inc. 30 remote MCP tools for stock and
+  crypto quotes, SEC filings and insider trades, company financials, economic data, FX, weather, US property,
+  FEMA flood and fire zones, demographics and web reading, plus Slipcheck receipt risk scores (an indicator, not
+  a fraud verdict) and Fieldpanel synthetic customer panels. New API keys start with $1 of free credit; agents
+  can also pay per call in USDC on Base over x402.
+author: Northwest Enterprises Inc
+url: https://github.com/agrandrey-sys/zaptoll
+category: data
+prerequisites:
+  - ZapToll API key (free, $1 starter credit, no card) from POST https://zaptoll.com/v1/keys
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://zaptoll.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{ZAPTOLL_API_KEY}}"
+        }
+      }
+parameters:
+  - name: ZapToll API Key
+    key: ZAPTOLL_API_KEY
+    placeholder: your-zaptoll-api-key
