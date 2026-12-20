@@ -5,8 +5,8 @@ author: VOYGR
 url: https://github.com/voygr-tech/placecall
 category: productivity
 prerequisites:
-  - VOYGR account (OAuth sign-in in the browser, or a VOYGR API key)
-  - MCP client with OAuth support for the OAuth option
+  - VOYGR account (OAuth sign-in in the browser)
+  - MCP client with OAuth support
 content:
   - name: VOYGR hosted OAuth server
     content: |
