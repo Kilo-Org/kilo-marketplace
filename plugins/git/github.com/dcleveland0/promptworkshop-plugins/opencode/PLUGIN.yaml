@@ -1,0 +1,7 @@
+id: git/github.com/dcleveland0/promptworkshop-plugins/opencode
+name: PromptWorkshop
+description: Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.
+category: development
+author: PromptWorkshop
+url: https://github.com/dcleveland0/promptworkshop-plugins/tree/main/opencode
+content: git:github.com/dcleveland0/promptworkshop-plugins#opencode

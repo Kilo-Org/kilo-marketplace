@@ -1,0 +1,17 @@
+id: promptworkshop
+name: PromptWorkshop
+description: Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.
+author: PromptWorkshop
+url: https://github.com/dcleveland0/promptworkshop-plugins
+category: development
+prerequisites:
+  - PromptWorkshop account with API access
+skills:
+  - promptworkshop
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.promptworkshop.io/api/mcp/v1"
+      }

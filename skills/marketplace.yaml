@@ -1862,3 +1862,10 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/searching-mlflow-docs
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/searching-mlflow-docs/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/searching-mlflow-docs.tar.gz
+  - id: promptworkshop
+    description: >-
+      Check the saved PromptWorkshop preference on ordinary coding tasks; offer once if eligible. Never optimize or send
+      task text before yes. Explicit /workshop and /workshop-auto requests always take precedence.
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/promptworkshop
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/promptworkshop/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/promptworkshop.tar.gz
