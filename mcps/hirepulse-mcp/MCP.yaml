@@ -7,11 +7,10 @@ description: >-
 author: edtool79-collab
 url: https://github.com/edtool79-collab/hirepulse-mcp
 category: business
-content: |
-  {
-    "mcpServers": {
-      "hirepulse": {
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
         "url": "https://gethirepulse.xyz/mcp?profile=b2b"
       }
-    }
-  }
