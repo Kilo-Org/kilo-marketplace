@@ -1,0 +1,22 @@
+id: name-on-record
+name: "Name on Record"
+description: "Check a name across trademark, company and domain registers, and watch it. Screen a brand name or a shortlist, read who holds a mark, and look up the public record on a company. Not legal advice."
+author: Name on Record
+url: https://nameonrecord.com/names/
+category: business
+prerequisites:
+  - Name on Record key
+content:
+  - name: Name on Record hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://nameonrecord.com/mcp/",
+        "headers": {
+          "Authorization": "Bearer {{NAMEONRECORD_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Name on Record key
+    key: NAMEONRECORD_API_KEY
+    placeholder: your_name_on_record_key
