@@ -3,7 +3,7 @@ name: SPDown
 description: Get metadata and temporary MP4 links for authorized public videos, transcribe Mandarin speech, and read Chinese on-screen captions with timestamps.
 author: lxmjdh001
 url: https://github.com/lxmjdh001/SPDown
-category: productivity
+category: web-automation
 content:
   - name: Remote Server
     content: |
