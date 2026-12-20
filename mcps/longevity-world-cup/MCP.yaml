@@ -1,0 +1,13 @@
+id: longevity-world-cup
+name: Longevity World Cup
+description: Look up public longevity competition standings, compare athletes and flag teams, and preview a hypothetical rank. Read-only access without an API key.
+author: Longevity World Cup
+url: https://github.com/nopara73/LongevityWorldCup
+category: search
+content:
+  - name: Hosted Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://longevityworldcup.com/mcp"
+      }
