@@ -3,7 +3,7 @@ name: Spork
 description: More tools than you can shake a fork or spoon at. Website screenshots, URL to Markdown/JSON, HTML to PDF, background removal, image transforms, zero-retention audio transcription, and image generation over one hosted Streamable HTTP MCP server.
 author: spork-run
 url: https://spork.run
-category: development
+category: web-automation
 prerequisites:
   - Spork account (100 free trial credits on signup at https://spork.run)
 content:
