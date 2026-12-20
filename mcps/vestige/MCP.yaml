@@ -1,0 +1,33 @@
+id: vestige
+name: Vestige
+description: Local Rust safety kernel, 102 pre-execution command guardrails, signed BLAKE3 audit log, and deterministic causal memory for AI coding agents.
+author: Sam Valladares
+url: https://github.com/samvallad33/vestige
+category: development
+prerequisites:
+  - Node.js (for npx), uv/Python (for uvx), or prebuilt vestige-mcp v7.2.2 binary from https://github.com/samvallad33/vestige/releases/tag/v7.2.2
+content:
+  - name: NPX (recommended)
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "vestige-mcp-server@7.2.2"]
+      }
+  - name: UVX (PyPI)
+    prerequisites:
+      - uv / Python
+    content: |
+      {
+        "command": "uvx",
+        "args": ["vestige-mcp==7.2.2"]
+      }
+  - name: Local stdio binary
+    prerequisites:
+      - Vestige v7.2.2 installed on PATH via https://github.com/samvallad33/vestige/releases/tag/v7.2.2
+    content: |
+      {
+        "command": "vestige-mcp",
+        "args": []
+      }
