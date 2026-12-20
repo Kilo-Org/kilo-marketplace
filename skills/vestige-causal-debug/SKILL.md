@@ -1,11 +1,38 @@
 ---
 name: vestige-causal-debug
-description: Trace failures backward to exact commits with causal_walk and inspect Chesterton Fence guards before modifying code.
+description: Trace test failures backward to exact commits with Vestige causal_walk and inspect Chesterton Fence guards before modifying protected code.
+license: AGPL-3.0-only
+metadata:
+  category: development
+  source:
+    repository: 'https://github.com/samvallad33/vestige'
+    path: skills/vestige-causal-debug
+    license_path: LICENSE
+    commit: 53aa15c6b08d547ea90df6eb3951987f6c4d8074
 ---
 
 # Vestige Causal Debugging
 
 Start debugging from recorded causal history inside Strata instead of blind guessing or speculative edits.
+
+## Prerequisites & MCP Setup
+
+Requires Vestige `v7.2.2` running as a local stdio MCP server (`vestige-mcp`):
+
+- npm: `npx -y vestige-mcp-server@7.2.2`
+- PyPI / uv: `uvx vestige-mcp==7.2.2`
+- Prebuilt binary: https://github.com/samvallad33/vestige/releases/tag/v7.2.2
+
+```json
+{
+  "mcpServers": {
+    "vestige": {
+      "command": "npx",
+      "args": ["-y", "vestige-mcp-server@7.2.2"]
+    }
+  }
+}
+```
 
 ## When to Use This Skill
 
