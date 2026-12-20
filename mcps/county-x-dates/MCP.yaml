@@ -1,0 +1,25 @@
+id: county-x-dates
+name: County X-Dates
+description: Finds U.S. businesses whose insurance policy ends soon, with the current insurer and a call plan on every row, for commercial insurance agents. The free sample answers with 25 rows of each list.
+author: County X-Dates
+url: https://countyxdates.com
+category: business
+prerequisites:
+  - None for the free sample. Buyers use the purchase id from their download link.
+content:
+  - name: Free sample
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://countyxdates.com/mcp/sample"
+      }
+  - name: Purchased list
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://countyxdates.com/mcp/{{PURCHASE_ID}}"
+      }
+parameters:
+  - name: Purchase ID
+    key: PURCHASE_ID
+    placeholder: your_purchase_id_from_the_download_link
