@@ -24,6 +24,19 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/domain-name-brainstormer
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/domain-name-brainstormer/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/domain-name-brainstormer.tar.gz
+  - id: fomo-trading-memecoin-hunter
+    description: >-
+      Screens the Clans tab of Fomo web (fomo.family) for small tokens that several members of a big clan hold but that
+      have not run yet, reports the matches with market cap, members holding and a Fomo link, then asks the user about
+      each one, buy, watch or skip. Use this skill whenever the user asks what Fomo clans are buying or holding, wants
+      clan plays or early tokens to look at on Fomo, asks for a list of Fomo tokens to consider, wants memecoin ideas or
+      a memecoin hunt on Fomo, wants their Fomo watchlist checked, or mentions the clan strategy, even if they do not
+      name the skill. It needs a browser tool and the user's own signed-in fomo.family session.
+    category: business
+    author: Gemqueenx
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/fomo-trading-memecoin-hunter
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/fomo-trading-memecoin-hunter/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/fomo-trading-memecoin-hunter.tar.gz
   - id: internal-comms
     description: >-
       A set of resources to help me write all kinds of internal communications, using the formats that my company likes
