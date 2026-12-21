@@ -7,7 +7,7 @@ category: productivity
 prerequisites:
   - Python 3.12+ and uv on Linux or macOS
   - Google Chrome
-  - "A Google login saved once with: uvx --from git+https://github.com/munirad7s/google-creative-cli@v0.1.0 gcreative login"
+  - "A Google login saved once with: uvx --from git+https://github.com/munirad7s/google-creative-cli@163fe703e54ff41f37aefaca1d9bee3093b9c1e2 gcreative login"
 content:
   - name: UVX
     prerequisites:
@@ -15,7 +15,7 @@ content:
     content: |
       {
         "command": "uvx",
-        "args": ["--from", "git+https://github.com/munirad7s/google-creative-cli@v0.1.0", "gcreative-mcp"],
+        "args": ["--from", "git+https://github.com/munirad7s/google-creative-cli@163fe703e54ff41f37aefaca1d9bee3093b9c1e2", "gcreative-mcp"],
         "env": {
           "GCREATIVE_MCP_MODE": "compact",
           "GCREATIVE_PROFILE": "{{GCREATIVE_PROFILE}}"
