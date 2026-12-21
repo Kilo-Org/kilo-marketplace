@@ -1,0 +1,16 @@
+id: ganttpro
+name: GanttPRO
+description: Official GanttPRO MCP server for reading and updating Gantt projects, tasks, dates, dependencies and people. Hosted remote server with OAuth sign-in.
+author: GanttPRO
+url: https://ganttpro.com/mcp/
+category: productivity
+prerequisites:
+  - GanttPRO account
+  - MCP client with OAuth support
+content:
+  - name: GanttPRO hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.ganttpro.com/mcp"
+      }
