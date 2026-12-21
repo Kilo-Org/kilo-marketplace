@@ -1,0 +1,16 @@
+id: tournamentstudio
+name: TournamentStudio
+description: Plan tournament schedules, manage registrations, seed brackets, record match results and share live standings.
+author: TournamentStudio
+url: https://github.com/jtparrett/tournamentstudio-mcp
+category: productivity
+prerequisites:
+  - A TournamentStudio account. Free accounts include 100 tool calls per month.
+  - Sign in through OAuth with a client that supports Client ID Metadata Documents (CIMD).
+content:
+  - name: Hosted server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tournament.studio/mcp"
+      }
