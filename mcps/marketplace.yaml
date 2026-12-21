@@ -4627,7 +4627,7 @@ items:
         content: |
           {
             "command": "uvx",
-            "args": ["mcp-tripo@2026.12.15.0"],
+            "args": ["mcp-tripo==2026.12.15.0"],
             "env": {
               "ACEDATACLOUD_API_TOKEN": "{{ACEDATACLOUD_API_TOKEN}}"
             }
