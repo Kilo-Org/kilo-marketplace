@@ -1,8 +1,8 @@
 id: magic-hands
 name: Magic Hands
-description: Control your PC and Android phone. Lets the AI see the screen, click, type and run commands on your own paired Windows, Mac or Linux computer and Android phone.
+description: "Control your PC and Android phone. Lets the AI see the screen, click, type and run commands on your own paired Windows, Mac or Linux computer and Android phone. Sign-in is OAuth: your client opens a Magic Hands sign-in page the first time it connects, and no token goes in the config. Safeguards: it only controls devices you pair yourself, asks you before sending, buying, posting or deleting anything, and you can disconnect a device at any time."
 author: Magic Hands
 url: https://github.com/Getmagichands/magic-hands
 category: productivity
-prerequisites: ["A Magic Hands account", "The Magic Hands app installed and paired on the computer or Android phone you want to control"]
-content: [{name: "Remote (Streamable HTTP)", content: "{\"type\": \"streamable-http\", \"url\": \"https://magic-hands-public-mcp.vercel.app/mcp\"}"}]
+prerequisites: ["A Magic Hands account (OAuth sign-in when you first connect)", "An MCP client that supports OAuth for remote Streamable HTTP servers", "The Magic Hands app installed and paired on the computer or Android phone you want to control"]
+content: [{name: "Remote (Streamable HTTP, OAuth)", content: "{\"type\": \"streamable-http\", \"url\": \"https://magic-hands-public-mcp.vercel.app/mcp\"}"}]
