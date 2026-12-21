@@ -1,0 +1,28 @@
+id: linkedcamp
+name: LinkedCamp MCP
+description: Hosted remote MCP server for LinkedCamp, LinkedIn and email outreach automation. Build campaigns, manage lead lists and sequences, triage the unified inbox, and pull analytics from an AI assistant. 133 tools over Streamable HTTP at https://mcp.linkedcamp.com/mcp, with OAuth 2.1 + PKCE or an API key. MCP access requires a LinkedCamp Pro or Agency plan.
+author: LinkedCamp
+url: https://docs.linkedcamp.com/mcp/overview
+category: business
+prerequisites:
+  - LinkedCamp Pro or Agency plan (paid plans from $79/month)
+content:
+  - name: LinkedCamp hosted remote server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.linkedcamp.com/mcp"
+      }
+  - name: LinkedCamp hosted remote server (API key header)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.linkedcamp.com/mcp",
+        "headers": {
+          "X-Api-Key": "{{LINKEDCAMP_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: LinkedCamp API key
+        key: LINKEDCAMP_API_KEY
+        placeholder: your_api_key
