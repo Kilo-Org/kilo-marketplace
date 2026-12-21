@@ -1,0 +1,23 @@
+id: tripo-mcp
+name: Tripo MCP
+description: Generate draft 3D props from text or reference images for game and web prototypes, check existing tasks, and export completed models as glTF or OBJ.
+author: Ace Data Cloud
+url: https://github.com/AceDataCloud/TripoMCP
+category: development
+content:
+  - name: UVX
+    prerequisites:
+      - Python and uv
+      - Ace Data Cloud API access to the metered Tripo service
+    content: |
+      {
+        "command": "uvx",
+        "args": ["mcp-tripo@2026.12.15.0"],
+        "env": {
+          "ACEDATACLOUD_API_TOKEN": "{{ACEDATACLOUD_API_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Ace Data Cloud API token
+    key: ACEDATACLOUD_API_TOKEN
+    placeholder: your_api_token_here
