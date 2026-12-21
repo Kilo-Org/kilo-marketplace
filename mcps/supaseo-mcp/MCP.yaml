@@ -1,0 +1,31 @@
+id: supaseo-mcp
+name: SupaSEO MCP
+description: Free open-source GEO/SEO technical audit MCP server (16 AI crawler robots.txt & llms.txt checks, XML sitemap health, raw SSR Meta/JSON-LD/structure audit, 0-100 score) with optional SupaSEO Cloud 12-engine AI citation tracking, competitor GEO gap analysis, and full-site Fix Packs.
+author: Learnmore-smart
+url: https://github.com/Learnmore-smart/supaseo-mcp
+category: search
+content:
+  - name: NPX (Free Local Audits - No API Key)
+    prerequisites:
+      - Node.js 20+
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "supaseo-mcp"]
+      }
+  - name: NPX (With SupaSEO Cloud API Key)
+    prerequisites:
+      - Node.js 20+
+      - SupaSEO API Key (https://supaseo.dev/agent)
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "supaseo-mcp"],
+        "env": {
+          "SUPASEO_API_KEY": "{{SUPASEO_API_KEY}}"
+        }
+      }
+parameters:
+  - name: SupaSEO API Key (Optional for Cloud AI Citation Tracking)
+    key: SUPASEO_API_KEY
+    placeholder: sk_your_supaseo_api_key
