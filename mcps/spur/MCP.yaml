@@ -1,0 +1,16 @@
+id: spur
+name: Spur
+description: Runs WhatsApp broadcasts, drafts and submits WhatsApp templates, builds Spur and Shopify segments, manages contacts, and reads and answers inbox conversations across WhatsApp, Instagram, Messenger, live chat and email in a Spur workspace.
+author: Spur
+url: https://www.spurnow.com/mcp
+category: business
+prerequisites:
+  - Spur account
+  - MCP client with OAuth support
+content:
+  - name: Spur hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.spurnow.com/mcp"
+      }
