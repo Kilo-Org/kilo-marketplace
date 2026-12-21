@@ -1,0 +1,26 @@
+id: gajamap
+name: Gaja Map (Korea places and transit)
+description: "South Korea places, addresses, transit directions, live bus and subway arrivals, station exits, and step-free routes, from open public data licensed for AI use. Works without a key at a daily limit."
+author: Silver Flight Group
+url: https://github.com/silver-flight-group/gajamap-mcp
+category: search
+content:
+  - name: Remote Server (no key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.gajamap.com/mcp"
+      }
+  - name: Remote Server (with API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.gajamap.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{GAJAMAP_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Gaja Map API key (free at https://gajamap.com/developers/)
+        key: GAJAMAP_API_KEY
+        placeholder: your_gajamap_api_key
