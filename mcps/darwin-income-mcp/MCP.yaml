@@ -1,0 +1,34 @@
+id: darwin-income-mcp
+name: DARWIN Income MCP
+description: 'Remote Streamable HTTP MCP server for agent security and fraud intel: 17 pay-per-call
+  tools for scam/drainer text scans, EVM address risk digests, bug-bounty scope intel and weekly
+  fingerprint packs. All 17 tools bill in USDC on Base via x402 (0.05 to 5.00 USDC per tool call);
+  initialize and tools/list are free. Server is operated by ryder777777.'
+author: ryder777777
+url: https://github.com/ryder777777/darwin-omega-wealth-swarm
+category: development
+prerequisites:
+- Network access to https://darwin-omega-wealth-swarm-jfzg.onrender.com/income/mcp (hosted remote
+  server; no local install, API key, or login needed to connect, run initialize, or list tools).
+- 'COST: Every one of the 17 tools charges per tool call in USDC on Base via x402 — tool execution
+  is NOT free. Only initialize, tools/list, and reading price quotes are free.'
+- Without payment, calling any tool returns an x402 payment quote (error "payment required" with
+  "accepts" details) inside the result text instead of executing the paid service.
+- To execute a paid call, an x402-compatible client or wallet funded with USDC on Base must sign
+  an EIP-3009 payment and pass it as base64 in the tool call argument "_x402_payment" (or in _meta["x402/payment"]).
+  Clients without an x402 payment signer can list tools and read prices but cannot complete paid
+  tool execution.
+- 'Per-call prices in USDC (Base): $0.05 pack-head; $0.10 scamcheck-text, ledger-stats; $0.25 scope-intel,
+  bench-trajectory, content-latest, recon-feed, agent-jobs-intel; $0.50 pack-archive; $0.75 audit-ledger,
+  docs-digest; $1.00 risk-digest, scope-table; $1.25 endpoint-corpus; $1.50 exchange-api-shapes;
+  $2.00 drainer-sigs; $5.00 full-pack.'
+- 'Spend control: prices are fixed per tool and also published in tools/list and in each quote. No
+  charges happen on initialize or tools/list.'
+content:
+- name: Remote Streamable HTTP
+  prerequisites:
+  - 'Requires an x402-compatible wallet/client holding USDC on Base to sign EIP-3009 payments for
+    tool execution (all 17 tools are paid: $0.05–$5.00 USDC per tool call). initialize and tools/list
+    work without payment.'
+  content: "{\n  \"type\": \"streamable-http\",\n  \"url\": \"https://darwin-omega-wealth-swarm-jfzg.onrender.com/income/mcp\"\
+    \n}\n"
