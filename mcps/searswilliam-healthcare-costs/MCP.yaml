@@ -1,0 +1,28 @@
+id: searswilliam-healthcare-costs
+name: Sears William U.S. Healthcare Costs
+description: Read-only lookups of U.S. healthcare cost data from searswilliam.com with 20 tools, including drug prices, Medicare negotiated and procedure costs, hospital profiles, medical bill checks, and Marketplace plans by ZIP. Every answer cites its source.
+author: searswilliam
+url: https://searswilliam.com/
+category: data
+content:
+  - name: Remote
+    description: Hosted Streamable HTTP endpoint. No authentication required.
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://searswilliam.com/mcp"
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
