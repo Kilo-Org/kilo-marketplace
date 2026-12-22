@@ -1,0 +1,27 @@
+id: recall-kitchen
+name: Recall Kitchen
+description: Searches US and Canada government product recall notices (CPSC, FDA, USDA FSIS, NHTSA, Health Canada,
+  CFIA) by product, brand, UPC or vehicle. Results can be incomplete; the official notice controls.
+author: Recall-Kitchen
+url: https://github.com/Recall-Kitchen/rk-mcp
+category: search
+content:
+  - name: Remote (no account)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.recallkitchen.com/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.recallkitchen.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{RECALL_KITCHEN_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Recall Kitchen API Key
+        key: RECALL_KITCHEN_API_KEY
+        placeholder: your_recall_kitchen_api_key
