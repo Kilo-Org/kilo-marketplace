@@ -1,0 +1,16 @@
+id: levea
+name: Levea AI Video Editor
+description: Edits video on a hosted timeline, with cuts, captions, vertical reframing, color, motion graphics, rendered preview frames and MP4 export.
+author: Levea
+url: https://livecore.ai
+category: productivity
+prerequisites:
+  - Levea account
+  - MCP client with OAuth support
+content:
+  - name: Levea hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.livecore.ai/api/v1/misc/mcp"
+      }
