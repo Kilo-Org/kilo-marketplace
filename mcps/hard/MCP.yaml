@@ -1,0 +1,13 @@
+id: hard
+name: HARD
+description: Checks a message, email, link or phone number for a scam, and checks a company before an agent signs in, through HARD's public hosted MCP endpoint without credentials.
+author: HARD
+url: https://github.com/flindev/hard-mcp
+category: search
+content:
+  - name: HARD hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.hard.fyi/mcp"
+      }
