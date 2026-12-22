@@ -1,0 +1,22 @@
+id: oriane
+name: Oriane
+description: Search Instagram, TikTok and YouTube posts, reels, shorts and creators by caption, transcript, on-screen text, visuals and engagement, or fetch named accounts and posts live on demand.
+author: oriane
+url: https://github.com/oriane-xyz/agent-kit
+category: search
+content:
+  - name: Remote MCP - Streamable HTTP
+    prerequisites:
+      - Oriane account and API key (https://app.oriane.xyz/signup?utm_source=kilo&utm_medium=distribution)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://connect.oriane.xyz/mcp",
+        "headers": {
+          "Authorization": "Bearer {{ORIANE_APIKEY}}"
+        }
+      }
+parameters:
+  - name: Oriane API Key
+    key: ORIANE_APIKEY
+    placeholder: your_oriane_api_key
