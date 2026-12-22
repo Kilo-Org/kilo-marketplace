@@ -17,5 +17,5 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "mcp-remote", "https://folio.ordalie.com/mcp"]
+        "args": ["-y", "mcp-remote@0.19.0", "https://folio.ordalie.com/mcp"]
       }
