@@ -1,6 +1,6 @@
 id: magic-hour
 name: Magic Hour
-description: Create and edit images and video, and retrieve existing audio projects through Magic Hour's hosted MCP server.
+description: Create and edit images and videos, generate speech and music, and retrieve completed projects with Magic Hour.
 author: Magic Hour AI, Inc.
 url: https://github.com/magichourhq/magic-hour-mcp
 category: development
