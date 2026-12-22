@@ -1,0 +1,16 @@
+id: instasent
+name: Instasent
+description: Official hosted MCP server for RCS and SMS marketing with Instasent. Prepare campaigns and automated flows, build customer segments, and check results. A person reviews and launches what gets sent.
+author: Instasent
+url: https://github.com/instasent/instasent-cdp-mcp
+category: productivity
+prerequisites:
+  - Instasent account
+  - MCP client with OAuth support
+content:
+  - name: Instasent hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.instasent.com/platform"
+      }
