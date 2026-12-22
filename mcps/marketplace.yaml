@@ -2692,7 +2692,7 @@ items:
         content: |
           {
             "command": "npx",
-            "args": ["-y", "github:Desmath3/MyPropEdge-MCP"]
+            "args": ["-y", "github:Desmath3/MyPropEdge-MCP#f7f56a7c58c8f5e56838eb63d25a894ad961b522"]
           }
   - id: n8n-mcp
     name: n8n-MCP
