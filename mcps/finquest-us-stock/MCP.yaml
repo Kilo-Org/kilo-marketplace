@@ -3,7 +3,7 @@ name: FinQuest US Stock
 description: US stock and ETF data for agents - SEC financial statements, segment revenue, valuation, dividends, daily closing prices and ETF holdings. Results are in Korean.
 author: FinQuest
 url: https://github.com/finquest-kr/us-stock-mcp
-category: data
+category: business
 content:
   - name: FinQuest hosted server
     content: |
