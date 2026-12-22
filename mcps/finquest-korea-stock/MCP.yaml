@@ -1,0 +1,13 @@
+id: finquest-korea-stock
+name: FinQuest Korea Stock
+description: Korean stock and corporate bond data for agents - DART financial statements, the reasons companies give for earnings changes, disclosures and daily closing prices. Results are in Korean.
+author: FinQuest
+url: https://github.com/finquest-kr/korea-stock-mcp
+category: business
+content:
+  - name: FinQuest hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.finquest.space/public/mcp"
+      }
