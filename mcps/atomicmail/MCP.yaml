@@ -1,0 +1,16 @@
+id: atomicmail
+name: Atomic Mail
+description: Search an Atomic Mail inbox and read messages from Kilo. With send access, agents can also reply to email and send meeting invitations.
+author: Atomic Mail
+url: https://docs.atomicmail.ai/mcp-remote
+category: productivity
+prerequisites:
+  - Atomic Mail account
+  - MCP client with OAuth support
+content:
+  - name: Hosted server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.atomicmail.ai/mcp"
+      }
