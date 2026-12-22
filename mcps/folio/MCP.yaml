@@ -1,0 +1,21 @@
+id: folio
+name: Folio
+description: "Looks up companies in public registers: status, directors, filings, accounts, ownership links and sanctions list candidates. Deepest coverage for France (SIREN, SIRET); several countries only have GLEIF (LEI) records."
+author: Ordalie
+url: https://github.com/OrdalieTech/folio-mcp
+category: business
+content:
+  - name: Hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://folio.ordalie.com/mcp"
+      }
+  - name: NPX bridge
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "mcp-remote", "https://folio.ordalie.com/mcp"]
+      }
