@@ -1,0 +1,13 @@
+id: the-ugc-boy-marketing
+name: The UGC Boy Marketing
+description: Estimate creator video quotes and script runtime, check offer terms, format creative briefs, and model campaign costs using your own assumptions.
+author: The UGC Boy
+url: https://theugcboy.com/ugc-marketing-mcp/
+category: business
+content:
+  - name: Hosted server (no API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://theugcboy.com/api/ugc-mcp"
+      }
