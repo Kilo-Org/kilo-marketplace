@@ -1,0 +1,23 @@
+id: mypropedge
+name: MyPropEdge
+description: Research prop-firm challenge rules, payouts, drawdowns, refunds, consistency rules, and pass-risk scenarios before paying an evaluation fee.
+author: Tickwire Labs
+url: https://github.com/Desmath3/MyPropEdge-MCP
+category: business
+prerequisites:
+  - MCP client with Streamable HTTP or stdio support
+content:
+  - name: Hosted Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://edge.mypropguard.io/mcp"
+      }
+  - name: Local stdio connector
+    prerequisites:
+      - Node.js 18 or newer
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "github:Desmath3/MyPropEdge-MCP"]
+      }
