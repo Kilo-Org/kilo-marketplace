@@ -1,0 +1,5 @@
+# Creator Playbooks
+
+- **Influencer scouting:** Search niche with P1 (`basic`, `viewsCount.min: 10000`, `profileFollowersCount` 5K–2M, exclude spam & brand/retailer handles like `official`/`shop`/`store`). Dedupe by handle, shortlist ~2× requested count, fetch recent corpus (`default`, small page, `publishedAt` desc), vet for brand safety, present handle, platform, followers, 2 linked posts, fit, and risks. Public emails come only from `profileEmails`.
+- **Brand fit & safety:** Confirm account identity, fetch recent corpus (`default`, `publishedAt` desc), score each criterion 0–100 with 0–3 verbatim original-language quotes (counter-evidence caps score at 60). Verdict: ≥75 safe, 40–74 watch, <40 risk.
+- **Creator vs brand detection:** Treat an account as a brand/retailer if its handle contains the brand name, its bio has commercial signals (`official`, `shop`, `store`, `free shipping`, `checkout`, `link in bio`, `order now`, `use code`, `buy now`), or it has 500K+ followers with bottom-decile engagement on its platform. Exclude studio/platform handles (`netflix`, `disneyplus`, `primevideo`, and regional variants) when measuring organic coverage.
