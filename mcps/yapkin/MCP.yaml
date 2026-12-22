@@ -1,0 +1,16 @@
+id: yapkin
+name: Yapkin
+description: Official remote MCP server for Yapkin, a language-learning app. Saves words and phrases you're learning (Spanish, French, German and more) as flashcards, lists your deck with how well you know each card, and reports how many cards are due to review.
+author: Yapkin
+url: https://yapkin.app/developers
+category: productivity
+prerequisites:
+  - Yapkin account (free)
+  - MCP client with OAuth support
+content:
+  - name: Yapkin hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.yapkin.app/mcp"
+      }
