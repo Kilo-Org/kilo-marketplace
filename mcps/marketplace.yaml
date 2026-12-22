@@ -4147,6 +4147,10 @@ items:
     category: web-automation
     tags:
       - web-automation
+    prerequisites:
+      - "Free without a key: 3 audits a day, returns the score and top issues"
+      - Optional free account token from https://seoaeogeo.app/account removes the daily cap
+      - The full fix pack for a report is a paid one-time purchase
     content:
       - name: Remote Server
         content: |
@@ -4154,6 +4158,19 @@ items:
             "type": "streamable-http",
             "url": "https://seoaeogeo.app/mcp"
           }
+      - name: Remote Server (with account token)
+        content: |
+          {
+            "type": "streamable-http",
+            "url": "https://seoaeogeo.app/mcp",
+            "headers": {
+              "Authorization": "Bearer {{SEOAEOGEO_TOKEN}}"
+            }
+          }
+        parameters:
+          - name: Account token
+            key: SEOAEOGEO_TOKEN
+            placeholder: your_seoaeogeo_token
   - id: sequentialthinking
     name: Sequential Thinking
     description: A structured problem-solving tool that enables step-by-step analysis, thought revision, and branching logic

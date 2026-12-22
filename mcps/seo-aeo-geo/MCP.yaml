@@ -4,6 +4,10 @@ description: Audits a page as Google and AI search crawlers see it and returns f
 author: SEO·AEO·GEO
 url: https://github.com/aalhadc/seo-aeo-geo-mcp
 category: web-automation
+prerequisites:
+  - "Free without a key: 3 audits a day, returns the score and top issues"
+  - Optional free account token from https://seoaeogeo.app/account removes the daily cap
+  - The full fix pack for a report is a paid one-time purchase
 content:
   - name: Remote Server
     content: |
@@ -11,3 +15,16 @@ content:
         "type": "streamable-http",
         "url": "https://seoaeogeo.app/mcp"
       }
+  - name: Remote Server (with account token)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://seoaeogeo.app/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SEOAEOGEO_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: Account token
+        key: SEOAEOGEO_TOKEN
+        placeholder: your_seoaeogeo_token
