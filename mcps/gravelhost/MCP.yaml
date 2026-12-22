@@ -1,0 +1,18 @@
+id: gravelhost
+name: Gravel Host
+description: >-
+  Check game server status, diagnose Minecraft crashes and lag from console logs,
+  manage backups and install mods on servers authorized through the Gravel Host panel.
+author: Gravel Host
+url: https://gravelhost.com/ai-connector
+category: observability
+prerequisites:
+  - A Gravel Host panel account with access to a game server
+  - An MCP client with OAuth support
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.gravelhost.com/mcp"
+      }
