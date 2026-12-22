@@ -1,0 +1,15 @@
+id: realie
+name: Realie
+description: US property and parcel data across 164M+ parcels, 3,100+ counties, and all 50 states at ~20 ms average latency. Look up properties by address, APN, coordinates, or owner name, and retrieve parcel boundaries, owner of record, tax assessments, sales history, mortgages and liens, dual-model AVM valuations, and comparable sales.
+author: Realie
+url: https://www.realie.ai/mcp
+category: data
+prerequisites:
+  - A free Realie account (sign in with OAuth when prompted; 25 free MCP calls/month, no card required)
+content:
+  - name: Remote (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.realie.ai/api/mcp"
+      }
