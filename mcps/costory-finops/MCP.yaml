@@ -1,0 +1,16 @@
+id: costory-finops
+name: Costory FinOps MCP
+description: "Cloud and LLM cost context for platform teams. One provider and one reader? Build it with Claude and a billing export. Several providers and teams? Costory allocates every bill and answers in Claude, Cursor or Slack. Read-only on your cloud."
+author: Costory
+url: https://github.com/costory-io/finops-skills
+category: business
+prerequisites:
+  - Costory account (Starter from $300/month, 30-day free trial)
+  - MCP client with OAuth support
+content:
+  - name: Costory hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app-api.costory.io/mcp"
+      }
