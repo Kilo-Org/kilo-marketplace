@@ -43,3 +43,4 @@ parameters:
   - name: Tickwire Agent Key
     key: TICKWIRE_AGENT_KEY
     placeholder: twag_your_agent_key
+    optional: true
