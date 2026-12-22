@@ -1,0 +1,15 @@
+id: edge-signals
+name: Edge Signals
+description: Remote MCP server for AI agents with live EVM gas fees (single-chain and multi-chain), graded ERC-20 token verdicts and honeypot risk checks, wallet balances and nonces, token prices and price history, a crypto news brief, Polymarket odds, Hyperliquid funding signals, and a composite trade preflight. Paid tools settle per call in USDC on Base via x402; a free market pulse tool is also available.
+author: Konstantin Bozukov
+url: https://github.com/konstantinbozukov/edge-signals-kits
+category: business
+prerequisites:
+  - An MCP client that can pay x402 HTTP 402 challenges, with a Base wallet holding USDC, for paid tool calls
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://signals.edge.report/mcp"
+      }
