@@ -1,0 +1,22 @@
+id: martllm
+name: MartLLM
+description: Lists chat, image, video, music and speech models with the price each call costs, quotes a request against a model and a budget, and calls the model through one OpenAI- and Anthropic-compatible API key.
+author: MartLLM
+url: https://github.com/AL-Global-Org/martllm?ref=agent:kilo-marketplace
+category: development
+prerequisites:
+  - MartLLM account and API key
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.martllm.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{MARTLLM_API_KEY}}"
+        }
+      }
+parameters:
+  - name: MartLLM API key
+    key: MARTLLM_API_KEY
+    placeholder: your_martllm_api_key
