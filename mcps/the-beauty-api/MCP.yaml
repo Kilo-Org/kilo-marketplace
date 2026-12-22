@@ -1,0 +1,18 @@
+id: the-beauty-api
+name: The Beauty API
+description: Search cosmetics and skincare products, compare ingredient lists and find products by barcode. Visit https://thebeautyapi.com for catalogue access and documentation.
+author: The Direct API Pte. Ltd.
+url: https://github.com/thedirectapi/beauty-api-mcp
+category: search
+prerequisites:
+  - An active Beauty API account and API key from https://thebeautyapi.com
+  - Barcode lookup requires barcode access on your plan.
+content:
+  - name: Streamable HTTP
+    prerequisites:
+      - Sign in through OAuth and select your API key on The Beauty API website.
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.thebeautyapi.com/mcp"
+      }
