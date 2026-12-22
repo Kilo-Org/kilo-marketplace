@@ -1,0 +1,15 @@
+id: pathmint
+name: Pathmint
+description: Remote MCP server that checks an x402 seller before an agent pays, with live-versus-dead ping, listing price versus live 402 price check, seller payment history, a composite seller vet report, pay clearance, and a Messari price gate. Paid tools settle per call in USDC on Base via x402; a free basic probe tool is also available.
+author: Konstantin Bozukov
+url: https://github.com/konstantinbozukov/edge-signals-kits
+category: business
+prerequisites:
+  - An MCP client that can pay x402 HTTP 402 challenges, with a Base wallet holding USDC, for paid tool calls
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://pathmint.edge.report/mcp"
+      }
