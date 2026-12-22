@@ -1054,10 +1054,11 @@ items:
           }
   - id: costory-finops
     name: Costory FinOps MCP
-    description: "FinOps harness MCP for platform teams. Bills normalized in BigQuery and allocated to teams,
-      with SSO. Build on it, or try it next to your tool. Read-only on cloud."
+    description: Cloud and LLM cost context for platform teams. One provider and one reader? Build it with Claude and a
+      billing export. Several providers and teams? Costory allocates every bill and answers in Claude, Cursor or Slack.
+      Read-only on your cloud.
     author: Costory
-    url: https://github.com/costory-io/costory-finops-mcp-skills
+    url: https://github.com/costory-io/finops-skills
     category: business
     tags:
       - business
