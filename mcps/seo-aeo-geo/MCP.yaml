@@ -1,0 +1,13 @@
+id: seo-aeo-geo
+name: SEO·AEO·GEO
+description: Audits a page as Google and AI search crawlers see it and returns fixes a coding agent can apply.
+author: SEO·AEO·GEO
+url: https://github.com/aalhadc/seo-aeo-geo-mcp
+category: web-automation
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://seoaeogeo.app/mcp"
+      }
