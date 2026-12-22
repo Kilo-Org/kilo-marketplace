@@ -1,0 +1,16 @@
+id: sofia
+name: Sofia
+description: Draft and schedule social posts, reuse media from your library, and review post performance. Sign in through OAuth and select a business before working with its connected accounts.
+author: BADJI DIGITAL SERVICES
+url: https://docs.sofia-post.com/en/developers/mcp
+category: business
+prerequisites:
+  - "A Sofia account at https://app.sofia-post.com (free trial, then paid plans)"
+  - "Connect a social account in Sofia before publishing to it."
+content:
+  - name: Sofia (hosted OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sofia-post.com"
+      }
