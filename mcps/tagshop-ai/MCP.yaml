@@ -1,0 +1,15 @@
+id: tagshop-ai
+name: Tagshop AI
+description: Generate AI images, videos, talking-avatar videos and voiceovers with your Tagshop AI account, using 27+ AI models with a credit cost estimate before each generation.
+author: Tagshop AI
+url: https://github.com/Tagshop-Team/mcp
+category: productivity
+prerequisites:
+  - Tagshop AI account (sign up at https://tagshop.ai)
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tagshop.ai/mcp"
+      }
