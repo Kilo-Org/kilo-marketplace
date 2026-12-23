@@ -1,0 +1,16 @@
+id: api-market
+name: API.market
+description: Remote MCP gateway to the API.market catalog. Agents can find and call APIs and AI models (image and video generation, web search, maps, data and more) through one OAuth connection. Each API keeps its own free tier or paid plan.
+author: Noveum
+url: https://github.com/Noveum/api-market-mcp-server
+category: development
+prerequisites:
+  - An API.market account
+  - MCP client with OAuth support
+content:
+  - name: API.market hosted OAuth gateway
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.market/api/mcp/gateway"
+      }
