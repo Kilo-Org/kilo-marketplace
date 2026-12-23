@@ -6,7 +6,7 @@ description: >-
   signup, login or account recovery, or needs a TOTP second factor computed locally.
 compatibility: >-
   Needs outbound HTTPS to sms-verification-number.com and an API key in SVN_API_KEY.
-  The account balance must be funded, except for the SVFREE start number.
+  The account balance must be funded, beyond the SVTEST test balance.
   The bundled scripts need Python 3 (standard library only) or Node.js 18+ (built-in fetch).
 metadata:
   category: productivity
@@ -29,7 +29,7 @@ takes. You pick the country and the service, the number is yours alone, the veri
 code arrives through the API, and you hand the number back. If the code never arrives,
 you cancel and the money returns to your balance.
 
-Free start: promo code SVFREE gives one free number per account. Enter it in the promo code field on [your profile page](https://sms-verification-number.com/en/user/profile/), next to the API key, and click Apply. The code works for the first 1000 activations.
+Test balance: Promo code SVTEST adds a small test balance to a new account that you can spend on numbers. Enter it in the Promo code field on [your profile page](https://sms-verification-number.com/en/user/profile/).
 
 - Base URL: `https://sms-verification-number.com/stubs/handler_api`
 - Docs: [sms-verification-number.com/en/api-sms-activate](https://sms-verification-number.com/en/api-sms-activate/)
@@ -45,11 +45,11 @@ Two scenarios. Know which one you're in:
    human shared one earlier. Skip to [Quick start](#quick-start).
 2. You don't have a key. Your human creates an account at
    [sms-verification-number.com/en/register](https://sms-verification-number.com/en/register/),
-   tops up the balance (or enters SVFREE), generates the key in
+   tops up the balance (or enters SVTEST), generates the key in
    [their profile](https://sms-verification-number.com/en/user/profile/) (a new account has none) and copies it. Ask them for it,
    then store it in an environment variable, never in chat, never in a file you commit.
 
-Apart from the SVFREE start number, every number costs money, so a funded balance is the
+Beyond the SVTEST test balance, every number is paid from your balance, so a funded balance is the
 prerequisite. Check it with `getBalance` before you plan any work.
 
 ---
