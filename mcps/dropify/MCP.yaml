@@ -18,18 +18,24 @@ content:
           "Authorization": "Bearer {{DROPIFY_TOKEN}}"
         }
       }
+    parameters:
+      - name: Dropify token
+        key: DROPIFY_TOKEN
+        placeholder: your_dropify_token_here
   - name: NPX
     prerequisites:
       - Node.js 20+
+      - Git
     content: |
       {
         "command": "npx",
-        "args": ["-y", "github:xozxro/dropify-mcp"],
+        "args": ["-y", "github:xozxro/dropify-mcp#v0.2.2"],
         "env": {
           "DROPIFY_TOKEN": "{{DROPIFY_TOKEN}}"
         }
       }
-parameters:
-  - name: Dropify token
-    key: DROPIFY_TOKEN
-    placeholder: your_dropify_token_here
+    parameters:
+      - name: Dropify token
+        key: DROPIFY_TOKEN
+        placeholder: your_dropify_token_here
+        optional: true
