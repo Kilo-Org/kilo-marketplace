@@ -1,0 +1,35 @@
+id: mindcase
+name: Mindcase
+description: Find and run 260+ pay-per-row web data APIs (LinkedIn, Instagram, TikTok, Google Maps, Amazon, reviews,
+  jobs, SEC filings) and get JSON rows back.
+author: mindcase-co
+url: https://github.com/mindcase-co/mindcase-mcp
+category: web-automation
+prerequisites:
+  - Mindcase account and API key (https://console.mindcase.co)
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.mindcase.co",
+        "headers": {
+          "Authorization": "Bearer {{MINDCASE_API_KEY}}"
+        }
+      }
+  - name: UVX
+    prerequisites:
+      - Python and uv
+      - Git
+    content: |
+      {
+        "command": "uvx",
+        "args": ["--from", "git+https://github.com/mindcase-co/mindcase-mcp.git@2dd528a1a760496cb23c2732bb82d382097ef023", "mindcase-mcp"],
+        "env": {
+          "MINDCASE_API_KEY": "{{MINDCASE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Mindcase API Key
+    key: MINDCASE_API_KEY
+    placeholder: mk_live_...
