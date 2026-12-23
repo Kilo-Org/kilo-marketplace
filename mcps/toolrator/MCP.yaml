@@ -14,5 +14,5 @@ content:
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@toolrator/toolconnector@0.5.9"]
+        "args": ["-y", "@toolrator/toolconnector@0.5.13"]
       }
