@@ -20,10 +20,11 @@ content:
   - name: UVX
     prerequisites:
       - Python and uv
+      - Git
     content: |
       {
         "command": "uvx",
-        "args": ["--from", "git+https://github.com/mindcase-co/mindcase-mcp@v1.0.0", "mindcase-mcp"],
+        "args": ["--from", "git+https://github.com/mindcase-co/mindcase-mcp.git@2dd528a1a760496cb23c2732bb82d382097ef023", "mindcase-mcp"],
         "env": {
           "MINDCASE_API_KEY": "{{MINDCASE_API_KEY}}"
         }
