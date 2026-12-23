@@ -7,7 +7,7 @@ author: MemoryRouter
 url: https://github.com/John-Rood/memoryrouter-plugin
 category: data
 prerequisites:
-  - MemoryRouter account (paid, 14-day trial, card required)
+  - MemoryRouter account (free plan, no card)
   - MCP client with OAuth support
 content:
   - name: MemoryRouter hosted OAuth server
