@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFile, symlink, unlink, writeFile } from "node:fs/promises"
+import { mkdir, readFile, rmdir, symlink, unlink, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import test from "node:test"
 import { Jobs } from "@primitivesystemsdev/sdk"
@@ -13,7 +13,7 @@ test("one saved report, no model, no network", async t => {
   const file = { id: "art_" + "b".repeat(32), expiresAt: new Date(now + 90_000).toISOString() }
   const run = {
     ...receipt, status: "succeeded", message: "PRIVATE", output: { artifactId: file.id, extra: "PRIVATE" },
-    artifacts: [{ id: "art_" + "c".repeat(32) }, file],
+    artifacts: [null, { id: "art_" + "c".repeat(32) }, file],
   }
   let result = run
   const requests = []
@@ -92,8 +92,29 @@ test("closing an active watch stops reads and removes its state", async t => {
     id: "run_" + "1".repeat(32), job: "sample", versionId: "version-1",
   })
   const started = watch.refresh()
+  const closing = watch.close()
+  assert.equal(watch.close(), closing)
+  await closing
   await watch.close()
   assert.equal(await started, false)
   assert.throws(() => watch.refresh(), /closed/)
   await assert.rejects(readFile(join(watch.directory, "status.json")), { code: "ENOENT" })
+})
+
+test("a failed rename leaves the next refresh usable", async t => {
+  const receipt = { id: "run_" + "d".repeat(32), job: "sample", versionId: "version-1" }
+  const client = new Jobs({ baseUrl: "https://worker.invalid", apiKey: "fixture", retries: 0 })
+  t.mock.method(globalThis, "fetch", async () => Response.json({ ...receipt, status: "running" }))
+  const watch = await watchReport(client, receipt)
+  t.after(() => watch.close())
+  const current = join(watch.directory, "status.json")
+  await mkdir(current)
+  try {
+    await assert.rejects(watch.refresh())
+    await assert.rejects(readFile(join(watch.directory, "status.tmp")), { code: "ENOENT" })
+  } finally {
+    await rmdir(current)
+  }
+  assert.equal(await watch.refresh(), true)
+  assert.equal(JSON.parse(await readFile(current, "utf8")).status, "running")
 })

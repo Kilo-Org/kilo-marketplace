@@ -14,7 +14,7 @@ function expectedExpiry(run: Run) {
   if (run.status !== "succeeded" || !Array.isArray(run.artifacts)) return
   const id = (run.output as { artifactId?: unknown } | null)?.artifactId
   if (typeof id !== "string" || !/^art_[a-f0-9]{32}$/.test(id)) return
-  const matches = run.artifacts.filter(file => file.id === id)
+  const matches = run.artifacts.filter(file => file?.id === id)
   if (matches.length !== 1 || typeof matches[0].expiresAt !== "string") return
   return Date.parse(matches[0].expiresAt)
 }
@@ -24,6 +24,7 @@ export async function watchReport(jobs: Jobs, { id, job, versionId }: Approved) 
   const directory = await mkdtemp(join(tmpdir(), "kilo-report-"))
   const current = join(directory, "status.json")
   const next = join(directory, "status.tmp")
+  let closing: Promise<void> | undefined
   let pending: Promise<boolean> | undefined
   const controller = new AbortController()
 
@@ -41,9 +42,26 @@ export async function watchReport(jobs: Jobs, { id, job, versionId }: Approved) 
       // Replace an older success after a failed read. Never export the error text.
     }
     if (controller.signal.aborted) return false
-    await writeFile(next, JSON.stringify({ observedAt, status, expiresAt }), { flag: "wx", mode: 0o600 })
-    await rename(next, current)
+    try {
+      await writeFile(next, JSON.stringify({ observedAt, status, expiresAt }), { flag: "wx", mode: 0o600 })
+      await rename(next, current)
+    } catch (error) {
+      // A partial write or failed rename must not block the next exclusive create.
+      await rm(next, { force: true })
+      throw error
+    }
     return status !== "unavailable"
+  }
+
+  async function cleanup() {
+    controller.abort()
+    try {
+      await pending
+    } finally {
+      await rm(next, { force: true })
+      await rm(current, { force: true })
+      await rmdir(directory)
+    }
   }
 
   return {
@@ -55,15 +73,8 @@ export async function watchReport(jobs: Jobs, { id, job, versionId }: Approved) 
         pending = undefined
       })
     },
-    async close() {
-      controller.abort()
-      try {
-        await pending
-      } finally {
-        await rm(next, { force: true })
-        await rm(current, { force: true })
-        await rmdir(directory)
-      }
+    close() {
+      return closing ??= cleanup()
     },
   }
 }

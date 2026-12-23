@@ -1,6 +1,6 @@
 # Primitive Report Watch
 
-Ask Kilo “Should I wait for the existing report or check the file now?” while a TypeScript export runs. The `primitive_report_status` tool takes no arguments. It tells you when the service plans to retry. Once the job succeeds, it checks whether the expected file is listed and still within its retention period.
+Ask Kilo “Should I wait for the existing report or check the file now?” while a TypeScript export runs. The `primitive_report_status` tool takes no arguments. It tells you whether the service is waiting to retry. It has no retry schedule. Once the job succeeds, it checks whether the expected file is listed and still within its retention period.
 
 The server plugin reads one local snapshot. It cannot submit, cancel, retry, download or verify a report. A result is advisory. The application remains responsible for authorization and verifying the downloaded bytes.
 
