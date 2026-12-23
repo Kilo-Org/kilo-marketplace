@@ -1,0 +1,18 @@
+id: nest-scales
+name: Nest by SCALES
+description: Official hosted MCP server for Nest, a personal organizer. Shows weekly goals and what is due, adds, updates
+  and completes tasks, runs focus sessions, and keeps track of promises made to people. It never sends messages. Not
+  related to Google Nest.
+author: SCALES
+url: https://nest.scales.baby/docs/
+category: productivity
+prerequisites:
+  - Free Nest account
+  - MCP client with OAuth support
+content:
+  - name: Nest hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://nest.scales.baby/mcp"
+      }
