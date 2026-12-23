@@ -1,0 +1,16 @@
+id: marketing-grader
+name: Marketing Grader
+description: Review saved brand profiles, social drafts, content calendars and recorded post performance. This read-only connection cannot publish posts or change campaigns.
+author: Marketing Grader
+url: https://github.com/mingmprod-arch/marketing-grader-mcp
+category: business
+prerequisites:
+  - Marketing Grader account with access to a brand workspace
+  - MCP client supporting OAuth with dynamic client registration and PKCE (S256)
+content:
+  - name: Hosted OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://grader.recmoment.net/mcp"
+      }
