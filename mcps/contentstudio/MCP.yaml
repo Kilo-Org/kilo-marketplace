@@ -1,0 +1,15 @@
+id: contentstudio
+name: ContentStudio
+description: Schedule and publish social media posts to 11 networks, send posts for approval, reply to comments, messages and reviews from one inbox, track analytics, and generate AI images and videos.
+author: ContentStudio
+url: https://github.com/contentstudioio/contentstudio-agent
+category: productivity
+prerequisites:
+  - ContentStudio account (paid plan or 7-day trial) with at least one connected social account
+content:
+  - name: Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.contentstudio.io/mcp"
+      }
