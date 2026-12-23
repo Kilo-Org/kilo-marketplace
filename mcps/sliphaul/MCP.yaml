@@ -1,0 +1,26 @@
+id: sliphaul
+name: SlipHaul
+description: Pay-per-call freight paperwork for trucking carriers and AI agents from Northwest Enterprises Inc.
+  Remote MCP server with 14 tools, including invoice packets from rate confirmations, detention claims, broker or
+  carrier checks, IFTA quarterly prep, driver pay sheets, cargo damage claim drafts, broker demand letter drafts and
+  toll-to-load matching, from $0.25 to $7.95 per call. Tool calls need a prepaid SlipHaul API key. Checks are an
+  indicator, not a fraud verdict.
+author: Northwest Enterprises Inc
+url: https://github.com/agrandrey-sys/sliphaul-examples
+category: business
+prerequisites:
+  - SlipHaul prepaid API key from POST https://sliphaul.com/v1/keys
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://sliphaul.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SLIPHAUL_API_KEY}}"
+        }
+      }
+parameters:
+  - name: SlipHaul API Key
+    key: SLIPHAUL_API_KEY
+    placeholder: your-sliphaul-api-key
