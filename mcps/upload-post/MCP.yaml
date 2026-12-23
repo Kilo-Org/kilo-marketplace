@@ -1,0 +1,29 @@
+id: upload-post
+name: Upload-Post
+description: Publish, schedule and analyze social media posts on TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Bluesky and more, and read and answer comments. Tools that publish now return a preview first and act after confirmation.
+author: Upload-Post
+url: https://github.com/Upload-Post/upload-post-mcp
+category: productivity
+prerequisites:
+  - An Upload-Post account (a free plan is available; TikTok needs a paid plan)
+content:
+  - name: Hosted server (browser sign-in)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.upload-post.com/mcp"
+      }
+  - name: Hosted server (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.upload-post.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{UPLOAD_POST_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Upload-Post API Key
+    key: UPLOAD_POST_API_KEY
+    placeholder: your_upload_post_api_key
+    optional: true
