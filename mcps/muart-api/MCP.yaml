@@ -1,0 +1,28 @@
+id: muart-api
+name: Muart API
+description: >-
+  Unified multimodal AI media gateway for generating images, videos, and audio
+  with one API key. The hosted MCP server exposes tools to list available
+  image, video, and audio models, read live pay-as-you-go prices, check the
+  account credit balance, submit asynchronous generation tasks, and poll task
+  results. Built for coding agents, indie SaaS apps, and automation workflows
+  that need flagship media models without separate vendor SDKs and billing.
+author: Muart API
+url: https://muart.ai/guides/mcp-ai-media-server
+category: development
+prerequisites:
+  - Muart API key from https://muart.ai (free starter credits available)
+content:
+  - name: Remote MCP (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://muart.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{MUART_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Muart API Key
+    key: MUART_API_KEY
+    placeholder: your_muart_api_key
