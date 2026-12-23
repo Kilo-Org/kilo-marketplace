@@ -1,0 +1,13 @@
+id: thewebguy
+name: The Web Guy
+description: Discover public website repair, WordPress, technical SEO, performance, and integration services; review work examples and published rates, calculate an hourly planning range, and prepare a quote request for human review. No automatic submission or payment.
+author: The Web Guy
+url: https://thewebguy.app/llms.txt
+category: business
+content:
+  - name: The Web Guy hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://thewebguy.app/mcp"
+      }
