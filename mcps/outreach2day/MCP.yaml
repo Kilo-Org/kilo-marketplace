@@ -1,0 +1,16 @@
+id: outreach2day
+name: Outreach2day
+description: Check email deliverability, DNS, mailbox health, and campaign readiness. Manage domains, mailboxes, campaigns, and replies in a connected Outreach2day workspace.
+author: OutreachToday
+url: https://github.com/OutreachToday/mcp
+category: business
+prerequisites:
+  - An MCP client with OAuth support.
+  - An Outreach2day account for access to workspace data and actions.
+content:
+  - name: Remote MCP with OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://public.outreach2day.com/mcp"
+      }
