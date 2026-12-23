@@ -7,12 +7,18 @@ url: https://github.com/Recall-Kitchen/rk-mcp
 category: search
 content:
   - name: Remote (no account)
+    prerequisites:
+      - "No account for a few searches: 5 an hour and 15 a day per IP, photo search not included"
+      - "After that, calls are paid: $0.025 USDC per call on Base with an x402-capable client (confirm before paying), or use a free API key"
     content: |
       {
         "type": "streamable-http",
         "url": "https://app.recallkitchen.com/mcp"
       }
   - name: Remote API Key
+    prerequisites:
+      - "Free API key: sign in at https://app.recallkitchen.com, accept the Terms and create a key. It covers search, including photo search (beta)"
+      - "Signed-in accounts get 100 tool calls an hour and 3,000 a day; a key from the MCP signup tool gets 10 an hour and 400 a day until you sign in with that email"
     content: |
       {
         "type": "streamable-http",
