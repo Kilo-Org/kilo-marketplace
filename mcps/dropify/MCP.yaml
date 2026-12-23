@@ -1,0 +1,41 @@
+id: dropify
+name: Dropify
+description: Ask what restocked, dropped, sold out or changed price at official artist and brand merch stores.
+  All tools are read-only. The hosted server needs a Dropify token; the local package also has 3 tools
+  that work without one.
+author: xozxro
+url: https://github.com/xozxro/dropify-mcp
+category: search
+content:
+  - name: Remote MCP
+    prerequisites:
+      - A Dropify token (comes with All Access)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://production.dropify.cloud/api/v1/mcp",
+        "headers": {
+          "Authorization": "Bearer {{DROPIFY_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: Dropify token
+        key: DROPIFY_TOKEN
+        placeholder: your_dropify_token_here
+  - name: NPX
+    prerequisites:
+      - Node.js 20+
+      - Git
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "github:xozxro/dropify-mcp#v0.2.2"],
+        "env": {
+          "DROPIFY_TOKEN": "{{DROPIFY_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: Dropify token
+        key: DROPIFY_TOKEN
+        placeholder: your_dropify_token_here
+        optional: true
