@@ -1,0 +1,22 @@
+id: global-real-estate-data
+name: Global Real Estate Data
+description: Searches property listings and rentals from 19 portals in 12 countries, plus public Facebook group posts, through 20 read-only MCP tools. Free 50 calls a month; no source login.
+author: benthepythondev
+url: https://mcpize.com/mcp/global-real-estate-data
+category: search
+prerequisites:
+  - "MCPize account and API key (Free plan: 50 calls a month)"
+content:
+  - name: Hosted MCP (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://global-real-estate-data.mcpize.run/mcp",
+        "headers": {
+          "Authorization": "Bearer {{MCPIZE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: MCPize API Key
+    key: MCPIZE_API_KEY
+    placeholder: your_mcpize_api_key
