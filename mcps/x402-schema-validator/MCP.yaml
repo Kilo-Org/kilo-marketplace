@@ -1,0 +1,13 @@
+id: x402-schema-validator
+name: x402 Schema Validator
+description: Pay-per-call ($0.001 Base USDC x402) JSON Schema Draft 2020-12, OpenAPI 3.1, and MCP tool schema validator.
+author: SameDayDesk
+url: https://x402-schema-validator-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-schema-validator-production.up.railway.app/mcp"
+      }
