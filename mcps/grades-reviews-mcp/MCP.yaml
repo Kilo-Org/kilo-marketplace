@@ -1,0 +1,32 @@
+id: grades-reviews-mcp
+name: Grades.com Reviews MCP
+description: Hosted MCP server for review management with Grades.com. Reads and searches a business's reviews across
+  review sites and locations, drafts replies that are posted only after confirmation, sends review requests, and
+  reports what AI assistants say about the business (AI Reputation).
+author: Grades.com
+url: https://github.com/smart-sites/grades-reviews-mcp
+category: business
+prerequisites:
+  - Grades.com account
+content:
+  - name: Remote Server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.grades.com/mcp"
+      }
+  - name: Remote Server (API key)
+    prerequisites:
+      - Secret API key created in the Grades.com dashboard under Reviews MCP & API
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.grades.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{GRADES_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: Grades.com API Key
+        key: GRADES_API_KEY
+        placeholder: your_grades_api_key
