@@ -1,0 +1,13 @@
+id: x402-chain-pulse
+name: x402 Chain Pulse
+description: Pay-per-call ($0.001 Base USDC x402) multi-chain EVM gas prices, block numbers, and USDC balances.
+author: SameDayDesk
+url: https://x402-chain-pulse-production.up.railway.app
+category: data
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-chain-pulse-production.up.railway.app/mcp"
+      }
