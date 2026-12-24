@@ -1,8 +1,8 @@
 id: x402-settle-ping
 name: x402 Settle Ping
-description: Live x402 Base USDC settlement echo, payment header decoder, and facilitator health checker.
+description: Free Streamable HTTP MCP tools for decoding x402 headers and checking facilitator health (optional metered REST /ping uses $0.001 Base USDC x402).
 author: SameDayDesk
-url: https://x402-settle-ping-production.up.railway.app
+url: https://github.com/epistemedeus/mcp-store-gate
 category: development
 content:
   - name: Remote Server
