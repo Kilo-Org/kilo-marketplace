@@ -1,0 +1,16 @@
+id: postspan
+name: PostSpan
+description: Drafts, reviews, schedules and publishes social media posts, and reads their results, through PostSpan's
+  official hosted MCP endpoint.
+author: PostSpan
+url: https://github.com/Agent-X-AI/postspan-skills
+category: productivity
+prerequisites:
+  - PostSpan account with at least one connected social account
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.postspan.io/mcp"
+      }
