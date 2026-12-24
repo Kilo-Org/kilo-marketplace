@@ -1,0 +1,13 @@
+id: x402-geo-auditor
+name: x402 GEO Auditor
+description: Pay-per-call ($0.001 Base USDC x402) AI search GEO visibility auditor for robots.txt, llms.txt, sitemap, and JSON-LD.
+author: SameDayDesk
+url: https://x402-geo-auditor-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-geo-auditor-production.up.railway.app/mcp"
+      }
