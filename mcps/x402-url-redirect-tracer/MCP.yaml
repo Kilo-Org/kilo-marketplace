@@ -1,0 +1,13 @@
+id: x402-url-redirect-tracer
+name: x402 URL Redirect Tracer
+description: Pay-per-call ($0.001 Base USDC x402) SSRF-safe hop-by-hop HTTPS redirect chain, TLS certificate, and HSTS tracer.
+author: SameDayDesk
+url: https://x402-url-redirect-tracer-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-url-redirect-tracer-production.up.railway.app/mcp"
+      }
