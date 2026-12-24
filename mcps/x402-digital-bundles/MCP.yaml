@@ -1,0 +1,13 @@
+id: x402-digital-bundles
+name: x402 Digital Bundles
+description: Free Streamable HTTP MCP tools to browse, inspect, and get curl/MCP purchase instructions for StoreGate 1,000-Server Dataset, Agent Skills 25-CLI Pack, and Harbor 1.4 16-Task Pack (optional metered downloads use Base USDC x402 at 0% platform fee).
+author: SameDayDesk
+url: https://bundles.samedaydesk.com
+category: developer
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://bundles.samedaydesk.com/mcp"
+      }
