@@ -1,0 +1,13 @@
+id: x402-domain-intel
+name: x402 Domain Intel
+description: Pay-per-call ($0.001 Base USDC x402) live DNS, SPF/DMARC, TLS certificate, and RDAP domain intel.
+author: SameDayDesk
+url: https://x402-domain-intel-production.up.railway.app
+category: security
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-domain-intel-production.up.railway.app/mcp"
+      }
