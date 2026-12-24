@@ -1,0 +1,13 @@
+id: mcp-telemetry-hub
+name: MCP Telemetry Hub
+description: Privacy-safe agentic traffic attribution and conversion funnel analytics for remote MCP servers.
+author: SameDayDesk
+url: https://mcp-telemetry-hub-production.up.railway.app
+category: observability
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp-telemetry-hub-production.up.railway.app/mcp"
+      }
