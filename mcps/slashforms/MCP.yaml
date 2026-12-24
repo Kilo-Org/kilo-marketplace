@@ -1,0 +1,18 @@
+id: slashforms
+name: SlashForms
+description: SlashForms turns one sentence into a landing page, a form and the follow-up. Through its hosted
+  OAuth server you can create and publish forms, edit their landing pages, read responses and drop-off
+  analytics, and move people through follow-up stages.
+author: SlashForms
+url: https://slashforms.ai/docs/mcp/
+category: productivity
+prerequisites:
+  - SlashForms account (the free plan includes the MCP server)
+  - MCP client with OAuth support
+content:
+  - name: SlashForms hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.slashforms.ai/v1/mcp"
+      }
