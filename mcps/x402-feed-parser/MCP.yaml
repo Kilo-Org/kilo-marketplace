@@ -1,0 +1,13 @@
+id: x402-feed-parser
+name: x402 Feed Parser
+description: Pay-per-call ($0.001 Base USDC x402) RSS, Atom, JSON Feed, XML Sitemap, and OpenGraph/JSON-LD parser.
+author: SameDayDesk
+url: https://x402-feed-parser-production.up.railway.app
+category: data
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-feed-parser-production.up.railway.app/mcp"
+      }
