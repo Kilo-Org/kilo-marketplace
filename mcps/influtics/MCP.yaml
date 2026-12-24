@@ -7,8 +7,6 @@ category: business
 prerequisites:
   - Influtics account
   - MCP client with OAuth support
-skills:
-  - influtics-track
 content:
   - name: Influtics hosted OAuth server
     content: |

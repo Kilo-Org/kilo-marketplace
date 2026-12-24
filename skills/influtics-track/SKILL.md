@@ -6,7 +6,6 @@ description: >-
   OK, Dzen, Likee. Use when the user wants to track a video, track a creator
   account, untrack a video, update video metadata, list tracked videos, get
   video stats, or look up a blogger/creator profile.
-license: MIT
 metadata:
   author: influtics
   version: '1.0'
@@ -29,7 +28,7 @@ Supported networks (11): TikTok, Instagram, YouTube, Facebook, Threads, Telegram
 
 ## Two tracking modes
 
-1. **Single videos by URL (via MCP):** paste any video/post URL → `track_video` registers it and starts collecting stats.
+1. **Single videos by URL (via MCP):** when the user asks to track a video/post URL → `track_video` registers it and starts collecting stats.
 2. **Full creator profiles (via Influtics dashboard):** track a whole creator account once — every current and future video flows into the same analytics. Query anything tracked (single videos and creator videos alike) here via `list_tracked_videos`, `get_video_stats`, and `get_blogger_details`.
 
 ## Tools (via `influtics` MCP server)
@@ -43,8 +42,7 @@ Supported networks (11): TikTok, Instagram, YouTube, Facebook, Threads, Telegram
 
 ## Workflow
 
-1. If the user pastes a video/post URL, call `track_video` with that URL.
-   Example user request: "Track this TikTok https://www.tiktok.com/@user/video/123".
+1. Only call `track_video` when the user explicitly asks to track a video/post URL (for example, "Track this TikTok https://www.tiktok.com/@user/video/123"). If the user only pastes a URL with a question about it, check existing stats with `list_tracked_videos` or `get_video_stats` first and offer to track it if it is not tracked yet.
 2. To answer "what am I tracking?", call `list_tracked_videos` with the
    requested sort/filter. Default to `page_size: 10`, `sort_field: "views"` when
    the user says "top".
@@ -61,3 +59,7 @@ See [tools reference](references/tools.md) for argument shapes and examples.
 - If a video is not tracked yet, offer to track it first with `track_video`.
 - Keep URL handling exact — pass the full URL the user gave, including
   `youtu.be` short links.
+- Confirm before state-changing actions: never call `untrack_video` or
+  `update_videos_by_url` without the user's explicit confirmation (untracking
+  stops stats collection; updates change stored metadata), and only call
+  `track_video` on explicit tracking intent (it consumes tracking quota).

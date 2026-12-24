@@ -2085,9 +2085,6 @@ items:
     prerequisites:
       - Influtics account
       - MCP client with OAuth support
-    skills:
-      - id: influtics-track
-        content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/influtics-track.tar.gz
     content:
       - name: Influtics hosted OAuth server
         content: |
