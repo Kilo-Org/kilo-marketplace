@@ -1,0 +1,16 @@
+id: enverge
+name: Enverge
+description: Rent and manage GPU machines on Enverge. Lists your instances and SSH keys, shows an instance's live status, and creates or deletes NVIDIA DGX Spark, RTX Pro 6000 and Mac Studio instances, reached over SSH and billed by the minute. Create and delete are marked destructive, so the client asks first.
+author: Enverge
+url: https://github.com/Enverge-Labs/enverge-mcp
+category: development
+prerequisites:
+  - Enverge account with a payment method and an SSH key
+  - MCP client with OAuth support
+content:
+  - name: Enverge hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.enverge.ai/api/mcp"
+      }
