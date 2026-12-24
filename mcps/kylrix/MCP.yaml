@@ -6,6 +6,7 @@ url: https://github.com/Kylrix/kylrix
 category: data
 prerequisites:
   - Kylrix account (free plan available)
+  - MCP client with OAuth discovery, or a Kylrix personal access token for clients without OAuth
 content:
   - name: Hosted remote server (OAuth)
     content: |
@@ -13,3 +14,18 @@ content:
         "type": "streamable-http",
         "url": "https://kylrix.tech/mcp"
       }
+  - name: Hosted remote server (PAT header)
+    prerequisites:
+      - Kylrix personal access token from Settings → Developers
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://kylrix.tech/mcp",
+        "headers": {
+          "Authorization": "Bearer {{KYLRIX_PAT}}"
+        }
+      }
+    parameters:
+      - name: Kylrix Personal Access Token
+        key: KYLRIX_PAT
+        placeholder: kyl_pat_your_token
