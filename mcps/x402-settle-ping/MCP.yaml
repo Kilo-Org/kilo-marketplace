@@ -1,0 +1,13 @@
+id: x402-settle-ping
+name: x402 Settle Ping
+description: Live x402 Base USDC settlement echo, payment header decoder, and facilitator health checker.
+author: SameDayDesk
+url: https://x402-settle-ping-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-settle-ping-production.up.railway.app/mcp"
+      }
