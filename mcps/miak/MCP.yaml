@@ -1,0 +1,8 @@
+id: miak
+name: Miak
+description: GPU compute for AI agents, with a public receipt for every job. Built on Hedera.
+author: miak-ai
+url: https://github.com/miak-ai/miak
+category: development
+content: |
+  {"type": "streamable-http", "url": "https://miak.ai/mcp"}
