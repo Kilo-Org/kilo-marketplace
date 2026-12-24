@@ -1,0 +1,13 @@
+id: x402-jwt-oauth-inspector
+name: x402 JWT OAuth Inspector
+description: Pay-per-call ($0.001 Base USDC x402) OAuth 2.1 RFC 9728 PRM, RFC 8414, PKCE S256, and JWKS security inspector.
+author: SameDayDesk
+url: https://x402-jwt-oauth-inspector-production.up.railway.app
+category: security
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-jwt-oauth-inspector-production.up.railway.app/mcp"
+      }
