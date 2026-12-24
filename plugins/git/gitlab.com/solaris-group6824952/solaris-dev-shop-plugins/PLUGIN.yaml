@@ -1,0 +1,7 @@
+id: git/gitlab.com/solaris-group6824952/solaris-dev-shop-plugins
+name: Solaris Dev Shop
+description: "One plugin with 61 specialist workflows plus a Chief of Staff for AI coding harnesses: development, review, testing, DevOps, design, data, security and business operations."
+category: development
+author: Solaris Technologies
+url: https://gitlab.com/solaris-group6824952/solaris-dev-shop-plugins
+content: git:https://gitlab.com/solaris-group6824952/solaris-dev-shop-plugins
