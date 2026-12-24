@@ -1,0 +1,13 @@
+id: bramwell
+name: Bramwell
+description: Compare which vendors AI models choose from a shortlist, track domain citations over time, and verify signed benchmark records. Public benchmarks require no API key. Batch history and live evaluations require paid access.
+author: Bramwell, Inc.
+url: https://bramwell.ai/developers/
+category: data
+content:
+  - name: Bramwell remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://bramwell.ai/mcp"
+      }
