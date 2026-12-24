@@ -1,0 +1,25 @@
+id: sidechair
+name: Sidechair
+description: Official hosted MCP server for Sidechair, a trading education and charting platform. Read-only access to
+  price bars, symbol search, your watchlist, trading lessons, a glossary and a strategy library with backtest results.
+  Pro adds live prices and daily options levels. It has no order tools, so it can't place trades.
+author: Sidechair
+url: https://github.com/xozxro/sidechair-mcp
+category: business
+prerequisites:
+  - Free Sidechair account (https://sidechair.trading/mcp?ref=mcp-kilo)
+  - Key from Settings, "Your AI assistant" card
+content:
+  - name: Sidechair hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://sidechair.trading/edu-api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SIDECHAIR_KEY}}"
+        }
+      }
+parameters:
+  - name: Sidechair key
+    key: SIDECHAIR_KEY
+    placeholder: your_sidechair_key
