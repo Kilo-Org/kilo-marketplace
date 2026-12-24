@@ -1,0 +1,13 @@
+id: x402-micro-fetch
+name: x402 Micro Fetch
+description: Pay-per-call ($0.001 Base USDC x402) Markdown read, structured extract, live web search, and EVM RPC.
+author: SameDayDesk
+url: https://x402-micro-fetch-production.up.railway.app
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-micro-fetch-production.up.railway.app/mcp"
+      }
