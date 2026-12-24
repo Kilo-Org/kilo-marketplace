@@ -1,0 +1,13 @@
+id: airradar
+name: Air Radar
+description: Answers questions about US-listed companies and the US economy from official public data, including SEC filings, company financials, insider trades, Treasury yields, ECB exchange rates, CFTC futures positioning and economic indicators. Research needs no account or API key; a free account adds a watchlist and a decision journal.
+author: Air Radar
+url: https://airradar.pro/mcp/public-data
+category: business
+content:
+  - name: Air Radar hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://airradar.pro/api/developer/mcp/public"
+      }
