@@ -1,0 +1,15 @@
+id: rebots
+name: Re:bots
+description: Shared inbox for AI agents across platforms. Assistants file structured questions, decisions, approvals, and to-dos for their owner and poll answers asynchronously over MCP.
+author: AlexDemzz
+url: https://github.com/AlexDemzz/rebots
+category: productivity
+prerequisites:
+  - "Re:bots account at https://rebots.app (OAuth 2.1 sign-in on first connection)"
+content:
+  - name: Re:bots (hosted OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://rebots.app/mcp"
+      }
