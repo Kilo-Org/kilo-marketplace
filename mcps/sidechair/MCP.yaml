@@ -7,7 +7,7 @@ author: Sidechair
 url: https://github.com/xozxro/sidechair-mcp
 category: business
 prerequisites:
-  - Free Sidechair account (https://sidechair.trading/mcp?ref=mcp-kilo)
+  - Free Sidechair account (https://sidechair.trading/mcp)
   - Key from Settings, "Your AI assistant" card
 content:
   - name: Sidechair hosted server
