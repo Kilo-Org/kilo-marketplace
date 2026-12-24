@@ -1,0 +1,15 @@
+id: kylrix
+name: Kylrix
+description: Local-first secrets vault and persistent memory for AI agents. Share scoped project memory across Claude Code, Codex, Cursor, VS Code, and terminal agents, and request secret use without raw values entering prompts, logs, or files.
+author: Kylrix
+url: https://github.com/Kylrix/kylrix
+category: data
+prerequisites:
+  - Kylrix account (free plan available)
+content:
+  - name: Hosted remote server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://kylrix.tech/mcp"
+      }
