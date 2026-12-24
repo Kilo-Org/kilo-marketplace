@@ -1,0 +1,13 @@
+id: setla-verification
+name: Setla Verification
+description: Look up acceptance rules, input and output schemas, and signed receipt formats for AI work. This read-only endpoint requires no account or key.
+author: Setla
+url: https://github.com/abfadel/setla-mcp
+category: development
+content:
+  - name: Setla Verification hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.setla.ai/v1/mcp/discovery"
+      }
