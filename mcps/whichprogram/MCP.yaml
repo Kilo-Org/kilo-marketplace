@@ -1,0 +1,13 @@
+id: whichprogram
+name: whichprogram
+description: Find affiliate programs by country or network and compare commissions, cookie windows and payout conditions. The hosted service is read-only and requires no account or API key.
+author: whichprogram
+url: https://github.com/blogmojo/whichprogram-connectors
+category: search
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.whichprogram.com/mcp"
+      }
