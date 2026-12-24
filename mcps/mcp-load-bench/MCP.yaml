@@ -1,0 +1,13 @@
+id: mcp-load-bench
+name: MCP Load Bench
+description: Benchmarks remote MCP servers for p50/p95/p99 latency, SSE stability, and A-F performance grades.
+author: SameDayDesk
+url: https://mcp-load-bench-production.up.railway.app
+category: observability
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp-load-bench-production.up.railway.app/mcp"
+      }
