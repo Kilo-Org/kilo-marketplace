@@ -1,0 +1,14 @@
+id: exhibitview-legaltech-intelligence
+name: ExhibitView Legaltech Intelligence
+description: Read-only search of 2026 legaltech funding rounds and acquisitions and upcoming legal and legaltech
+  conferences through 2027, with a source link on every record. Free, no account or API key needed.
+author: ExhibitView
+url: https://github.com/exhibitview-net/legaltech-intelligence
+category: data
+content:
+  - name: Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.exhibitview.net/public/mcp"
+      }
