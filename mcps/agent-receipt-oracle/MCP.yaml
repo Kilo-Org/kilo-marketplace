@@ -1,0 +1,13 @@
+id: agent-receipt-oracle
+name: Agent Receipt Oracle
+description: Signed proof of what an agent tool or API delivered. Returns Ed25519 signed VERIFIED, MISMATCH, or INCOMPLETE receipts with SHA-256 hashes and a semantic diff. Tools include verify_delivery_receipt, verify_signature, and get_oracle_pubkey.
+author: SameDayDesk
+url: https://github.com/epistemedeus/agent-receipt-oracle-plugin
+category: observability
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent-receipt-oracle-production.up.railway.app/mcp"
+      }
