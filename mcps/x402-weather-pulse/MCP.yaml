@@ -1,0 +1,13 @@
+id: x402-weather-pulse
+name: x402 Weather Pulse
+description: Free Streamable HTTP MCP tools for live global weather forecasts and city geocoding via Open-Meteo (optional metered REST /forecast uses $0.001 Base USDC x402).
+author: SameDayDesk
+url: https://github.com/epistemedeus/mcp-store-gate
+category: data
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-weather-pulse-production.up.railway.app/mcp"
+      }
