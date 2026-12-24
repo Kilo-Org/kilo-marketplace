@@ -1,0 +1,13 @@
+id: x402-email-auth
+name: x402 Email Auth Inspector
+description: Pay-per-call ($0.001 Base USDC x402) SPF, DKIM, DMARC, MX, and MTA-STS domain email authentication auditor.
+author: SameDayDesk
+url: https://x402-email-auth-production.up.railway.app
+category: security
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-email-auth-production.up.railway.app/mcp"
+      }
