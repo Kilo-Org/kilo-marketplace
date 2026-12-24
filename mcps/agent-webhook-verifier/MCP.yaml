@@ -1,0 +1,13 @@
+id: agent-webhook-verifier
+name: Agent Webhook Verifier
+description: Validates Stripe, GitHub, x402, and Ed25519 webhooks for replay and decimal risks and issues Ed25519 signed audit proofs.
+author: SameDayDesk
+url: https://agent-webhook-verifier-production.up.railway.app
+category: observability
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent-webhook-verifier-production.up.railway.app/mcp"
+      }
