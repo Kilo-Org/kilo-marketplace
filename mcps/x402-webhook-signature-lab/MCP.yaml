@@ -1,0 +1,13 @@
+id: x402-webhook-signature-lab
+name: x402 Webhook Signature Lab
+description: Pay-per-call ($0.001 Base USDC x402) Stripe, GitHub, Slack, Svix, and Shopify webhook signature verifier.
+author: SameDayDesk
+url: https://x402-webhook-signature-lab-production.up.railway.app
+category: security
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-webhook-signature-lab-production.up.railway.app/mcp"
+      }
