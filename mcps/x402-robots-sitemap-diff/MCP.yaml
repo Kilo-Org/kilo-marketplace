@@ -1,0 +1,13 @@
+id: x402-robots-sitemap-diff
+name: x402 Robots Sitemap Diff
+description: Pay-per-call ($0.001 Base USDC x402) AI crawler robots.txt matrix, sitemap.xml, and llms.txt diffing server.
+author: SameDayDesk
+url: https://x402-robots-sitemap-diff-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-robots-sitemap-diff-production.up.railway.app/mcp"
+      }
