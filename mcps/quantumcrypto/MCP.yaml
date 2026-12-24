@@ -1,0 +1,13 @@
+id: quantumcrypto
+name: QuantumCrypto.dev
+description: Read-only post-quantum cryptography readiness data across 128 cryptocurrencies, 70 wallets and exchanges, 27 protocol proposals, 26-chain live mainnet PQ proofs, Bitcoin exposed-supply telemetry, Q-Day qubit estimates, and live TLS scans of 100 crypto domains plus 50 RPC/API endpoints (CC BY 4.0, no authentication required).
+author: QuantumCrypto.dev
+url: https://www.quantumcrypto.dev/data/#mcp
+category: data
+content:
+  - name: QuantumCrypto.dev hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.quantumcrypto.dev/mcp"
+      }
