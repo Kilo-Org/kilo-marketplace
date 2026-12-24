@@ -1,0 +1,13 @@
+id: x402-bazaar-doctor
+name: x402 Bazaar Doctor
+description: Audits live HTTP 402 paid API endpoints against x402 v1/v2 wire specs, PayAI Bazaar catalog parity, and discovery metadata.
+author: SameDayDesk
+url: https://x402-bazaar-doctor-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-bazaar-doctor-production.up.railway.app/mcp"
+      }
