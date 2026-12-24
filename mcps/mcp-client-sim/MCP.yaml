@@ -1,0 +1,13 @@
+id: mcp-client-sim
+name: MCP Client Sim
+description: Simulates Claude Connectors, ChatGPT Apps, Cursor, Cline, and Official MCP Registry validation against any remote HTTPS MCP server.
+author: SameDayDesk
+url: https://mcp-client-sim-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp-client-sim-production.up.railway.app/mcp"
+      }
