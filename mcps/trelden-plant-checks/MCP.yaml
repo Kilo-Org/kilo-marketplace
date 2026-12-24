@@ -1,0 +1,15 @@
+id: trelden-plant-checks
+name: Trelden Plant Checks
+description: Checks piping component files and line lists, and compares P&ID registers against model exports. Use synthetic or approved nonconfidential data only.
+author: Trelden
+url: https://github.com/engmsaleh/trelden-mcp
+category: data
+prerequisites:
+  - Obtain permission for the specific inputs before sending them to Trelden for hosted processing.
+content:
+  - name: Trelden hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://trelden.com/mcp"
+      }

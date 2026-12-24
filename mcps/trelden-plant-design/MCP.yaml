@@ -1,0 +1,15 @@
+id: trelden-plant-design
+name: Trelden Plant Design
+description: Drafts process flow diagrams, balances streams, sizes piping and estimates quantities for preliminary engineering review. Use synthetic or approved nonconfidential data only.
+author: Trelden
+url: https://github.com/engmsaleh/trelden-mcp
+category: data
+prerequisites:
+  - Obtain permission for the specific inputs before sending them to Trelden for hosted processing.
+content:
+  - name: Trelden hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://trelden.com/mcp/design"
+      }
