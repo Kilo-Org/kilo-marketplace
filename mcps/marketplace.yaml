@@ -2407,7 +2407,7 @@ items:
         content: |
           {
             "command": "uvx",
-            "args": ["mcp-telegram-agent==0.3.2"],
+            "args": ["mcp-telegram-agent==0.3.3"],
             "env": {
               "TELEGRAM_BOT_TOKEN": "{{TELEGRAM_BOT_TOKEN}}",
               "TELEGRAM_DEFAULT_CHAT_ID": "{{TELEGRAM_DEFAULT_CHAT_ID}}",
