@@ -1,0 +1,13 @@
+id: mcp-schema-fixer
+name: MCP Schema Fixer
+description: Auto-repairs MCP tools/list schemas, annotations, OAuth 2.1 PRM trailing slashes, and prompt hazards.
+author: SameDayDesk
+url: https://mcp-schema-fixer-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp-schema-fixer-production.up.railway.app/mcp"
+      }
