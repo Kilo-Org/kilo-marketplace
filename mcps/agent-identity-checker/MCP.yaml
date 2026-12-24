@@ -1,0 +1,13 @@
+id: agent-identity-checker
+name: Agent Identity Checker
+description: Grades any domain across A2A Agent Card, MCP, x402, JWKS, llms.txt, and OAuth 2.1 PRM with a 0 to 100 score.
+author: SameDayDesk
+url: https://agent-identity-checker-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent-identity-checker-production.up.railway.app/mcp"
+      }
