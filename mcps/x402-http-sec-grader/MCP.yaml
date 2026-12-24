@@ -1,0 +1,13 @@
+id: x402-http-sec-grader
+name: x402 HTTP Security Grader
+description: Pay-per-call ($0.001 Base USDC x402) HTTP security header, HSTS, CSP, and TLS configuration grader with fixes.
+author: SameDayDesk
+url: https://x402-http-sec-grader-production.up.railway.app
+category: security
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-http-sec-grader-production.up.railway.app/mcp"
+      }
