@@ -1,0 +1,13 @@
+id: agent-spec-diff
+name: Agent-Spec-Diff
+description: Breaking change and silent semantic risk detection across OpenAPI 3.x, MCP tools/list, OAuth protected resource metadata, and x402 schemas. Tools include diff_specs, snapshot_endpoint, and explain_breaking_change.
+author: SameDayDesk
+url: https://github.com/epistemedeus/agent-spec-diff-plugin
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent-spec-diff-production.up.railway.app/mcp"
+      }
