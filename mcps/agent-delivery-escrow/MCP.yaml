@@ -1,0 +1,13 @@
+id: agent-delivery-escrow
+name: Agent Delivery Escrow
+description: Creates deterministic delivery contracts and Ed25519 signed milestone attestation receipts for autonomous agent workflows.
+author: SameDayDesk
+url: https://agent-delivery-escrow-production.up.railway.app
+category: observability
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent-delivery-escrow-production.up.railway.app/mcp"
+      }
