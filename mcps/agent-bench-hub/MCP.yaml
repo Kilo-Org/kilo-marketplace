@@ -1,0 +1,13 @@
+id: agent-bench-hub
+name: Agent Semantic Bench Hub
+description: Serves Harbor 1.4 semantic failure benchmark tasks, scores agent submissions deterministically, and publishes a live leaderboard.
+author: SameDayDesk
+url: https://agent-bench-hub-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent-bench-hub-production.up.railway.app/mcp"
+      }
