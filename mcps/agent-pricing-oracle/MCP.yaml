@@ -1,0 +1,13 @@
+id: agent-pricing-oracle
+name: Agent Pricing Oracle
+description: Live x402 and paid-agent API pricing percentiles, protocol telemetry, and monetization gap analysis.
+author: SameDayDesk
+url: https://agent-pricing-oracle-production.up.railway.app
+category: productivity
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent-pricing-oracle-production.up.railway.app/mcp"
+      }
