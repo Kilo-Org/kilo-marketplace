@@ -1,0 +1,13 @@
+id: x402-weather-pulse
+name: x402 Weather Pulse
+description: Live global current weather, 1 to 14 day daily forecasts, and city geocoding over Streamable HTTP MCP.
+author: SameDayDesk
+url: https://x402-weather-pulse-production.up.railway.app
+category: data
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-weather-pulse-production.up.railway.app/mcp"
+      }
