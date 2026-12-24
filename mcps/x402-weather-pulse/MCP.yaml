@@ -1,8 +1,8 @@
 id: x402-weather-pulse
 name: x402 Weather Pulse
-description: Live global current weather, 1 to 14 day daily forecasts, and city geocoding over Streamable HTTP MCP.
+description: Free Streamable HTTP MCP tools for live global weather forecasts and city geocoding via Open-Meteo (optional metered REST /forecast uses $0.001 Base USDC x402).
 author: SameDayDesk
-url: https://x402-weather-pulse-production.up.railway.app
+url: https://github.com/epistemedeus/mcp-store-gate
 category: data
 content:
   - name: Remote Server
