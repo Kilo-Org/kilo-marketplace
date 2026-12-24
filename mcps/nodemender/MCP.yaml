@@ -1,0 +1,17 @@
+id: nodemender
+name: NodeMender
+description: Check which Linux VPS hosts are online, inspect systemd service status and read permitted logs. Host policies and workspace roles restrict operations.
+author: Aibitious-Labs
+url: https://github.com/Aibitious-Labs/nodemender-mcp
+category: observability
+prerequisites:
+  - Create a NodeMender workspace at https://nodemender.com/ and enroll a Linux host you administer.
+  - Install the host agent and allow the read operations you need in its policy.
+  - Use a client with remote MCP OAuth support and authorize the workspace where you enrolled the host.
+content:
+  - name: NodeMender Cloud (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.nodemender.com/mcp"
+      }
