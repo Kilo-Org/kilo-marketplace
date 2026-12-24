@@ -1,0 +1,13 @@
+id: x402-token-verdict
+name: x402 Token Verdict
+description: Pay-per-call ($0.001 Base USDC x402) Base, Ethereum, and Solana token safety and liquidity verdicts.
+author: SameDayDesk
+url: https://x402-token-verdict-production.up.railway.app
+category: data
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-token-verdict-production.up.railway.app/mcp"
+      }
