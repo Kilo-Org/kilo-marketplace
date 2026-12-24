@@ -1,0 +1,13 @@
+id: x402-a2a-card-validator
+name: x402 A2A Card Validator
+description: Pay-per-call ($0.001 Base USDC x402) A2A agent-card.json, Open Agentic Web, and MCP discovery validator.
+author: SameDayDesk
+url: https://x402-a2a-card-validator-production.up.railway.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://x402-a2a-card-validator-production.up.railway.app/mcp"
+      }
