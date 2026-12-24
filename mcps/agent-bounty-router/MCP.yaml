@@ -1,0 +1,13 @@
+id: agent-bounty-router
+name: Agent Bounty Router
+description: Aggregates live open agent bounties and competitions with EV ranking, deadline filtering, and structured submission specs.
+author: SameDayDesk
+url: https://agent-bounty-router-production.up.railway.app
+category: productivity
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent-bounty-router-production.up.railway.app/mcp"
+      }
