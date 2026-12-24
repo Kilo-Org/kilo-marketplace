@@ -1,0 +1,13 @@
+id: storegate-live-api
+name: StoreGate Live API
+description: Live audit for Claude Connectors, ChatGPT Apps, Official MCP Registry, and HTTP 200 silent semantic failures. Tools include check_mcp_server, get_saas_scoreboard, check_http200_semantic, and generate_chatgpt_test_cases.
+author: SameDayDesk
+url: https://github.com/epistemedeus/mcp-store-gate
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://storegate-live-api-production.up.railway.app/mcp"
+      }
