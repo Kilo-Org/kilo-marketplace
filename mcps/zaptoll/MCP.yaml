@@ -9,7 +9,7 @@ description: Pay-per-call data for AI agents from Northwest Enterprises Inc. 30 
   by the credit you add; there is no subscription. Failed or empty results are not charged. Agents can also pay
   per call in USDC on Base over x402 on separate HTTP routes.
 author: Northwest Enterprises Inc
-url: https://github.com/agrandrey-sys/zaptoll
+url: https://zaptoll.com/docs
 category: data
 prerequisites:
   - ZapToll API key (free, 3 free tries plus $1 starter credit, no card). Create one with
