@@ -15,7 +15,7 @@ metadata:
     path: skills/influtics-track
     license_path: LICENSE
     ref: main
-    commit: 77351c2db374afc4674c18bfbf539b28f6a36633
+    commit: 1e16c2ebf84560e3f194b3e08931daadddf47ab4
 ---
 
 # Influtics — Video Tracking
