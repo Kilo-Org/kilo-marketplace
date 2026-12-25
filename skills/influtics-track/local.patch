@@ -1,0 +1,21 @@
+diff -rN -U0 --ignore-trailing-space a/influtics-track/SKILL.md b/influtics-track/SKILL.md
+--- a/influtics-track/SKILL.md	2000-01-01 00:00:00.000000000 +0000
++++ b/influtics-track/SKILL.md	2000-01-01 00:00:00.000000000 +0000
+@@ -31 +31 @@
+-1. **Single videos by URL (via MCP):** paste any video/post URL → `track_video` registers it and starts collecting stats.
++1. **Single videos by URL (via MCP):** when the user asks to track a video/post URL → `track_video` registers it and starts collecting stats.
+@@ -45,2 +45 @@
+-1. If the user pastes a video/post URL, call `track_video` with that URL.
+-   Example user request: "Track this TikTok https://www.tiktok.com/@user/video/123".
++1. Only call `track_video` when the user explicitly asks to track a video/post URL (for example, "Track this TikTok https://www.tiktok.com/@user/video/123"). If the user only pastes a URL with a question about it, check existing stats with `list_tracked_videos` or `get_video_stats` first and offer to track it if it is not tracked yet.
+@@ -62,0 +62,4 @@
++- Confirm before state-changing actions: never call `untrack_video` or
++  `update_videos_by_url` without the user's explicit confirmation (untracking
++  stops stats collection; updates change stored metadata), and only call
++  `track_video` on explicit tracking intent (it consumes tracking quota).
+diff -rN -U0 --ignore-trailing-space a/influtics-track/references/tools.md b/influtics-track/references/tools.md
+--- a/influtics-track/references/tools.md	2000-01-01 00:00:00.000000000 +0000
++++ b/influtics-track/references/tools.md	2000-01-01 00:00:00.000000000 +0000
+@@ -24 +24 @@
+-- If a video is unknown, `track_video` first, then query stats.
++- If a video is unknown, offer to track it and get the user's confirmation before calling `track_video`, then query stats.

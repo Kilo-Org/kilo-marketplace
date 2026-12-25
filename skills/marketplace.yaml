@@ -24,6 +24,17 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/domain-name-brainstormer
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/domain-name-brainstormer/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/domain-name-brainstormer.tar.gz
+  - id: influtics-track
+    description: >-
+      Track single influencer videos by URL and full creator profiles in Influtics across TikTok, Instagram, YouTube,
+      Facebook, Threads, Telegram, Pinterest, VK, OK, Dzen, Likee. Use when the user wants to track a video, track a
+      creator account, untrack a video, update video metadata, list tracked videos, get video stats, or look up a
+      blogger/creator profile.
+    category: business
+    author: influtics
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/influtics-track
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/influtics-track/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/influtics-track.tar.gz
   - id: internal-comms
     description: >-
       A set of resources to help me write all kinds of internal communications, using the formats that my company likes

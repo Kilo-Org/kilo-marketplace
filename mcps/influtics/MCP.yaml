@@ -1,0 +1,16 @@
+id: influtics
+name: Influtics
+description: Influencer marketing analytics for AI agents. Track videos and creator profiles across 11 social platforms, with real-time and historical analytics including daily increments, campaigns and shared reports.
+author: Influtics
+url: https://www.influtics.com/integrations/mcp
+category: business
+prerequisites:
+  - Influtics account
+  - MCP client with OAuth support
+content:
+  - name: Influtics hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.influtics.com/mcp"
+      }
