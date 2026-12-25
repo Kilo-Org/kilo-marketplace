@@ -1,0 +1,23 @@
+id: set-to-send
+name: Set to Send
+description: Schedules Bluesky and Pinterest posts. The assistant prepares each post as a preview, and the account owner
+  approves that preview on settosend.com before it is scheduled.
+author: Set to Send
+url: https://github.com/SamWylde/settosend-mcp
+category: productivity
+prerequisites:
+  - Set to Send account with a connected Bluesky or Pinterest account
+content:
+  - name: Hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://settosend.com/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SETTOSEND_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Set to Send API Key
+    key: SETTOSEND_API_KEY
+    placeholder: your_set_to_send_api_key
