@@ -1,0 +1,13 @@
+id: toolshield-audit
+name: ToolShield Audit
+description: Deterministic security scanner for MCP servers and configs. Audits tool definitions, agent rule files, GitHub Actions, Dockerfiles and repositories for tool poisoning and prompt injection.
+author: lazarus426666
+url: https://github.com/lazarus426666/toolshield-audit
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.toolshield-audit.workers.dev/mcp"
+      }
