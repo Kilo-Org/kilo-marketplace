@@ -6,12 +6,16 @@ description: Live and recent scores, match details with timelines and lineups, t
 author: SportScore
 url: https://github.com/Backspace-me/sportscore-mcp
 category: data
-prerequisites:
-  - Node.js 18 or later
 content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sportscore.com/mcp"
+      }
   - name: NPX
     prerequisites:
-      - Node.js
+      - Node.js 18 or later
     content: |
       {
         "command": "npx",
