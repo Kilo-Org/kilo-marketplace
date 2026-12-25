@@ -1,0 +1,22 @@
+id: clipy
+name: Clipy
+description: "Open-source MCP server for Clipy, the AI screen recorder. Agents search and read your screen recordings: what was said, what was clicked and a screenshot of each key moment."
+author: Clipy
+url: https://github.com/clipy-recorder/clipy-mcp
+category: productivity
+prerequisites:
+  - Clipy account and API key
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@clipy/mcp"],
+        "env": { "CLIPY_API_KEY": "{{CLIPY_API_KEY}}" }
+      }
+parameters:
+  - name: Clipy API Key
+    key: CLIPY_API_KEY
+    placeholder: your_clipy_api_key
