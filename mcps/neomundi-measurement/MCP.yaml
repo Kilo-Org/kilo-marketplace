@@ -1,0 +1,29 @@
+id: neomundi-measurement
+name: NeoMundi Measurement
+description: Measure existing AI responses and inspect the returned signals, provenance, and reasons for unavailable measurements.
+author: NeoMundi
+url: https://github.com/neomundi-io/neomundi-measurement-mcp
+category: observability
+prerequisites:
+  - Download and extract the published NeoMundi Measurement MCP bundle.
+  - Create a NeoMundi API key at https://controltower.neomundi.io/welcome after verifying your email. The trial includes 500 observations.
+content:
+  - name: Node.js (local stdio)
+    prerequisites:
+      - Node.js 24 or newer
+      - An extracted NeoMundi Measurement MCP bundle
+    content: |
+      {
+        "command": "node",
+        "args": ["{{NEOMUNDI_MCP_DIRECTORY}}/runtime/stdio.mjs"],
+        "env": {
+          "NEOMUNDI_API_KEY": "{{NEOMUNDI_API_KEY}}"
+        }
+      }
+parameters:
+  - name: MCP bundle directory
+    key: NEOMUNDI_MCP_DIRECTORY
+    placeholder: /absolute/path/to/neomundi-measurement-mcp
+  - name: NeoMundi API key
+    key: NEOMUNDI_API_KEY
+    placeholder: your_neomundi_api_key
