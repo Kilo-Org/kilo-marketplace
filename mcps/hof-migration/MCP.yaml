@@ -1,0 +1,14 @@
+id: hof-migration
+name: HOF Migration
+description: Finds visa routes for moving from Dubai to the USA, Canada or Australia, with full costs in dirhams
+  and Canada and Australia points scores.
+author: HOF Migration
+url: https://github.com/mustafa-bhatti12/hof-migration-mcp
+category: business
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.hofmigration.com/mcp"
+      }
