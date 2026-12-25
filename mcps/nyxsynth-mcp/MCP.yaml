@@ -1,0 +1,34 @@
+id: nyxsynth-mcp
+name: NyxSynth MCP
+description: Zero-dependency Python 3.12 MCP server and HTTP 402 spend-cap toolkit (v0.3.0) enforcing crash-safe SQLite WAL budget reservations, merchant allowlists, and one-call kill-switch tools for AI agents.
+author: NyxSynth
+url: https://github.com/NyxSynth/nyxsynth-mcp
+category: development
+prerequisites:
+  - Python 3.12+ with uv, or Docker
+content:
+  - name: UVX (local stdio, PyPI v0.3.0)
+    prerequisites:
+      - Python 3.12+ and uv
+    content: |
+      {
+        "command": "uvx",
+        "args": ["nyxsynth-mcp==0.3.0"]
+      }
+  - name: Docker (OCI container, GHCR v0.3.0)
+    prerequisites:
+      - Docker
+    content: |
+      {
+        "command": "docker",
+        "args": [
+          "run",
+          "-i",
+          "--rm",
+          "-v",
+          "nyxsynth-mcp-data:/data",
+          "-e",
+          "NYX_WALLET_DB=/data/wallet.db",
+          "ghcr.io/nyxsynth/nyxsynth-mcp:0.3.0@sha256:4f5a2c773a54af10153150fe8f4206dae1846f8661d891af8fe0a2f2641af79c"
+        ]
+      }
