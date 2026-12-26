@@ -1,0 +1,16 @@
+id: safecli
+name: SafeCLI
+description: Return dated observations of public DNS, HTTPS and sign-in links after a deployment, including the next step for the site owner to test.
+author: SafeCLI
+url: https://github.com/hilling-cybersec/safecli
+category: observability
+prerequisites:
+  - A public hostname you manage for website checks. SafeCLI receives that hostname.
+  - Public checks need no key. Private monitoring tools require owner authorization through OAuth.
+content:
+  - name: SafeCLI hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://safecli.org/mcp"
+      }
