@@ -1,0 +1,16 @@
+id: pptx-toolkit
+name: pptx-toolkit
+description: Merge PowerPoint decks and compress embedded images locally. Exposes merge_pptx and compress_pptx tools that run on your own files with no uploads and no account. The same merge tool is available in the browser at https://aippt.org/merge-ppt
+author: dunwar
+url: https://github.com/dunwar/pptx-toolkit
+category: productivity
+content:
+  - name: UVX
+    content: |
+      {
+        "command": "uvx",
+        "args": ["--from", "pptx-toolkit[mcp]", "pptx-toolkit-mcp"]
+      }
+    prerequisites:
+      - uv (provides uvx)
+      - Python 3.10+
