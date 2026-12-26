@@ -1,13 +1,16 @@
 id: x402-ephemeral-drop
 name: x402 Ephemeral Drop
-description: Pay-per-call ($0.001 Base USDC x402) ephemeral artifact upload with SHA-256 and Ed25519 receipts.
-author: SameDayDesk
-url: https://x402-ephemeral-drop-production.up.railway.app
-category: productivity
+description: Free Streamable HTTP MCP tools for inspecting ephemeral artifact metadata, verifying Ed25519 receipts, and quoting uploads (optional metered REST artifact uploads use $0.001 Base USDC via x402).
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
+category: development
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
 content:
   - name: Remote Server
     content: |
       {
         "type": "streamable-http",
-        "url": "https://x402-ephemeral-drop-production.up.railway.app/mcp"
+        "url": "https://drop.samedaydesk.com/mcp"
       }
