@@ -1,0 +1,15 @@
+id: glimpse-google-trends
+name: Google Trends MCP Server by Glimpse
+description: Access live Google Trends data and estimated absolute search volumes to compare keywords, analyze seasonality, and track changes in search demand over time.
+author: Glimpse
+url: https://meetglimpse.com/google-trends-mcp-server/
+category: data
+prerequisites:
+  - Try sample searches without signing in. For other searches, sign in to Glimpse and approve access.
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.meetglimpse.com/mcp"
+      }
