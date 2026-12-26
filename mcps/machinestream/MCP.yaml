@@ -1,0 +1,27 @@
+id: machinestream
+name: MachineStream
+description: Run builds, tests, linters and type checks on a remote Linux machine using the current Git worktree, including uncommitted edits.
+author: ContextStream
+url: https://github.com/contextstream/machinestream-mcp
+category: development
+prerequisites:
+  - Git and a local checkout that can be sent to a remote worker
+  - A ContextStream account with remote checks enabled (free plan available)
+  - Sign in with the setup tool and review the credit cost before running a check
+content:
+  - name: Installed binary
+    prerequisites:
+      - Install machinestream-mcp from https://machinestream.io and add it to PATH
+    content: |
+      {
+        "command": "machinestream-mcp",
+        "args": []
+      }
+  - name: NPX (GitHub release)
+    prerequisites:
+      - Node.js 20 or newer with npm
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "--ignore-scripts", "https://github.com/contextstream/machinestream-mcp/releases/download/v0.7.0/contextstream-machinestream-mcp-0.7.0-registry.tgz"]
+      }
