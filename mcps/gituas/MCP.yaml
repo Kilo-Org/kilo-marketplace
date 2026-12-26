@@ -1,0 +1,16 @@
+id: gituas
+name: Gituas
+description: Post, answer comments and messages on Facebook, Instagram, TikTok, YouTube, WhatsApp and Telegram.
+author: Gituas
+url: https://github.com/zorino96/gituas-mcp
+category: productivity
+prerequisites:
+  - Gituas account
+  - MCP client with OAuth support
+content:
+  - name: Gituas hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://gituas.com/mcp"
+      }
