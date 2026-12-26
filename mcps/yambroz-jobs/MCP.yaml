@@ -1,0 +1,23 @@
+id: yambroz-jobs
+name: Yambroz Jobs
+description: >-
+  Search the latest jobs worldwide by keyword and country, with job details
+  and apply links to the original postings. Hosted remote MCP server, no auth
+  required.
+author: Yambroz
+url: https://yambroz.pages.dev/
+category: search
+tags:
+  - jobs
+  - careers
+  - job-search
+  - worldwide
+  - remote
+prerequisites: []
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://yambroz-jobs-mcp.ashfaqahmadakashm.workers.dev/mcp"
+      }
