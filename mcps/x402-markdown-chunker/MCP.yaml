@@ -1,13 +1,16 @@
 id: x402-markdown-chunker
 name: x402 Markdown Chunker
-description: Pay-per-call ($0.001 Base USDC x402) HTML/Markdown cleaner, cl100k/o200k token counter, and RAG chunk splitter.
-author: SameDayDesk
-url: https://x402-markdown-chunker-production.up.railway.app
+description: Free Streamable HTTP MCP tools for HTML/Markdown cleaning, cl100k/o200k token counting, and heading-aware RAG chunk splitting (optional metered REST endpoints use $0.001 Base USDC via x402).
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
 category: development
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
 content:
   - name: Remote Server
     content: |
       {
         "type": "streamable-http",
-        "url": "https://x402-markdown-chunker-production.up.railway.app/mcp"
+        "url": "https://chunker.samedaydesk.com/mcp"
       }
