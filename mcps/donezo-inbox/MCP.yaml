@@ -1,0 +1,16 @@
+id: donezo-inbox
+name: Donezo Inbox
+description: Search Gmail and Outlook, read conversations, organize messages, and draft replies. Sending requires approval by default.
+author: Donezo
+url: https://donezoinbox.com/integrations/claude-and-codex/docs/
+category: productivity
+prerequisites:
+  - Donezo Inbox account with a connected mailbox
+  - OAuth authorization in the browser
+content:
+  - name: Donezo Inbox hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://donezoinbox.com/mcp"
+      }
