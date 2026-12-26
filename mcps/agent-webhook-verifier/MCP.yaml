@@ -1,9 +1,13 @@
 id: agent-webhook-verifier
 name: Agent Webhook Verifier
-description: Validates Stripe, GitHub, x402, and Ed25519 webhooks for replay and decimal risks and issues Ed25519 signed audit proofs.
-author: SameDayDesk
-url: https://agent-webhook-verifier-production.up.railway.app
-category: observability
+description: Free Streamable HTTP MCP tools for verifying Stripe, GitHub, x402, and Ed25519 webhook signatures, checking replay safety, and fetching verifier JWKS (optional metered REST endpoints use $0.001 Base USDC via x402).
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
+category: development
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
+  - Do not send production signing secrets to third-party hosted endpoints unless permitted by your security policy; use test secrets or verify signatures locally
 content:
   - name: Remote Server
     content: |
