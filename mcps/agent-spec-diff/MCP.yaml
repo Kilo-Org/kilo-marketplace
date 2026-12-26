@@ -1,0 +1,16 @@
+id: agent-spec-diff
+name: Agent-Spec-Diff
+description: Free Streamable HTTP MCP tools for breaking-change and silent semantic risk detection across OpenAPI 3.x, MCP tools/list, OAuth PRM, and x402 schemas (optional metered REST endpoints use $0.001 Base USDC via x402).
+author: epistemedeus
+url: https://github.com/epistemedeus/agent-spec-diff-plugin
+category: development
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://diff.samedaydesk.com/mcp"
+      }
