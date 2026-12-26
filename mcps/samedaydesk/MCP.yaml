@@ -6,12 +6,10 @@ description: >-
   For example, ask the agent to extract the title, headings, and main text from
   https://example.com. After the caller approves a budget for the live quote,
   the tool returns a bounded JSON record with those fields and the observed
-  source URL. Connecting and listing tools require no account or API key. Each
-  metered call quotes its own amount, and that call proceeds only after the
-  user approves a budget for that quote.
+  source URL.
 author: epistemedeus
 url: https://github.com/epistemedeus/x402-url-extractor
-category: business
+category: web-automation
 prerequisites:
   - An MCP client with Streamable HTTP transport support
   - Connecting and listing tools require no account or API key
