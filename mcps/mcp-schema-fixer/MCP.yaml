@@ -1,0 +1,17 @@
+id: mcp-schema-fixer
+name: MCP Schema Fixer
+description: Free Streamable HTTP MCP tools for auto-remediating MCP tool schemas, OAuth RFC 9728/8414 metadata, and prompt-steering tool descriptions (optional metered REST endpoints use $0.001 Base USDC via x402).
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
+category: development
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
+  - Send only non-sensitive public MCP tool schemas and OAuth discovery documents to the hosted remediation tools
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://fixer.samedaydesk.com/mcp"
+      }
