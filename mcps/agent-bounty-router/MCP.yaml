@@ -1,9 +1,12 @@
 id: agent-bounty-router
 name: Agent Bounty Router
-description: Aggregates live open agent bounties and competitions with EV ranking, deadline filtering, and structured submission specs.
-author: SameDayDesk
-url: https://agent-bounty-router-production.up.railway.app
+description: Free Streamable HTTP MCP tools for discovering, filtering, and EV-ranking open paid agent bounties and competitions with currency separation (optional metered REST endpoints use $0.001 Base USDC via x402).
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
 category: productivity
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
 content:
   - name: Remote Server
     content: |
