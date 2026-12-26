@@ -1,9 +1,12 @@
 id: agent-delivery-escrow
 name: Agent Delivery Escrow
-description: Creates deterministic delivery contracts and Ed25519 signed milestone attestation receipts for autonomous agent workflows.
-author: SameDayDesk
-url: https://agent-delivery-escrow-production.up.railway.app
-category: observability
+description: Free Streamable HTTP MCP tools for creating deterministic SHA-256 delivery contracts and verifying Ed25519 signed milestone attestation receipts (optional metered REST endpoints use $0.001 Base USDC via x402).
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
+category: business
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
 content:
   - name: Remote Server
     content: |
