@@ -1,0 +1,29 @@
+id: skael
+name: Skael API
+description: Builds B2B lead lists through a hosted MCP server. Agents search Google Maps, company websites, job boards and German company registers and get contacts back with verified email addresses.
+author: Skael
+url: https://github.com/wazyee/skael-mcp
+category: business
+prerequisites:
+  - Skael API account
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.skael.de/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.skael.de/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SKAEL_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Skael API Key
+    key: SKAEL_API_KEY
+    placeholder: eak_your_api_key
+    optional: true
