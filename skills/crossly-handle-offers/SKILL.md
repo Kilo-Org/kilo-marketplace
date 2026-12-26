@@ -9,7 +9,7 @@ metadata:
     path: skills/crossly-handle-offers
     license_path: LICENSE
     ref: main
-    commit: 192e0f20cf21270ad7ee098992f16711b1a3266d
+    commit: 7b090f2b415fe159a1a74523b0076afddf7d6a2a
 ---
 
 # Handle offers

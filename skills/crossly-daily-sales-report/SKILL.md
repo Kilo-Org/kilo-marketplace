@@ -9,7 +9,7 @@ metadata:
     path: skills/crossly-daily-sales-report
     license_path: LICENSE
     ref: main
-    commit: 192e0f20cf21270ad7ee098992f16711b1a3266d
+    commit: 7b090f2b415fe159a1a74523b0076afddf7d6a2a
 ---
 
 # Daily sales report
@@ -25,7 +25,8 @@ The analytics tools take `days`: calendar days back, today included, up to 365. 
 
 - "Last 7 days", "last 30 days": 7, 30.
 - "This week", "this month", "this year": the days elapsed since the period started in the seller's time zone, today
-  included. On the 26th, "this month" is 26, not 30, so the report never counts days from the month before.
+  included. On the 26th, "this month" is 26, not 30, so the report never counts days from the month before. `days`
+  stops at 365: on the last day of a leap year, "this year" is 365 and the report says January 1 is left out.
 - A period that ended (last month, a past date range) cannot be asked for with `days` alone. Say so, and offer the
   closest rolling window, named as what it is ("the last 30 days").
 
@@ -43,8 +44,9 @@ Use the same `days` and `tz` in every analytics call below, and name the exact w
 - `list_delist_outcomes` filtered to failed: sales where the item is still live on another marketplace. These risk a
   double sale and go first in the report.
 - Open offers: `list_crossly_offers` with status pending (storefront offers), and `list_conversations` with the
-  needs_reply filter (marketplace threads waiting on the seller, including those with a pending offer). Count them
-  for the report. Do not answer any here.
+  needs_reply filter (marketplace threads waiting on the seller). Only the threads with `hasOffer` true and an
+  `offerStatus` that is still pending are open offers; the rest are messages and belong with the unread messages.
+  Count them for the report. Do not answer any here.
 
 ## 3. Present
 

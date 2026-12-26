@@ -9,7 +9,7 @@ metadata:
     path: skills/crossly-crosspost-listing
     license_path: LICENSE
     ref: main
-    commit: 192e0f20cf21270ad7ee098992f16711b1a3266d
+    commit: 7b090f2b415fe159a1a74523b0076afddf7d6a2a
 ---
 
 # Crosspost a listing
@@ -33,8 +33,10 @@ Show the title, price, quantity, number of photos and the marketplaces it is alr
 ## 2. Pick marketplaces that can take it
 
 1. Ask which marketplaces to add, or offer the connected ones (`get_connections_health`).
-2. Run `preflight_bulk_crosspost` for the listing(s) and the chosen marketplaces. Each row says whether the
-   account is active, needs a sign-in or is not connected, whether the item is ready, and what to fix.
+2. For existing listings, run `preflight_bulk_crosspost` with `listingIds` and the chosen `platforms`. Each row says
+   whether the account is active, needs a sign-in or is not connected, whether the item is ready, and what to fix.
+   The preflight takes listing ids only. An inventory item with no listing yet has nothing to preflight: check the
+   accounts with `get_connections_health` and the fields in step 3 instead.
 3. For anything not connected or signed out, point to **crossly-setup** instead of trying to publish.
 
 ## 3. Fill gaps
