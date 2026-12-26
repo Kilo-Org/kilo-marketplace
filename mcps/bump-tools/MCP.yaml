@@ -1,0 +1,28 @@
+id: bump-tools
+name: Bump Tools
+description: 36 audio mastering, LUFS metering, BPM/key, split sheet, royalty audit, DJ & guitar rig tools.
+author: Bump.fm
+url: https://github.com/BumpIntoPresent/bump-tools-mcp
+category: productivity
+prerequisites:
+  - Free Bump.fm Artist Account (OAuth 2.1 or free Bearer key from https://tools.bump.fm/mcp)
+content:
+  - name: Remote Streamable HTTP (OAuth 2.1)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tools.bump.fm/api/mcp"
+      }
+  - name: Remote Streamable HTTP (Bearer Token)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tools.bump.fm/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{BUMP_MCP_TOKEN}}"
+        }
+      }
+    parameters:
+      - name: Bump.fm Artist MCP Token
+        key: BUMP_MCP_TOKEN
+        placeholder: bump_mcp_v1_your_token_here
