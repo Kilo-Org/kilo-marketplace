@@ -1,0 +1,23 @@
+id: guest-posting-sites
+name: Guest Posting Sites
+description: >-
+  Search guest posting sites by niche, domain authority, traffic, price, and
+  link type, with details and order links for each site. Hosted remote MCP
+  server, no auth required.
+author: Yambroz
+url: https://guestposting-yambroz.pages.dev/
+category: search
+tags:
+  - guest-posting
+  - seo
+  - link-building
+  - marketing
+  - remote
+prerequisites: []
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://guest-posting-sites-mcp.ashfaqahmadakashm.workers.dev/mcp"
+      }
