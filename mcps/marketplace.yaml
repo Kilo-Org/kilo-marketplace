@@ -797,7 +797,9 @@ items:
         placeholder: your_browserbase_project_id
   - id: chroma-audio
     name: Chroma Audio Suite
-    description: Search 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 studio plugins, build mixing and mastering signal chains, compare $0/$5/$15 licensing tiers, and verify SHA-256 proofs. Public read-only server with zero authentication required.
+    description: Search 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 studio plugins, build mixing and mastering
+      signal chains, compare $0/$5/$15 licensing tiers, and verify SHA-256 proofs. Public read-only server with zero
+      authentication required.
     author: Chroma Audio (haidood)
     url: https://github.com/haidood/chroma-audio-mcp
     category: productivity
