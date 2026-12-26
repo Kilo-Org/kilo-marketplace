@@ -1,18 +1,21 @@
 id: samedaydesk
 name: SameDayDesk
 description: >-
-  Connects agents to SameDayDesk's hosted x402-data-gateway MCP server for
-  credential-free initialization and tool discovery across 22 tools covering web
-  extraction, enrichment, audits, and machine-payment research. Connecting and
-  listing tools requires no account or API key; individual paid tool calls are
-  gated by x402 payment offers that the caller must review and settle. This
-  entry does not include automatic installation, tool selection, authorization,
-  or payment.
+  Connect a Streamable HTTP MCP client to SameDayDesk to read a public web page
+  as Markdown, extract structured fields from a URL, or enrich a company domain.
+  For example, ask the agent to extract the title, headings, and main text from
+  https://example.com. After the caller approves a budget for the live quote,
+  the tool returns a bounded JSON record with those fields and the observed
+  source URL. Connecting and listing tools require no account or API key. Each
+  metered call quotes its own amount, and that call proceeds only after the
+  user approves a budget for that quote.
 author: epistemedeus
 url: https://github.com/epistemedeus/x402-url-extractor
 category: business
 prerequisites:
   - An MCP client with Streamable HTTP transport support
+  - Connecting and listing tools require no account or API key
+  - Metered tool calls need an x402 payment client and user approval of a budget for that live quote
 content:
   - name: Remote server
     content: |
