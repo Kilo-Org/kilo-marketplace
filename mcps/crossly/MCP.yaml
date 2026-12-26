@@ -6,12 +6,6 @@ url: https://github.com/crossly-dev/crossly-mcp
 category: business
 prerequisites:
   - Crossly account (free at https://crossly.net/register)
-skills:
-  - crossly-setup
-  - crossly-crosspost-listing
-  - crossly-daily-sales-report
-  - crossly-handle-offers
-  - crossly-stock-fix
 content:
   - name: Crossly hosted OAuth server
     prerequisites:

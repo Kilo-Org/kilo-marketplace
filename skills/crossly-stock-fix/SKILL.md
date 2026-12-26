@@ -7,8 +7,9 @@ metadata:
   source:
     repository: 'https://github.com/crossly-dev/crossly-skills'
     path: skills/crossly-stock-fix
+    license_path: LICENSE
     ref: main
-    commit: e2b900d1f56b15f02f2208fc555dddaa73c4401c
+    commit: 192e0f20cf21270ad7ee098992f16711b1a3266d
 ---
 
 # Inventory sync and stock fixes
@@ -32,8 +33,18 @@ item, relist, or dismiss. Recommend one and say why.
 
 ## 3. Held units still listed
 
-`list_inventory_hold_issues` finds items whose units are all held (for a program or an order) while a marketplace
-listing is still live, and similar ledger problems. Propose delisting or releasing the hold, as the seller prefers.
+`list_inventory_hold_issues` finds items whose units are all held for a program while a marketplace listing is still
+live (held_but_listed), and holds that ran past their expiry but still keep units off sale
+(expired_hold_unreleased, with the `holdIds`). `list_inventory_holds` with the inventory item id shows each hold:
+what it is for, how many units and until when. Propose one of these, as the seller prefers:
+
+- Take the listing down: `delist` with the listing id, and `platforms` to limit it to the marketplaces named in the
+  issue. Without `platforms` it delists everywhere.
+- Free the units: `release_inventory_hold` with the hold id. Only when the program no longer needs the stock (a
+  quote or booking that fell through, or an expired hold): releasing a live hold lets another buyer take promised
+  units.
+
+After an approved fix, run `list_inventory_hold_issues` again and confirm the issue is gone.
 
 ## 4. Correct the counts
 
@@ -52,8 +63,15 @@ If one marketplace should show fewer units (a cap or a safety buffer), or should
 
 ## 6. Source store out of sync
 
-If inventory comes from a source store (for example Shopify), `list_source_sync` shows its status and last run, and
-`sync_source_now` re-reads the whole catalogue and applies every change. Run it only when the seller asks.
+If inventory comes from a source store (for example Shopify), `list_source_sync` shows its settings, status, last
+run and last error.
+
+`sync_source_now` re-reads the store's whole catalogue and applies every new product, edit, stock change and removal
+in one background run. There is no preview and no per-item approval. For the fields the store owns (by default
+title, description, price, images and quantity) the store's values replace Crossly's, including stock corrections
+made in Crossly, and a product removed from the store is delisted according to the store's deletion setting. Before
+running it, tell the seller exactly that, name the store, and get a yes to the full-catalogue sync itself: a general
+"fix my stock" is not enough. Afterwards read `list_source_sync` again for the result or the error.
 
 ## Report
 
