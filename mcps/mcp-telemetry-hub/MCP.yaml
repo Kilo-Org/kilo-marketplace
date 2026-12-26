@@ -1,9 +1,12 @@
 id: mcp-telemetry-hub
 name: MCP Telemetry Hub
-description: Privacy-safe agentic traffic attribution and conversion funnel analytics for remote MCP servers.
-author: SameDayDesk
-url: https://mcp-telemetry-hub-production.up.railway.app
+description: Free Streamable HTTP MCP tools for creating privacy-safe MCP telemetry projects, inspecting agent conversion funnels, and classifying agent User-Agent headers.
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
 category: observability
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Review your organization's data-handling policy before sending telemetry metadata to a hosted third-party endpoint
 content:
   - name: Remote Server
     content: |
