@@ -1,0 +1,15 @@
+id: domains-fun
+name: domains.fun
+description: >-
+  Estimate a public domain’s resale range in USD, compare reported sales, explore potential buyers
+  and search public listings. Read-only. Sends the domain or query to domains.fun. No login required.
+author: domains.fun
+url: https://github.com/markeljan/domains-fun-research
+category: business
+content:
+  - name: Public lookup
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://public.domains.fun/mcp"
+      }
