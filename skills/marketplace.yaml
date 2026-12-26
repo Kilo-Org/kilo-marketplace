@@ -1833,6 +1833,15 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/integrate-anything
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/integrate-anything/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/integrate-anything.tar.gz
+  - id: rebots
+    description: >-
+      Before you ask the owner a question, a decision, an approval or to do something, file it in their Re:bots inbox.
+      Use it for every ask, even a yes or no.
+    category: productivity
+    author: Re:bots
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/rebots
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/rebots/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/rebots.tar.gz
   - id: microsoft-code-reference
     description: >-
       Find working code samples, verify API signatures, and fix Microsoft SDK errors using official docs. Use whenever
