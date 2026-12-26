@@ -1,0 +1,23 @@
+id: yambroz-free-tools
+name: Yambroz Free Tools
+description: >-
+  Search free online tools for text, images, PDFs, SEO, calculators, and
+  converters, with categories and direct links to each tool. Hosted remote
+  MCP server, no auth required.
+author: Yambroz
+url: https://yambroz.pages.dev/tools/
+category: search
+tags:
+  - free-tools
+  - utilities
+  - converters
+  - calculators
+  - remote
+prerequisites: []
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://yambroz-free-tools-mcp.ashfaqahmadakashm.workers.dev/mcp"
+      }
