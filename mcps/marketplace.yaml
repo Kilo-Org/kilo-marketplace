@@ -3201,6 +3201,21 @@ items:
               "Authorization": "Bearer {{NOVA_API_KEY}}"
             }
           }
+      - name: Nova All Features (OAuth)
+        content: |
+          {
+            "type": "streamable-http",
+            "url": "https://nova.civai.co/mcp/agents/nova"
+          }
+      - name: Nova All Features (API key)
+        content: |
+          {
+            "type": "streamable-http",
+            "url": "https://nova.civai.co/mcp/agents/nova",
+            "headers": {
+              "Authorization": "Bearer {{NOVA_API_KEY}}"
+            }
+          }
       - name: Nova Inbox Agent (OAuth)
         content: |
           {
