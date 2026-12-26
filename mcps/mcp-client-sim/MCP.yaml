@@ -1,0 +1,15 @@
+id: mcp-client-sim
+name: MCP Client Sim
+description: Free Streamable HTTP MCP tools that simulate Claude Connectors, ChatGPT Apps, Cursor, Cline, and Official MCP Registry validation against remote HTTPS MCP servers.
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-client-sim-plugin
+category: development
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp-client-sim-production.up.railway.app/mcp"
+      }
