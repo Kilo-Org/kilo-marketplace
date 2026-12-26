@@ -1,0 +1,16 @@
+id: agent-identity-checker
+name: Agent Identity Checker
+description: Free Streamable HTTP MCP tools for grading public HTTPS domains across A2A, MCP, x402, JWKS, GEO/llms.txt, and OAuth 2.1 RFC 9728 readiness (optional metered REST endpoints use $0.001 Base USDC via x402).
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
+category: development
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://identity.samedaydesk.com/mcp"
+      }
