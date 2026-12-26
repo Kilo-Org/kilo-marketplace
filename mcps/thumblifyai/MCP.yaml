@@ -1,0 +1,17 @@
+id: thumblifyai
+name: ThumblifyAI
+description: Create and edit YouTube thumbnails from prompts, sketches and reference images, or search for
+  thumbnail ideas by video topic.
+author: ThumblifyAI
+url: https://github.com/heyalizaid/thumblifyai-plugin
+category: productivity
+prerequisites:
+  - An active ThumblifyAI Creator, Influencer or Pro Studio subscription
+  - ThumblifyAI credits for image generation and editing
+content:
+  - name: Streamable HTTP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.thumblifyai.com/mcp"
+      }
