@@ -1,9 +1,11 @@
 id: mcp-load-bench
 name: MCP Load Bench
-description: Benchmarks remote MCP servers for p50/p95/p99 latency, SSE stability, and A-F performance grades.
-author: SameDayDesk
-url: https://mcp-load-bench-production.up.railway.app
+description: Free Streamable HTTP MCP tools for benchmarking remote MCP server latency, comparing two MCP endpoints, and checking CORS and response headers.
+author: epistemedeus
+url: https://github.com/epistemedeus/mcp-store-gate
 category: observability
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
 content:
   - name: Remote Server
     content: |
