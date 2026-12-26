@@ -1,0 +1,28 @@
+id: imzala-musavir
+name: imzala Mali Müşavir
+description: "Turkish tax and accounting reference archive: 18,000+ Revenue Administration (GİB) rulings (özelge), Danıştay tax case law, tax statutes, VAT and ledger reconciliation checks, and statutory tax tables."
+author: imzala.net
+url: https://github.com/asimokat/imzala-musavir-eklenti
+category: search
+prerequisites:
+  - imzala.net account (OAuth 2.1 or personal key from https://mcp.imzala.net/anahtar)
+content:
+  - name: Remote Streamable HTTP (OAuth 2.1)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.imzala.net/musavir/mcp"
+      }
+  - name: Remote Streamable HTTP (API Key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.imzala.net/musavir/mcp",
+        "headers": {
+          "Authorization": "Bearer {{IMZALA_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: imzala.net Personal Key
+        key: IMZALA_API_KEY
+        placeholder: your_imzala_api_key

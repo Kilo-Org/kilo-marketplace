@@ -1,0 +1,28 @@
+id: imzala
+name: imzala.net
+description: "Turkish case law and legislation archive (27 tools, updated daily): 11.7M+ Yargıtay, Danıştay, Constitutional Court, ECHR and board decisions, statute text, citation and verbatim quote verification, citation graphs, and Turkish deadline, interest and court-fee calculators."
+author: imzala.net
+url: https://github.com/asimokat/imzala-eklenti
+category: search
+prerequisites:
+  - imzala.net account (OAuth 2.1 or personal key from https://mcp.imzala.net/anahtar)
+content:
+  - name: Remote Streamable HTTP (OAuth 2.1)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.imzala.net/mcp"
+      }
+  - name: Remote Streamable HTTP (API Key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.imzala.net/mcp",
+        "headers": {
+          "Authorization": "Bearer {{IMZALA_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: imzala.net Personal Key
+        key: IMZALA_API_KEY
+        placeholder: your_imzala_api_key
