@@ -1,0 +1,18 @@
+id: supermacaw
+name: SuperMacaw
+description: >-
+  Review partner applications, trace referred sales and compare commissions with recorded payouts.
+  Brand owners approve proposed changes in SuperMacaw. No tool transfers money.
+author: SuperMacaw
+url: https://github.com/heyalizaid/supermacaw-plugin
+category: business
+prerequisites:
+  - SuperMacaw brand owner account and an MCP client with browser-based OAuth
+  - A live program with verified tracking and a paid plan for access beyond the identity check
+content:
+  - name: Streamable HTTP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.supermacaw.com/mcp"
+      }
