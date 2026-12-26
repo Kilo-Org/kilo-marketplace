@@ -3201,13 +3201,13 @@ items:
               "Authorization": "Bearer {{NOVA_API_KEY}}"
             }
           }
-      - name: Nova All Features (OAuth)
+      - name: Nova by CIVAI (OAuth)
         content: |
           {
             "type": "streamable-http",
             "url": "https://nova.civai.co/mcp/agents/nova"
           }
-      - name: Nova All Features (API key)
+      - name: Nova by CIVAI (API key)
         content: |
           {
             "type": "streamable-http",
