@@ -1,13 +1,16 @@
 id: agent-receipt-oracle
 name: Agent Receipt Oracle
-description: Signed proof of what an agent tool or API delivered. Returns Ed25519 signed VERIFIED, MISMATCH, or INCOMPLETE receipts with SHA-256 hashes and a semantic diff. Tools include verify_delivery_receipt, verify_signature, and get_oracle_pubkey.
-author: SameDayDesk
+description: Free Streamable HTTP MCP tools for verifying tool and API deliveries with Ed25519 signed VERIFIED, MISMATCH, or INCOMPLETE receipts and SHA-256 semantic diffs (optional metered REST endpoints use $0.001 Base USDC via x402).
+author: epistemedeus
 url: https://github.com/epistemedeus/agent-receipt-oracle-plugin
 category: observability
+prerequisites:
+  - MCP client supporting Streamable HTTP transport (unpaid discovery and MCP tool calls on /mcp require no API key or wallet)
+  - Optional metered REST routes require an x402-capable client, a funded Base USDC wallet, and explicit user confirmation before spending (price ceiling $0.001 Base USDC per paid REST call)
 content:
   - name: Remote Server
     content: |
       {
         "type": "streamable-http",
-        "url": "https://agent-receipt-oracle-production.up.railway.app/mcp"
+        "url": "https://receipt.samedaydesk.com/mcp"
       }
