@@ -1,0 +1,16 @@
+id: elemusic-create
+name: eleMusic Create
+description: Plan original soundtracks, compose editable multitrack MIDI and check the status of private music projects. Paid actions use Studio Credits after you approve a quote.
+author: eleMusic Inc.
+url: https://github.com/eleMusicLabs/elemusic-studio-mcp
+category: productivity
+prerequisites:
+  - An eleMusic Create account
+  - An MCP client with browser OAuth and S256 PKCE support
+content:
+  - name: Hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://create.elemusiclabs.com/mcp"
+      }
