@@ -1368,8 +1368,10 @@ items:
         placeholder: your_elastic_api_key
   - id: elemusic-create
     name: eleMusic Create
-    description: Plan original soundtracks, compose editable multitrack MIDI and check the status of private music projects.
-      Paid actions use Studio Credits after you approve a quote.
+    description: Create original songs with vocals or write instrumentals. Plan albums of 2 to 16 tracks. Arrange your own
+      sheet music from a supported PDF or make instrumental covers from verified U.S. public-domain editions. Compose
+      editable multitrack MIDI and export the parts as synced WAV stems. Check progress in your private Library. Paid
+      actions use Studio Credits after you approve a quote.
     author: eleMusic Inc.
     url: https://github.com/eleMusicLabs/elemusic-studio-mcp
     category: productivity
