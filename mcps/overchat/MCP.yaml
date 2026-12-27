@@ -1,0 +1,15 @@
+id: overchat
+name: Overchat
+description: "Generates and edits images and videos with 60 AI models, including GPT Image 2.6, Nano Banana 3, Seedance 2.6 and Kling 4.0, through Overchat's hosted OAuth server."
+author: Overchat
+url: https://overchat.ai/mcp
+category: productivity
+prerequisites:
+  - "Overchat account (the free plan works; images and videos use Overchat credits)"
+content:
+  - name: Overchat (hosted OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.overchat.ai/mcp"
+      }
