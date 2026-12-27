@@ -1,0 +1,16 @@
+id: minionarts
+name: MinionArts
+description: Plan storyboards, manage creative projects, and run image and video workflows in MinionArts through a hosted MCP server with OAuth sign-in.
+author: MinionArts
+url: https://github.com/gourav-minionarts/minionarts-mcp
+category: productivity
+prerequisites:
+  - MinionArts account
+  - Paid credits for image, video and audio generation
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.minionarts.com/mcp"
+      }
