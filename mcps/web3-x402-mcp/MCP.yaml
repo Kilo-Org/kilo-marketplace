@@ -1,0 +1,13 @@
+id: web3-x402-mcp
+name: MCP Endpoint Intelligence Suite (x402)
+description: 15 Web3, Polymarket, sports, e-commerce, and research tools via Remote MCP and Base Mainnet USDC (x402), plus a free Web3 link verifier.
+author: lourdeshurst984-source
+url: https://github.com/lourdeshurst984-source/web3-x402-mcp
+category: finance
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcpendpoint.tech/mcp"
+      }
