@@ -691,19 +691,18 @@ items:
   - id: bitpont
     name: Bitpont
     description: Inspect Bitpont market data and Earn tools before integrating them into a dashboard. Check the observation
-      time of a perpetual market snapshot to flag stale data. Public discovery needs no wallet or API key. The full
-      catalog also includes tools that can change state. Require approval for every call.
+      time of a perpetual market snapshot to flag stale data. The read-only endpoint works without a wallet or API key.
     author: Bitpont
     url: https://github.com/bitpont/mcp-server
     category: business
     tags:
       - business
     content:
-      - name: Remote Server
+      - name: Read-only server (Streamable HTTP)
         content: |
           {
             "type": "streamable-http",
-            "url": "https://www.bitpont.com/api/v1/mcp?catalog=full"
+            "url": "https://www.bitpont.com/api/v1/mcp/readonly"
           }
   - id: brave-search
     name: Brave Search
