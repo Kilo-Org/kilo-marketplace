@@ -1,0 +1,16 @@
+id: bitpont
+name: Bitpont
+description: >-
+  Inspect Bitpont market data and Earn tools before integrating them into a dashboard.
+  Check the observation time of a perpetual market snapshot to flag stale data.
+  The read-only endpoint works without a wallet or API key.
+author: Bitpont
+url: https://github.com/bitpont/mcp-server
+category: business
+content:
+  - name: Read-only server (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.bitpont.com/api/v1/mcp/readonly"
+      }
