@@ -1,0 +1,16 @@
+id: a1lane
+name: A1 Lane
+description: Schedule, publish, and verify social posts and video across 12 platforms, plus 5 community connectors, with post-publish delivery receipts and workspace approval controls.
+author: A1 Lane
+url: https://docs.a1lane.ai/mcp/overview
+category: productivity
+prerequisites:
+  - An OAuth-capable MCP client (OAuth 2.1 with PKCE)
+  - An A1 Lane account with at least one connected social account
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://a1lane.ai/mcp/v1"
+      }
