@@ -1,0 +1,23 @@
+id: launchqa
+name: LaunchQA
+description: Connect to the hosted LaunchQA MCP server to read confirmed website QA findings, get approved fix tasks, and record fixes. Available in LaunchQA early-access beta workspaces.
+author: Davon Wilson
+url: https://github.com/davonwil3/launchqa-mcp
+category: development
+prerequisites:
+  - LaunchQA early-access beta workspace
+  - LaunchQA MCP token created by a workspace owner or admin
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://launchqa.io/api/v1/mcp",
+        "headers": {
+          "Authorization": "Bearer {{LAUNCHQA_MCP_TOKEN}}"
+        }
+      }
+parameters:
+  - name: LaunchQA MCP token
+    key: LAUNCHQA_MCP_TOKEN
+    placeholder: lqmcp_YOUR_TOKEN
