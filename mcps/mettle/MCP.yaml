@@ -1,0 +1,27 @@
+id: mettle
+name: METTLE Reverse CAPTCHA
+description: Run timed screening challenges, check session progress and review results and signed badges.
+author: Creed Space
+url: https://github.com/Creed-Space/METTLE
+category: development
+prerequisites:
+  - Network access to mettle.sh for screening requests, answers and results
+  - Quick screenings need no key. Authenticated suites require a METTLE API key.
+content:
+  - name: UVX
+    prerequisites:
+      - Python 3.10 or newer, uv and access to PyPI
+    content: |
+      {
+        "command": "uvx",
+        "args": ["--with", "mettle-verifier[mcp]==0.5.14", "mettle-verifier@0.5.14"]
+      }
+  - name: Python/Pip
+    prerequisites:
+      - Python 3.10 or newer
+      - "Run pip install 'mettle-verifier[mcp]==0.5.14' and put mettle-mcp on PATH"
+    content: |
+      {
+        "command": "mettle-mcp",
+        "args": []
+      }
