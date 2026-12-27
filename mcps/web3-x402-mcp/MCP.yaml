@@ -1,9 +1,11 @@
 id: web3-x402-mcp
 name: MCP Endpoint Intelligence Suite (x402)
-description: 15 Web3, Polymarket, sports, e-commerce, and research tools via Remote MCP and Base Mainnet USDC (x402), plus a free Web3 link verifier.
+description: 14 pay-per-call Web3, Polymarket, sports, e-commerce, and research tools via Remote MCP (Base Mainnet USDC via x402), plus a free Web3 link verifier (15 tools total).
 author: lourdeshurst984-source
 url: https://github.com/lourdeshurst984-source/web3-x402-mcp
 category: business
+prerequisites:
+  - An x402-compatible MCP client and a funded Base Mainnet wallet with USDC for pay-per-call tools ($0.005–$0.020 USDC per call; verify_links is free).
 content:
   - name: Remote
     content: |
