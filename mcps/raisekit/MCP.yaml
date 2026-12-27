@@ -1,0 +1,16 @@
+id: raisekit
+name: "RaiseKit: Find Investors"
+description: Fundraising CRM for founders raising investment. Find and match investors, keep the fundraising pipeline current, prep investor meetings, and draft follow-ups the founder approves.
+author: RaiseKit
+url: https://github.com/pareen/raisekit-claude-plugin
+category: business
+prerequisites:
+  - A RaiseKit account (https://raisekit.co)
+  - MCP client with OAuth support
+content:
+  - name: Remote (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://raisekit.co/api/mcp"
+      }
