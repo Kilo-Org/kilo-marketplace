@@ -6,7 +6,7 @@ url: https://github.com/Creed-Space/METTLE
 category: development
 prerequisites:
   - Network access to mettle.sh for screening requests, answers and results
-  - Quick screenings need no key. Authenticated suites require a METTLE API key.
+  - Leave the optional key blank for quick screenings. Only supply a key for authenticated suites using secure secret storage.
 content:
   - name: UVX
     prerequisites:
@@ -14,7 +14,10 @@ content:
     content: |
       {
         "command": "uvx",
-        "args": ["--with", "mettle-verifier[mcp]==0.5.14", "mettle-verifier@0.5.14"]
+        "args": ["--with", "mettle-verifier[mcp]==0.5.14", "mettle-verifier@0.5.14"],
+        "env": {
+          "METTLE_API_KEY": "{{METTLE_API_KEY}}"
+        }
       }
   - name: Python/Pip
     prerequisites:
@@ -23,5 +26,13 @@ content:
     content: |
       {
         "command": "mettle-mcp",
-        "args": []
+        "args": [],
+        "env": {
+          "METTLE_API_KEY": "{{METTLE_API_KEY}}"
+        }
       }
+parameters:
+  - name: METTLE API Key
+    key: METTLE_API_KEY
+    placeholder: Leave blank for quick screenings
+    optional: true
