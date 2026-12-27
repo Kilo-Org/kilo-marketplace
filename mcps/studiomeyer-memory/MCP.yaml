@@ -12,5 +12,5 @@ content:
     content: |
       {
         "type": "streamable-http",
-        "url": "https://memory.studiomeyer.io/mcp"
+        "url": "https://memory.studiomeyer.io/mcp-base"
       }
