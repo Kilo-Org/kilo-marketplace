@@ -6,6 +6,7 @@ url: https://github.com/pareen/raisekit-claude-plugin
 category: business
 prerequisites:
   - A RaiseKit account (https://raisekit.co)
+  - MCP client with OAuth support
 content:
   - name: Remote (Streamable HTTP)
     content: |
