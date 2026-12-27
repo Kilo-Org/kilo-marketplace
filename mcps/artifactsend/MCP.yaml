@@ -1,0 +1,16 @@
+id: artifactsend
+name: ArtifactSend
+description: Shares a file, report, spec, prototype or HTML page as one link, lets the author choose who can open it, and reports who read it, how far they read and what they asked or commented. Hosted OAuth server; free.
+author: ArtifactSend
+url: https://github.com/LLM-preneur/artifactsend-skills
+category: productivity
+prerequisites:
+  - ArtifactSend account (free; sign in with Google or an email code)
+  - MCP client with OAuth support
+content:
+  - name: ArtifactSend hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://artifactsend.com/mcp"
+      }
