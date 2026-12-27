@@ -1,0 +1,32 @@
+id: sparkray
+name: SparkRay MCP
+description: Official hosted SparkRay MCP server for browsing 195+ multimodal AI models (image, video, audio, and LLM), estimating exact USD quotes for free, and running spend-guarded generation tasks after explicit approval.
+author: SparkRay
+url: https://github.com/sparkray-ai/sparkray-mcp
+category: development
+prerequisites:
+  - SparkRay account
+content:
+  - name: Remote OAuth
+    prerequisites:
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sparkray.ai/mcp"
+      }
+  - name: Remote API Key
+    prerequisites:
+      - SparkRay API key (sk-sr-...)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sparkray.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SPARKRAY_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: SparkRay API Key
+        key: SPARKRAY_API_KEY
+        placeholder: sk-sr-your-api-key
