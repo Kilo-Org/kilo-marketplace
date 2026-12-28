@@ -1,0 +1,26 @@
+id: neuramance-verify
+name: Neuramance Verify
+description: Keyless US federal compliance receipt MCP (OFAC SDN & BIS CSL sanctions, HHS OIG LEIE & CMS NPI, SEC EDGAR XBRL, openFDA, eCFR) plus offline Idris 2 Wasm64 GAAP proofs.
+author: Neuramance, LLC
+url: https://github.com/NeuramanceHQ/neuramance-verify-cli
+category: data
+prerequisites:
+  - No account or API key required for keyless free compliance checks and offline Wasm64 proofs.
+  - Optional NEURAMANCE_API_KEY from https://verify.neuramance.com/#pricing for unlimited batch audits ($19 30-day instant pass or Pro/Team plans).
+content:
+  - name: Hosted Streamable HTTP (Keyless)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://verify.neuramance.com/mcp"
+      }
+  - name: Local CLI stdio (Offline Wasm64 + Live Oracles)
+    content: |
+      {
+        "command": "npx",
+        "args": [
+          "-y",
+          "github:NeuramanceHQ/neuramance-verify-cli",
+          "mcp"
+        ]
+      }
