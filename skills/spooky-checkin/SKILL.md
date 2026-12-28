@@ -1,9 +1,10 @@
 ---
 name: spooky-checkin
 description: >-
-  Make every scheduled job watched, so a missed or failed run raises an alert.
-  Adds one check-in line to jobs that run off Vercel. Use when adding a cron
-  job, a GitHub Actions schedule, or any recurring task.
+  Watch scheduled jobs with Spooky Particles, so a missed or failed run raises
+  an alert. Adds one check-in line to jobs that run off Vercel. Use when the
+  person asks to monitor a cron job or a GitHub Actions schedule, or to be
+  alerted when one is missed, or when the project already uses Spooky Particles.
 metadata:
   category: observability
   author: banana-intelligence-dot-ai
@@ -24,7 +25,7 @@ Spooky reads Vercel cron jobs and their run history on its own, with no code cha
 ## Requirements and network calls
 
 - `SPOOKY_API_KEY`: a Spooky Particles key, set in the environment by the person. Never ask for it in chat, print it or write it to a file. Listing jobs needs a read key. Creating a job needs a write key. If it is not set, stop and tell the person to make one on the Agents page at https://spookyparticles.com/app/agents.
-- Every call goes to `spookyparticles.com` over HTTPS. There are no other hosts and nothing is installed except the optional `spooky-checkin` npm package.
+- Every Spooky API call goes to `spookyparticles.com` over HTTPS. The Vercel cron route below can also use one of two other hosts: the npm registry, to install the optional `spooky-checkin` package, or github.com, to copy its single source file instead. Nothing else is installed.
   - `GET https://spookyparticles.com/api/v1/checkins` (or the MCP tool `list_jobs`) reads the job list. It writes nothing.
   - `POST https://spookyparticles.com/api/v1/checkins` creates one check-in job. This writes to the person's Spooky account.
   - The job's ping link (`https://spookyparticles.com/api/ping/<token>`) is called by the person's job itself, on each run. A call to it records a run, and a failure ending can alert the owner. Never call it while testing.
@@ -46,13 +47,19 @@ For each schedule off Vercel that is not watched:
 1. After the person confirms, create a check-in job. This needs a Spooky key with the write scope:
 
    ```bash
-   printf 'Authorization: Bearer %s\n' "$SPOOKY_API_KEY" | curl -fsS -X POST https://spookyparticles.com/api/v1/checkins \
-     -H @- -H "Content-Type: application/json" \
-     -d '{"name":"<job name>","periodMinutes":<minutes between runs>,"project":"<vercel project>"}'
+   jq -Rn '[inputs] | {name: .[0], periodMinutes: (.[1] | tonumber), project: .[2]}' <<'VALUES' |
+   <job name>
+   <minutes between runs>
+   <vercel project>
+   VALUES
+   { body=$(cat); printf 'Authorization: Bearer %s\n' "$SPOOKY_API_KEY" | curl -fsS -X POST https://spookyparticles.com/api/v1/checkins \
+     -H @- -H "Content-Type: application/json" -d "$body"; }
    ```
 
+   Put the three values on their own lines, as they are. The quoted `'VALUES'` keeps the shell from reading them, so an apostrophe or a `$` is safe, and `jq` writes the JSON. Run it with no spaces before the lines.
+
    The answer has `job.pingUrl` and a ready `curl` line.
-2. Treat the ping link like a password: anyone with it can say the job ran. Do not put it in code. Give it to the person and ask them to store it as a secret named `SPOOKY_PING_URL` where the job runs (for GitHub Actions: repo Settings, Secrets and variables, Actions). Do not print it in logs or in the pull request.
+2. Treat the ping link like a password: anyone with it can say the job ran. Do not put it in code. Show it once to the person who asked for the job, and ask them to store it as a secret named `SPOOKY_PING_URL` where the job runs (for GitHub Actions: repo Settings, Secrets and variables, Actions). Do not print it in logs or in the pull request.
 3. On a new branch, add one line as the last step of the job, so it runs only when the job succeeds:
 
    ```bash
@@ -86,6 +93,7 @@ Use the `spooky-checkin` package on npm, one file with no dependencies. Guide: h
 
 ## Rules
 
-- Never print, copy or commit the ping link or any secret.
+- Show the ping link once, to the person who asked for the job. Never write it to a file, commit, pull request, workflow or log, and do not repeat it in later messages.
+- Never print, copy or commit any other secret.
 - Pull requests only. Never merge.
 - Never delete a job, a schedule or a workflow.
