@@ -1,0 +1,30 @@
+id: roomier
+name: Roomier
+description: Rent a Mac mini M6 for Xcode builds, iOS Simulator, and real Safari (US$15/day, US$59/week, US$139/month), run tests on cloud Linux, and prove browser fixes in Chromium, Firefox, and WebKit.
+author: Roomier
+url: https://github.com/Meridian-15/roomier
+category: development
+prerequisites:
+  - No account needed to check live Mac stock via the keyless remote endpoint
+  - Free Roomier account (OAuth) for the full remote server, or Node.js for local NPX
+content:
+  - name: Remote (Check Mac stock, no account)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://available.roomier.dev/mcp"
+      }
+  - name: Remote (OAuth, all 13 cloud and Mac tools)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://roomier.dev/mcp"
+      }
+  - name: NPX (Local stdio, includes localhost and compare_speed)
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "roomier", "mcp"]
+      }
