@@ -1,0 +1,16 @@
+id: clink
+name: Clink
+description: The Agentic Commerce Layer that lets AI agents act, buy, and pay. Discover products from supported merchants, check out, and track orders within explicit user spending rules and purchase authorization.
+author: Clink
+url: https://github.com/clinkbillcom/agent-pay-plugin
+category: business
+prerequisites:
+  - Clink account (sign in with OAuth 2.1 when connecting; no API key required)
+  - OAuth-capable MCP client
+content:
+  - name: Official hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.clink.ai/mcp"
+      }
