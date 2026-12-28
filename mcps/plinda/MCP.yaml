@@ -1,0 +1,29 @@
+id: plinda
+name: Plinda
+description: Checks whether ChatGPT, Claude, Gemini, Perplexity and other AI assistants recommend a brand, who they name instead, which sites AI cites, wrong claims about a brand, and whether AI crawlers may read a website.
+author: Plinda
+url: https://github.com/plindacom/plinda-mcp
+category: business
+prerequisites:
+  - Plinda account (free plan available, no card)
+content:
+  - name: Hosted remote server (OAuth sign-in)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.plinda.com/mcp"
+      }
+  - name: Hosted remote server (personal token)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.plinda.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{PLINDA_PERSONAL_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Plinda Personal Token
+    key: PLINDA_PERSONAL_TOKEN
+    placeholder: your_plinda_personal_token
+    optional: true
