@@ -1,0 +1,16 @@
+id: apimaster
+name: APIMaster MCP
+description: List available image and video models, generate media after price confirmation, and look up existing generation jobs.
+author: APIMaster
+url: https://github.com/apimaster-ai/apimaster-mcp
+category: development
+prerequisites:
+  - APIMaster account
+  - MCP client with OAuth support
+content:
+  - name: APIMaster hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://apimaster.ai/mcp"
+      }
