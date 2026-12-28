@@ -1,0 +1,23 @@
+id: contentos
+name: ContentOS
+description: Review LinkedIn and X performance, check publishing calendars, save drafts and schedule posts in a ContentOS workspace.
+author: ContentOS
+url: https://github.com/Ada-The-AI-Secretary-For-Phones/contentos-mcp
+category: productivity
+prerequisites:
+  - ContentOS workspace and a scoped API key. Start with read access for analytics and calendar queries.
+  - A connected social account for publishing.
+content:
+  - name: Hosted ContentOS
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://trycos.ai/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{CONTENTOS_API_KEY}}"
+        }
+      }
+parameters:
+  - name: ContentOS API key
+    key: CONTENTOS_API_KEY
+    placeholder: your_scoped_contentos_api_key
