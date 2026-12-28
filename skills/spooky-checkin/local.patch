@@ -1,0 +1,48 @@
+diff -rN -U0 --ignore-trailing-space a/spooky-checkin/SKILL.md b/spooky-checkin/SKILL.md
+--- a/spooky-checkin/SKILL.md	2000-01-01 00:00:00.000000000 +0000
++++ b/spooky-checkin/SKILL.md	2000-01-01 00:00:00.000000000 +0000
+@@ -4,3 +4,4 @@
+-  Make every scheduled job watched, so a missed or failed run raises an alert.
+-  Adds one check-in line to jobs that run off Vercel. Use when adding a cron
+-  job, a GitHub Actions schedule, or any recurring task.
++  Watch scheduled jobs with Spooky Particles, so a missed or failed run raises
++  an alert. Adds one check-in line to jobs that run off Vercel. Use when the
++  person asks to monitor a cron job or a GitHub Actions schedule, or to be
++  alerted when one is missed, or when the project already uses Spooky Particles.
+@@ -23,0 +25,9 @@
++## Requirements and network calls
++
++- `SPOOKY_API_KEY`: a Spooky Particles key, set in the environment by the person. Never ask for it in chat, print it or write it to a file. Listing jobs needs a read key. Creating a job needs a write key. If it is not set, stop and tell the person to make one on the Agents page at https://spookyparticles.com/app/agents.
++- Every Spooky API call goes to `spookyparticles.com` over HTTPS. The Vercel cron route below can also use one of two other hosts: the npm registry, to install the optional `spooky-checkin` package, or github.com, to copy its single source file instead. Nothing else is installed.
++  - `GET https://spookyparticles.com/api/v1/checkins` (or the MCP tool `list_jobs`) reads the job list. It writes nothing.
++  - `POST https://spookyparticles.com/api/v1/checkins` creates one check-in job. This writes to the person's Spooky account.
++  - The job's ping link (`https://spookyparticles.com/api/ping/<token>`) is called by the person's job itself, on each run. A call to it records a run, and a failure ending can alert the owner. Never call it while testing.
++- Ask the person to confirm before each `POST`: the job name, the period and the project it will watch.
++
+@@ -37 +47 @@
+-1. Create a check-in job. This needs a Spooky key with the write scope:
++1. After the person confirms, create a check-in job. This needs a Spooky key with the write scope:
+@@ -40,3 +50,7 @@
+-   printf 'Authorization: Bearer %s\n' "$SPOOKY_API_KEY" | curl -fsS -X POST https://spookyparticles.com/api/v1/checkins \
+-     -H @- -H "Content-Type: application/json" \
+-     -d '{"name":"<job name>","periodMinutes":<minutes between runs>,"project":"<vercel project>"}'
++   jq -Rn '[inputs] | {name: .[0], periodMinutes: (.[1] | tonumber), project: .[2]}' <<'VALUES' |
++   <job name>
++   <minutes between runs>
++   <vercel project>
++   VALUES
++   { body=$(cat); printf 'Authorization: Bearer %s\n' "$SPOOKY_API_KEY" | curl -fsS -X POST https://spookyparticles.com/api/v1/checkins \
++     -H @- -H "Content-Type: application/json" -d "$body"; }
+@@ -44,0 +59,2 @@
++   Put the three values on their own lines, as they are. The quoted `'VALUES'` keeps the shell from reading them, so an apostrophe or a `$` is safe, and `jq` writes the JSON. Run it with no spaces before the lines.
++
+@@ -46 +62 @@
+-2. Treat the ping link like a password: anyone with it can say the job ran. Do not put it in code. Give it to the person and ask them to store it as a secret named `SPOOKY_PING_URL` where the job runs (for GitHub Actions: repo Settings, Secrets and variables, Actions). Do not print it in logs or in the pull request.
++2. Treat the ping link like a password: anyone with it can say the job ran. Do not put it in code. Show it once to the person who asked for the job, and ask them to store it as a secret named `SPOOKY_PING_URL` where the job runs (for GitHub Actions: repo Settings, Secrets and variables, Actions). Do not print it in logs or in the pull request.
+@@ -61 +77 @@
+-2. Add the package: `npm i spooky-checkin`. If the project avoids new dependencies, copy `packages/checkin/src/index.ts` into it instead, for example as `lib/spooky-checkin.ts`.
++2. Add the package: `npm i spooky-checkin`. If the project avoids new dependencies, copy the single file `packages/checkin/src/index.ts` from https://github.com/banana-intelligence-dot-ai/spookyparticles into it instead, for example as `lib/spooky-checkin.ts`.
+@@ -80 +96,2 @@
+-- Never print, copy or commit the ping link or any secret.
++- Show the ping link once, to the person who asked for the job. Never write it to a file, commit, pull request, workflow or log, and do not repeat it in later messages.
++- Never print, copy or commit any other secret.
