@@ -1,0 +1,20 @@
+id: nyria
+name: Nyria
+description: Hosted MCP server (Streamable HTTP, one token per strategy) that lets an agent preview and send trade alerts; a bot places each order in your own broker or exchange account, or on a free paper account.
+author: Nyria
+url: https://github.com/Nyria-LLC/nyria-mcp
+category: business
+prerequisites:
+  - Nyria account (free on paper)
+  - MCP token from a strategy's Integration tab
+content:
+  - name: Nyria hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.nyria.io/mcp",
+        "headers": { "Authorization": "Bearer ${NYRIA_MCP_TOKEN}" }
+      }
+    parameters:
+      - name: NYRIA_MCP_TOKEN
+        key: NYRIA_MCP_TOKEN
