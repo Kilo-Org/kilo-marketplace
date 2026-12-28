@@ -1,0 +1,31 @@
+id: gsc-wizard
+name: GSC Wizard
+description: Official hosted MCP server of GSC Wizard for SEO analysis of your own Google Search Console, GA4, Bing
+  Webmaster Tools and Merchant Center data, with rankings, content decay, cannibalization, anomalies and full SEO
+  reports computed server-side.
+author: GSC Wizard
+url: https://github.com/jbobbink/seo-gsc-wizard
+category: data
+prerequisites:
+  - GSC Wizard account (7-day free trial) with a Google Search Console property
+content:
+  - name: Remote (OAuth sign-in)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.gscwizard.com/mcp"
+      }
+  - name: Remote (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.gscwizard.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{GSC_WIZARD_API_KEY}}"
+        }
+      }
+parameters:
+  - name: GSC Wizard API Key
+    key: GSC_WIZARD_API_KEY
+    placeholder: gscw_live_your_api_key
+    optional: true
