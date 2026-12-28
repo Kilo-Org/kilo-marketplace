@@ -1,0 +1,16 @@
+id: filingpulse
+name: FilingPulse
+description: Live any-US-ticker SEC EDGAR 8-K/10-Q/10-K filings, FINRA Reg SHO short volume, and Brier-calibrated macro catalyst signals over Streamable HTTP MCP.
+author: Neuramance, LLC
+url: https://filingpulse.neuramance.com
+category: business
+prerequisites:
+  - No account or API key required for keyless live preview queries.
+  - Optional Bearer token from https://filingpulse.neuramance.com/#pricing ($19 30-day instant pass or Pro/Desk plans) for full streaming quotas.
+content:
+  - name: Hosted Streamable HTTP (Keyless)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://filingpulse.neuramance.com/mcp"
+      }
