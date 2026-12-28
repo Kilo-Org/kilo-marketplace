@@ -1,6 +1,6 @@
 id: accesstag
 name: AccessTag
-description: Deterministic ISO 14289-1 (PDF/UA-1) and DOJ ADA Title II WCAG 2.2 AA PDF accessibility auditor powered by a formal Idris 2 Wasm64 verifier over Streamable HTTP MCP.
+description: Deterministic ISO 14289-1 (PDF/UA-1) and WCAG 2.1 AA / WCAG 2.2 AA (exceeding the DOJ ADA Title II 28 CFR 35.200 baseline) PDF accessibility auditor powered by a formal Idris 2 Wasm64 verifier over Streamable HTTP MCP.
 author: Neuramance, LLC
 url: https://accesstag.neuramance.com
 category: development
@@ -25,8 +25,8 @@ content:
           "Authorization": "Bearer {{ACCESSTAG_API_KEY}}"
         }
       }
-parameters:
-  - name: AccessTag API Key
-    key: ACCESSTAG_API_KEY
-    placeholder: at_your_api_key_optional_for_free_tier
-    optional: true
+    parameters:
+      - name: AccessTag API Key
+        key: ACCESSTAG_API_KEY
+        placeholder: at_your_api_key
+        optional: false
