@@ -1,0 +1,15 @@
+id: browserlol
+name: Browser.lol
+description: Cloud browser with a live view. The agent opens pages, fills in forms and inspects requests while the user watches and takes over.
+author: BrowserProject
+url: https://github.com/BrowserProject/browserlol-mcp
+category: web-automation
+prerequisites:
+  - A Browser.lol account. With a free account, start a session yourself and keep it open; with Plus or Premium the agent starts sessions.
+content:
+  - name: Remote (sign-in in the browser)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.browser.lol/mcp"
+      }
