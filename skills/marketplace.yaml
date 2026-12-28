@@ -1835,8 +1835,8 @@ items:
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/integrate-anything.tar.gz
   - id: rebots
     description: >-
-      Before you ask the owner a question, a decision, an approval or to do something, file it in their Re:bots inbox.
-      Use it for every ask, even a yes or no.
+      Load before you ask the user anything, even a yes or no. Before you ask the owner a question, a decision, an
+      approval or to do something, file it in the Re:bots inbox they connected you to.
     category: productivity
     author: Re:bots
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/rebots
