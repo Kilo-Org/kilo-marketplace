@@ -1,0 +1,32 @@
+id: accesstag
+name: AccessTag
+description: Deterministic ISO 14289-1 (PDF/UA-1) and WCAG 2.1 AA / WCAG 2.2 AA (exceeding the DOJ ADA Title II 28 CFR 35.200 baseline) PDF accessibility auditor powered by a formal Idris 2 Wasm64 verifier over Streamable HTTP MCP.
+author: Neuramance, LLC
+url: https://accesstag.neuramance.com
+category: development
+prerequisites:
+  - No account or API key required for keyless accessibility audits and PDF/UA structure-mask grading.
+  - Optional Bearer API key from https://accesstag.neuramance.com/#pricing ($19 30-day instant pass or Pro/Team plans) for unlimited CI/CD and batch PDF audits.
+content:
+  - name: Hosted Streamable HTTP (Keyless Free)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://accesstag.neuramance.com/mcp"
+      }
+  - name: Hosted Streamable HTTP (With API Key)
+    prerequisites:
+      - AccessTag API key from https://accesstag.neuramance.com/#pricing
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://accesstag.neuramance.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{ACCESSTAG_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: AccessTag API Key
+        key: ACCESSTAG_API_KEY
+        placeholder: at_your_api_key
+        optional: false
