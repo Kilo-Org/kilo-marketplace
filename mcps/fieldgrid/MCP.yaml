@@ -2,8 +2,8 @@ id: fieldgrid
 name: FieldGrid
 description: Query 18 read-only structured web data tools across Apple App Store & Google Play reviews, Shopify stores & apps, Chrome Web Store, Greenhouse/Lever/Ashby ATS jobs, Y Combinator, Hacker News, and Bluesky — key-free (50 calls/day).
 author: FieldGrid
-url: https://fieldgrid-mcp.pages.dev
-category: data
+url: https://github.com/fieldgridapi/fieldgrid-mcp
+category: search
 content:
   - name: Remote MCP (Streamable HTTP)
     content: |
