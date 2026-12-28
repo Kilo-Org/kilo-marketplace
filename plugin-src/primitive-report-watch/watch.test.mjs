@@ -42,6 +42,14 @@ test("one saved report, no model, no network", async t => {
   assert.equal(requests.length, 1)
   assert.match(await execute(), /verify the bytes/)
   assert.doesNotMatch(await readFile(path, "utf8"), /PRIVATE|run_|art_|sample|fixture/)
+  // A failed replacement must retire the old success even if the lookup also failed.
+  await writeFile(join(watch.directory, "status.tmp"), "incomplete")
+  result = null
+  await assert.rejects(watch.refresh(), { code: "EEXIST" })
+  assert.match(await execute(), /refresh/)
+  result = run
+  assert.equal(await watch.refresh(), true)
+  assert.match(await execute(), /verify the bytes/)
   now += 60_000
   assert.match(await execute(), /stale/)
   await watch.refresh()

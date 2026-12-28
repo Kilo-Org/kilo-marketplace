@@ -28,6 +28,15 @@ export async function watchReport(jobs: Jobs, { id, job, versionId }: Approved) 
   let pending: Promise<boolean> | undefined
   const controller = new AbortController()
 
+  async function discardSnapshot() {
+    // A staging error must not leave the previous success visible to Kilo.
+    try {
+      await rm(current, { force: true })
+    } finally {
+      await rm(next, { force: true })
+    }
+  }
+
   async function update() {
     const observedAt = Date.now()
     let status = "unavailable"
@@ -46,8 +55,7 @@ export async function watchReport(jobs: Jobs, { id, job, versionId }: Approved) 
       await writeFile(next, JSON.stringify({ observedAt, status, expiresAt }), { flag: "wx", mode: 0o600 })
       await rename(next, current)
     } catch (error) {
-      // A partial write or failed rename must not block the next exclusive create.
-      await rm(next, { force: true })
+      await discardSnapshot()
       throw error
     }
     return status !== "unavailable"
@@ -58,8 +66,7 @@ export async function watchReport(jobs: Jobs, { id, job, versionId }: Approved) 
     try {
       await pending
     } finally {
-      await rm(next, { force: true })
-      await rm(current, { force: true })
+      await discardSnapshot()
       await rmdir(directory)
     }
   }
