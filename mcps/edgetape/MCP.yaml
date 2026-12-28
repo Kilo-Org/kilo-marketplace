@@ -1,0 +1,32 @@
+id: edgetape
+name: EdgeTape
+description: Read-only Polymarket CLOB orderbook depth, Kalshi Liquidity Incentive Program (LIP) reward pools, and SEC/FINRA structural equity catalyst telemetry over Streamable HTTP MCP.
+author: Neuramance, LLC
+url: https://edgetape.neuramance.com
+category: data
+prerequisites:
+  - No account or API key required for keyless top-5 live previews.
+  - Optional Bearer API key from https://edgetape.neuramance.com/#pricing ($19 30-day instant pass or Pro/Desk plans) for full 40-row feeds.
+content:
+  - name: Hosted Streamable HTTP (Keyless Free)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://edgetape.neuramance.com/mcp"
+      }
+  - name: Hosted Streamable HTTP (With API Key)
+    prerequisites:
+      - EdgeTape API key from https://edgetape.neuramance.com/#pricing
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://edgetape.neuramance.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{EDGETAPE_API_KEY}}"
+        }
+      }
+parameters:
+  - name: EdgeTape API Key
+    key: EDGETAPE_API_KEY
+    placeholder: et_your_api_key_optional_for_free_tier
+    optional: true
