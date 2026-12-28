@@ -1,0 +1,13 @@
+id: hln-apparel
+name: HLN Apparel
+description: Search past custom samples, compare fabrics, check garment minimums per style and color, and review tech packs. Sending an inquiry requires a preview and buyer confirmation.
+author: HLN Apparel
+url: https://www.hlnapparel.com/mcp
+category: business
+content:
+  - name: HLN Apparel hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.hlnapparel.com/api/mcp"
+      }
