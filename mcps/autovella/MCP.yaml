@@ -1,0 +1,23 @@
+id: autovella
+name: Autovella
+description: Looks up and updates projects, tasks, CRM records, timesheets, expenses and invoices in an Autovella account, within the token owner's role and permissions.
+author: Autovella
+url: https://github.com/yashaswigarg-tech/autovella-mcp-registry
+category: productivity
+prerequisites:
+  - Autovella account
+  - Personal access token from your Autovella Profile, MCP card (read-only or read and write)
+content:
+  - name: Remote (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.autovella.cloud/mcp",
+        "headers": {
+          "Authorization": "Bearer {{AUTOVELLA_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Autovella Personal Access Token
+    key: AUTOVELLA_TOKEN
+    placeholder: pat_your_token
