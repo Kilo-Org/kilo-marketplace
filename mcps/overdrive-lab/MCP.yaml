@@ -1,0 +1,17 @@
+id: overdrive-lab
+name: Overdrive Lab Agent
+description: >-
+  Draft social posts in your brand’s voice, schedule posts you’ve approved for connected accounts, and check published results from a compatible AI client.
+author: shifteddevlabs
+url: https://github.com/shifteddevlabs/overdrive-lab-agents
+category: productivity
+prerequisites:
+  - Overdrive Lab account with an Agent trial or subscription
+  - OAuth sign-in to an Overdrive Lab brand workspace
+content:
+  - name: Hosted Overdrive Lab server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.overdrivelab.com/mcp"
+      }
