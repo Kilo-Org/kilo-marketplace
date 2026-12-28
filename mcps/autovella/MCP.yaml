@@ -2,7 +2,7 @@ id: autovella
 name: Autovella
 description: Looks up and updates projects, tasks, CRM records, timesheets, expenses and invoices in an Autovella account, within the token owner's role and permissions.
 author: Autovella
-url: https://github.com/yashaswigarg-tech/autovella-mcp-registry
+url: https://autovella.com/knowledge-base/connecting-claude-chatgpt-grok-and-gemini-to-autovella
 category: productivity
 prerequisites:
   - Autovella account
