@@ -4106,10 +4106,12 @@ items:
     description: Search jobs and internships read on employers' own career sites, read full offers with the apply link, and
       find the recruiter contact with a free account.
     author: Screeningpass
-    url: https://www.screeningpass.ai/mcp
+    url: https://www.screeningpass.ai/documentation/#agents
     category: search
     tags:
       - search
+    prerequisites:
+      - Free Screeningpass account and an MCP client with OAuth support, only to find recruiter contacts
     content:
       - name: Screeningpass hosted remote server
         content: |
