@@ -1,0 +1,17 @@
+id: brain-memory
+name: Brain Memory
+description: Long-term memory shared between Kilo and the user's other AI tools. Recalls past decisions, preferences and
+  lessons, stores new ones, sets reminders, and lets the user pin, review or forget what is stored. Hosted server with
+  OAuth sign-in.
+author: Omelas
+url: https://github.com/omelas-tech/brain
+category: data
+prerequisites:
+  - Brain Memory account (free up to 20 MB, https://brainmemory.ai)
+content:
+  - name: Hosted Remote (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.brainmemory.ai/mcp"
+      }
