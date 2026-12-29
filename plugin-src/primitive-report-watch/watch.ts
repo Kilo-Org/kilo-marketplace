@@ -55,7 +55,11 @@ export async function watchReport(jobs: Jobs, { id, job, versionId }: Approved) 
       await writeFile(next, JSON.stringify({ observedAt, status, expiresAt }), { flag: "wx", mode: 0o600 })
       await rename(next, current)
     } catch (error) {
-      await discardSnapshot()
+      try {
+        await discardSnapshot()
+      } catch (cleanupError) {
+        throw new AggregateError([error, cleanupError], "Could not update or clear report status", { cause: error })
+      }
       throw error
     }
     return status !== "unavailable"

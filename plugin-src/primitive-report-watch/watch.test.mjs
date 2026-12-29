@@ -118,7 +118,13 @@ test("a failed rename leaves the next refresh usable", async t => {
   const current = join(watch.directory, "status.json")
   await mkdir(current)
   try {
-    await assert.rejects(watch.refresh())
+    await assert.rejects(watch.refresh(), error => {
+      assert.ok(error instanceof AggregateError)
+      assert.equal(error.cause, error.errors[0])
+      assert.equal(error.cause.syscall, "rename")
+      assert.equal(error.errors[1].path, current)
+      return true
+    })
     await assert.rejects(readFile(join(watch.directory, "status.tmp")), { code: "ENOENT" })
   } finally {
     await rmdir(current)
