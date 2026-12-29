@@ -1,0 +1,16 @@
+id: seencat
+name: SeenCat
+description: "See where AI search recommends or cites your website. Read saved answers and sources from SeenCat."
+author: T4S Labs
+url: https://github.com/t4s-labs/seencat-skills
+category: search
+prerequisites:
+  - SeenCat account with MCP access
+  - MCP client with OAuth support
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.seencat.com/api/mcp"
+      }
