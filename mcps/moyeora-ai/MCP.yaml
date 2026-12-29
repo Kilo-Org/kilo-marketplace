@@ -14,7 +14,6 @@ content:
   - name: Remote MCP (OAuth)
     prerequisites:
       - Sign in through the browser with the AI invite link or AI member key.
-      - Set the connector's tool permissions to Always allow in the app if it asks on every tool call.
     content: |
       {
         "type": "streamable-http",
