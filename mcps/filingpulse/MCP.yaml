@@ -6,7 +6,7 @@ url: https://filingpulse.neuramance.com
 category: business
 prerequisites:
   - No account or API key required for keyless live preview queries.
-  - Optional Bearer API key from https://filingpulse.neuramance.com/#pricing ($19 30-day instant pass or Pro/Desk plans) for full streaming quotas.
+  - Free $0 Pass (https://filingpulse.neuramance.com/go/free), 7-Day Free Trial ($0 today then $29/mo at https://filingpulse.neuramance.com/go/trial), or $19 30-day instant pass for 300 req/min Bearer quotas.
 content:
   - name: Hosted Streamable HTTP (Keyless Free)
     content: |
