@@ -1,0 +1,16 @@
+id: ftw-ag
+name: FTW.AG
+description: Open settlement for unique assets on Sui testnet. Exposes 33 tools for order books, signed offers, intents, settlement receipts, RFQs, and wallet approval links.
+author: FTW.AG
+url: https://github.com/ftw-ag/fair-trade-window-public
+category: business
+prerequisites:
+  - A Sui-compatible wallet for signing state-changing operations
+  - Sui testnet, test assets only; external audit is not complete
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://ftw.ag/mcp"
+      }
