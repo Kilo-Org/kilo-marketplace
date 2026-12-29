@@ -1,0 +1,32 @@
+id: insidertape
+name: InsiderTape
+description: Read-only SEC EDGAR Form 4 executive insider buying clusters, Schedule 13D/13G whale stakes, and Form 144 planned sales over Streamable HTTP MCP.
+author: Neuramance, LLC
+url: https://insidertape.neuramance.com
+category: business
+prerequisites:
+  - No account or API key required for keyless live SEC Form 4 and Schedule 13D/13G previews.
+  - Optional Bearer API key via 7-day free trial (https://insidertape.neuramance.com/go/trial) or $19 instant pass (https://insidertape.neuramance.com/#pricing) for full limits.
+content:
+  - name: Hosted Streamable HTTP (Keyless Free)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://insidertape.neuramance.com/mcp"
+      }
+  - name: Hosted Streamable HTTP (With API Key)
+    prerequisites:
+      - InsiderTape API key from https://insidertape.neuramance.com/go/trial (7-day free trial) or https://insidertape.neuramance.com/#pricing
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://insidertape.neuramance.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{INSIDERTAPE_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: InsiderTape API Key
+        key: INSIDERTAPE_API_KEY
+        placeholder: it_your_api_key
+        optional: false
