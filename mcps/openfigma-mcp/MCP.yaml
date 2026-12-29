@@ -1,0 +1,21 @@
+id: openfigma-mcp
+name: OpenFigma
+description: Reads and edits the Figma files you have open in the Figma desktop app. Builds code from a design, draws whole
+  screens, and changes texts, styles, variables and components, through a Figma plugin. Works on Figma's free plan, without
+  an API key.
+author: mishafyi
+url: https://github.com/mishafyi/OpenFigma-MCP
+category: development
+prerequisites:
+  - Figma desktop app
+  - The OpenFigma plugin, saved with "npx -y @mishafyi/openfigma-mcp plugin" and imported once in Figma under Plugins >
+    Development > Import plugin from manifest
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@mishafyi/openfigma-mcp"]
+      }

@@ -1,0 +1,16 @@
+id: apple-docs-2-0-mcp
+name: Apple Docs 2.0
+description: Apple's developer documentation, Human Interface Guidelines, App Review Guidelines, App Store Connect Help, sample
+  code and 1,700 WWDC sessions with transcripts and code, so the agent looks an Apple API up before it writes it. No API key.
+author: mishafyi
+url: https://github.com/mishafyi/Apple-Docs-2.0-MCP
+category: search
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 22.22, 24.15 or 26
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "apple-docs-2.0-mcp"]
+      }
