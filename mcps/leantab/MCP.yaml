@@ -1,0 +1,21 @@
+id: leantab
+name: LeanTab
+description: Lets an AI agent read and use the pages open in your own Chrome, with the logins you already have, as
+  compact text instead of screenshots. Covers every frame, including cross-origin iframes, and returns only what
+  changed after each action.
+author: AlexanderEstrella
+url: https://github.com/AlexanderEstrella/leantab
+category: web-automation
+prerequisites:
+  - Chrome 116 or newer
+  - LeanTab extension from the Chrome Web Store (https://chromewebstore.google.com/detail/leantab/mcmogfmabkcikchocpcbdglfbhdimjce)
+  - Pair the extension with the server once by running `npx leantab-mcp pair` and pasting the code into the extension popup
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 18+
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "leantab-mcp"]
+      }
