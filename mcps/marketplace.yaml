@@ -1935,11 +1935,11 @@ items:
         key: GITLAB_API_URL
         placeholder: https://gitlab.com/api/v4
   - id: glimpse-google-trends
-    name: Google Trends MCP Server by Glimpse
+    name: Glimpse
     description: Access live Google Trends data and estimated absolute search volumes to compare keywords, analyze
       seasonality, and track changes in search demand over time.
     author: Glimpse
-    url: https://meetglimpse.com/google-trends-mcp-server/
+    url: https://github.com/meetglimpse/google-trends-mcp-server
     category: data
     tags:
       - data
