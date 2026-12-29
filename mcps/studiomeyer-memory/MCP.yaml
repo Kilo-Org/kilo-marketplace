@@ -1,6 +1,6 @@
 id: studiomeyer-memory
 name: StudioMeyer Memory
-description: Persistent AI memory with a knowledge graph, semantic search, session continuity, and multi-agent workflows.
+description: A brain for your AI. Connects your projects, people and decisions and catches contradictions across ChatGPT, Claude and more.
 author: StudioMeyer
 url: https://github.com/studiomeyer-io/studiomeyer-memory
 category: data
