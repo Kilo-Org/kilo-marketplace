@@ -1,0 +1,16 @@
+id: opendesign-mcp
+name: OpenDesign
+description: One search over 181,000 ready-made UI components from shadcn registries, 21st.dev and UIverse, and 12,000 Swift
+  packages, each with how to install it, so the agent installs a component instead of writing it. No API key.
+author: mishafyi
+url: https://github.com/mishafyi/OpenDesign-MCP
+category: development
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 22.18 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@mishafyi/opendesign-mcp"]
+      }
