@@ -1,0 +1,9 @@
+{
+  "name": "primitive-report-watch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": { "./server": "./server.js" },
+  "devDependencies": { "@primitivesystemsdev/sdk": "0.2.0" }
+}

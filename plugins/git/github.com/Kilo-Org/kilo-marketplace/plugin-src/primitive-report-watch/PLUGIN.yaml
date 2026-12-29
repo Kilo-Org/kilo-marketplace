@@ -1,0 +1,7 @@
+id: git/github.com/Kilo-Org/kilo-marketplace/plugin-src/primitive-report-watch
+name: Primitive Report Watch
+description: Check whether an existing Primitive report is still running, needs a fresh status check, or has a file to verify. Reads an application-provided local snapshot without credentials or network access.
+category: development
+author: Primitive Systems
+url: https://github.com/Kilo-Org/kilo-marketplace/tree/main/plugin-src/primitive-report-watch
+content: git:github.com/Kilo-Org/kilo-marketplace#plugin-src/primitive-report-watch
