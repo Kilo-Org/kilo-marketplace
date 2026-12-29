@@ -1,0 +1,17 @@
+id: claap
+name: Claap
+description: Work with your Claap meeting and sales data. Search and read meeting recordings, transcripts, deals, companies, contacts and emails, and prepare meetings or follow-ups. Write tools can update deals and contacts, manage folders, views and automations, share recordings and invite users.
+author: Claap
+url: https://github.com/claap-app/claap-plugin
+category: business
+prerequisites:
+  - Claap account, as a Member or Admin of a workspace, on a plan that includes the MCP
+  - MCP client with OAuth support
+  - "Setup guide (OAuth or API key): https://docs.claap.io/mcp/setup"
+content:
+  - name: Claap hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.claap.io/mcp"
+      }
