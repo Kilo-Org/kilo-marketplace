@@ -1,0 +1,22 @@
+{
+  "name": "spira-asset-generator",
+  "version": "1.0.0",
+  "description": "Asset Generator on Spira through the spira CLI: Makes one image or video with a model the user picks from the Asset Generator.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-asset-generator",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "generate",
+    "generate"
+  ]
+}

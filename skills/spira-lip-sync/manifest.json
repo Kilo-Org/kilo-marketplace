@@ -1,0 +1,22 @@
+{
+  "name": "spira-lip-sync",
+  "version": "1.0.0",
+  "description": "Lip Sync on Spira through the spira CLI: Makes a photo of a person speak a script or lip-sync to a recording.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-lip-sync",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "generate",
+    "lip-sync"
+  ]
+}

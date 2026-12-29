@@ -1,0 +1,22 @@
+{
+  "name": "spira-pov-video",
+  "version": "1.0.0",
+  "description": "POV Video on Spira through the spira CLI: A 30-second first-person video generated from one topic, with an on-screen opening line.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-pov-video",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "pov-video"
+  ]
+}

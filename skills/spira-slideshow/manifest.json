@@ -1,0 +1,22 @@
+{
+  "name": "spira-slideshow",
+  "version": "1.0.0",
+  "description": "Slideshow on Spira through the spira CLI: A deck of social slides — a hook slide plus content slides — written and rendered as images from one brief.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-slideshow",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "slideshow"
+  ]
+}

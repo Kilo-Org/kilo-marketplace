@@ -1,0 +1,22 @@
+{
+  "name": "spira-ai-clips",
+  "version": "1.0.0",
+  "description": "AI Clips on Spira through the spira CLI: cut a long talking video into short clips, with the user choosing the subjects half-way.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-ai-clips",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools ai-clips",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "CLI 0.0.44 or later (older versions drop flow-step input)"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "ai-clips"
+  ]
+}

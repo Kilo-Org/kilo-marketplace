@@ -1,0 +1,22 @@
+{
+  "name": "spira-restyle-video",
+  "version": "1.0.0",
+  "description": "Restyle Video on Spira through the spira CLI: The same video redrawn in a chosen visual look, keeping its motion and timing.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-restyle-video",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "restyle-video"
+  ]
+}

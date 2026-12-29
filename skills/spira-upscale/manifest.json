@@ -1,0 +1,22 @@
+{
+  "name": "spira-upscale",
+  "version": "1.0.0",
+  "description": "Image Upscale on Spira through the spira CLI: Upscales an image 2× or 4× with SeedVR2, adding real detail at the higher resolution.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-upscale",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "generate",
+    "upscale"
+  ]
+}

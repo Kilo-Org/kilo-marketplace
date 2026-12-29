@@ -1,0 +1,22 @@
+{
+  "name": "spira-text-to-video",
+  "version": "1.0.0",
+  "description": "Prompt to Video on Spira through the spira CLI: Turns a written prompt into a video clip.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-text-to-video",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "generate",
+    "text-to-video"
+  ]
+}

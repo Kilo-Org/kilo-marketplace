@@ -1,0 +1,22 @@
+{
+  "name": "spira-url-to-video",
+  "version": "1.0.0",
+  "description": "URL to Video on Spira through the spira CLI: a product ad video from a product page link, with a presenter or as a voice-over over product stills.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-url-to-video",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools url-to-video",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "url-to-video"
+  ]
+}

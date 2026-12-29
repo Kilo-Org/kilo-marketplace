@@ -1,0 +1,22 @@
+{
+  "name": "spira-video-cloner",
+  "version": "1.0.0",
+  "description": "Re-skit on Spira through the spira CLI: recreate a short reference video with the user’s own presenter and product, or swap the product, person or background in it.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-video-cloner",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools reskit",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "CLI 0.0.44 or later (older versions drop flow-step input)"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "reskit"
+  ]
+}

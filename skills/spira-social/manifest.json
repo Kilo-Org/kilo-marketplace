@@ -1,0 +1,17 @@
+{
+  "name": "spira-social",
+  "version": "1.0.0",
+  "description": "Draft, publish and manage posts on the user's connected social accounts with the spira CLI; the procedure is served by `spira skill read spira-social publish`.",
+  "entry": "SKILL.md",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help skill read",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira social submissions update/delete/metrics` and `spira skill read`"
+      }
+    ]
+  },
+  "tags": ["social", "publishing", "tiktok", "twitter", "linkedin", "spira"]
+}
