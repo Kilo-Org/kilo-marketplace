@@ -8,16 +8,26 @@ prerequisites:
   - No account needed for domain checks; the monitoring tools need a DNS Doctor account
 content:
   - name: Remote
+    description: Domain checks work without signing in. The monitoring tools ask you to sign in to your DNS Doctor account in the browser (OAuth).
     content: |
       {
         "type": "streamable-http",
         "url": "https://dnsdoctor.dev/mcp"
       }
   - name: NPX
+    description: Domain checks work without a token. The monitoring tools need an API token, created on dnsdoctor.dev under Settings > API tokens.
     prerequisites:
       - Node.js
     content: |
       {
         "command": "npx",
-        "args": ["-y", "@dnsdoctor/mcp"]
+        "args": ["-y", "@dnsdoctor/mcp"],
+        "env": {
+          "DNSDOCTOR_API_TOKEN": "{{DNSDOCTOR_API_TOKEN}}"
+        }
       }
+parameters:
+  - name: DNS Doctor API token
+    key: DNSDOCTOR_API_TOKEN
+    placeholder: dnsd_your_token
+    optional: true
