@@ -1,0 +1,26 @@
+id: socialfetch
+name: Social Fetch
+description: Reads public social media data, including profiles, posts, comments, search results and video transcripts from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and other platforms.
+author: Social Fetch
+url: https://www.socialfetch.dev/docs/integrations/mcp
+category: web-automation
+prerequisites:
+  - Social Fetch account (100 free credits, no card needed)
+content:
+  - name: Remote MCP (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.socialfetch.dev/mcp"
+      }
+  - name: Remote MCP (API key)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.socialfetch.dev/mcp",
+        "headers": { "x-api-key": "{{SOCIALFETCH_API_KEY}}" }
+      }
+    parameters:
+      - name: Social Fetch API Key
+        key: SOCIALFETCH_API_KEY
+        placeholder: sfk_your_key
