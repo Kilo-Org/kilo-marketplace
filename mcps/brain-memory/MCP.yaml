@@ -1,15 +1,13 @@
 id: brain-memory
 name: Brain Memory
-description: Persistent, neuroscience-inspired memory for AI agents. Connects to the user's hosted Brain Cloud brain to
-  recall relevant memories with spreading activation and context matching, store new memories (memorize), pin
-  always-present facts, and check brain health (status) — one memory shared across Kilo, Claude Code, and other
-  coding agents.
+description: Long-term memory shared between Kilo and the user's other AI tools. Recalls past decisions, preferences and
+  lessons, stores new ones, sets reminders, and lets the user pin, review or forget what is stored. Hosted server with
+  OAuth sign-in.
 author: Omelas
 url: https://github.com/omelas-tech/brain
 category: data
 prerequisites:
-  - Brain Cloud account (https://brainmemory.ai)
-  - MCP client with OAuth support (for the OAuth option)
+  - Brain Memory account (free up to 20 MB, https://brainmemory.ai)
 content:
   - name: Hosted Remote (OAuth)
     content: |
@@ -17,16 +15,3 @@ content:
         "type": "streamable-http",
         "url": "https://mcp.brainmemory.ai/mcp"
       }
-  - name: Hosted Remote (API token)
-    content: |
-      {
-        "type": "streamable-http",
-        "url": "https://mcp.brainmemory.ai/mcp",
-        "headers": {
-          "Authorization": "Bearer {{BRAIN_CLOUD_TOKEN}}"
-        }
-      }
-    parameters:
-      - name: Brain Cloud Token
-        key: BRAIN_CLOUD_TOKEN
-        placeholder: your_brain_cloud_token
