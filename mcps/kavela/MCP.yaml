@@ -1,0 +1,16 @@
+id: kavela
+name: Kavela
+description: "Build and host live web apps from your AI: auth, database, agents, schedules, payments, WhatsApp."
+author: Kavela
+url: https://github.com/KavelaAI/kavela-mcp
+category: development
+prerequisites:
+  - Kavela account
+  - MCP client with OAuth support
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.kavela.ai/mcp"
+      }
