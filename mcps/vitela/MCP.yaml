@@ -1,0 +1,11 @@
+id: vitela
+name: Vitela
+description: Annual accounts of more than 25,000 companies in about 120 countries, from official filings - income statement, balance sheet, cash flow, ratios, rankings and comparisons, in euros. Free, read-only, no account or API key.
+author: Vitela
+url: https://github.com/alfonsoguv/vitela-mcp
+category: business
+content: |
+  {
+    "type": "streamable-http",
+    "url": "https://vitela.ai/mcp"
+  }
