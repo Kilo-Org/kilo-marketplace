@@ -1,0 +1,16 @@
+id: spira
+name: Spira
+description: "Create social videos, images and voice-overs with AI, and publish them to connected social accounts. Sign in with your Spira account over OAuth; tools cover AI video, image and voice generation, social publishing, trend research and credits."
+author: Spira
+url: https://spira.ai/mcp
+category: productivity
+prerequisites:
+  - Spira account (free at https://spira.ai)
+  - MCP client with OAuth support
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://spira.ai/api/mcp"
+      }
