@@ -1,0 +1,14 @@
+id: fluxchain-mcp
+name: FluxChain MCP
+description: >-
+  Compare freight routes, estimate transport emissions and landed costs, and check Incoterms. Public examples need no account. Some operations require a separate access grant.
+author: Fluxward GmbH
+url: https://github.com/fluxwardconsulting/fluxchain-mcp
+category: business
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://fluxchain.fluxward.com/mcp"
+      }
