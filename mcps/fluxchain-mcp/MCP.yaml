@@ -5,6 +5,9 @@ description: >-
 author: Fluxward GmbH
 url: https://github.com/fluxwardconsulting/fluxchain-mcp
 category: business
+prerequisites:
+  - "Use a client that supports Streamable HTTP. No sign-in is needed for the public examples. Setup: https://fluxchain.fluxward.com/en/#install"
+  - "This entry connects to the public service. For restricted operations, select Request access at https://fluxchain.fluxward.com/en/#pricing and arrange access with Fluxward before using those operations."
 content:
   - name: Remote
     content: |
