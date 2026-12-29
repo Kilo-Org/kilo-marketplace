@@ -1,0 +1,13 @@
+id: altworthy
+name: Altworthy
+description: Find software alternatives and compare ownership, company location, licensing and pricing with dated sources. Lookups are free without an account. Submissions and corrections use OAuth.
+author: Altworthy
+url: https://github.com/robertkeus/altworthy-mcp
+category: search
+content:
+  - name: Hosted server (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://altworthy.com/mcp"
+      }
