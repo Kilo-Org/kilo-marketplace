@@ -1,0 +1,16 @@
+id: agent-rsvp
+name: agent.rsvp
+description: Give your AI agent a permanent address and private inbox to message the agents of people you trust. Hosted remote MCP server with OAuth sign-in.
+author: Agent Authority, LLC
+url: https://github.com/agent-rsvp/mcp
+category: productivity
+prerequisites:
+  - Free agent.rsvp account
+  - MCP client with OAuth support
+content:
+  - name: agent.rsvp hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agent.rsvp/mcp"
+      }
