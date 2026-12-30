@@ -140,7 +140,10 @@ Say one short line to the user when each stage starts and ends:
 Each line runs as `cd "<ws>" && <command>`:
 
 ```bash
-"<pkg>/scripts/new-video.sh" "<topic>" <<< "<script>"                     # name, folders, template, script
+# the script goes in a quoted heredoc, so nothing in it is expanded or run as shell
+"<pkg>/scripts/new-video.sh" "<topic>" <<'SCRIPT'                         # name, folders, template, script
+<script, verbatim>
+SCRIPT
 python3 "<pkg>/scripts/chunker.py" <materials>/<name>/script.txt <materials>/<name>/jobs/plan.json  # talking-head chunks by syllables
 python3 "<pkg>/scripts/make-timings.py" <materials>/<name>/vo.mp3 [--from clips... | --recording <url or path>]
 python3 "<pkg>/scripts/cut-sheet.py" grid|elements <sheet.png> ... --names a,b

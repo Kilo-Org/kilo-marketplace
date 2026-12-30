@@ -7,7 +7,7 @@
 # sharing this root at the same time each get their own. Run it from the root.
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
-slug="$(printf '%s' "${1:?usage: scripts/new-video.sh <topic> <<< script}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
+slug="$(printf '%s' "${1:?usage: scripts/new-video.sh <topic> <<'SCRIPT'}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
 last=$(ls editable/materials 2>/dev/null | sed -nE 's/^([0-9]{2})-.*/\1/p' | sort -n | tail -1)
 n=$((10#${last:-0} + 1))
 while :; do

@@ -161,16 +161,18 @@ function checkRender() {
 }
 
 // renders/ holds only the current render: the previous one goes to renders/deletable,
-// stamped with its own modification time.
+// stamped with its own modification time. An output outside renders/ is kept beside
+// itself under the same stamp, never deleted.
 function archivePrevious() {
   if (!fs.existsSync(out)) return;
-  if (!inRoot) return fs.rmSync(out);
   const d = fs.statSync(out).mtime, p = n => String(n).padStart(2, '0');
-  const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
-  const folder = path.join(path.dirname(out), 'deletable');
+  const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${d.getHours()}${p(d.getMinutes())}`;
+  const folder = inRoot ? path.join(path.dirname(out), 'deletable') : path.dirname(out);
+  const stem = inRoot ? ed.name : path.basename(out, path.extname(out));
+  const ext = path.extname(out) || '.mp4';
   fs.mkdirSync(folder, { recursive: true });
-  let target = path.join(folder, `${ed.name}_${stamp}.mp4`);
-  for (let n = 2; fs.existsSync(target); n++) target = path.join(folder, `${ed.name}_${stamp}_${n}.mp4`);
+  let target = path.join(folder, `${stem}_${stamp}${ext}`);
+  for (let n = 2; fs.existsSync(target); n++) target = path.join(folder, `${stem}_${stamp}_${n}${ext}`);
   fs.renameSync(out, target);
   console.log(`previous render moved to ${path.relative(process.cwd(), target)}`);
 }
