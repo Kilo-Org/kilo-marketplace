@@ -1,6 +1,6 @@
 id: tickwire-metatrader-mcp
 name: Tickwire MetaTrader MCP
-description: Remote MCP server for hosted MetaTrader 4 and 5 terminals on Tickwire: account state, open positions, quotes, candles, history, and audited idempotent order placement over streamable HTTP.
+description: "Remote MCP server for hosted MetaTrader 4 and 5 terminals on Tickwire: account state, open positions, quotes, candles, history, and audited idempotent order placement over streamable HTTP."
 author: Tickwire Labs
 url: https://tickwire.io/metatrader-mcp-server/
 category: data
