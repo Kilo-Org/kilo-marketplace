@@ -1,0 +1,13 @@
+id: freeboxtemplate
+name: FreeBoxTemplate
+description: Find FEFCO and ECMA box templates, check size limits, and get flat sheet sizes with a link to the dieline editor.
+author: Moncius LLC
+url: https://github.com/Freud-Lab/freeboxtemplate-plugin
+category: business
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://freeboxtemplate.com/mcp"
+      }
