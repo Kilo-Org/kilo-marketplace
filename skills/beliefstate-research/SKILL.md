@@ -16,8 +16,8 @@ metadata:
   source:
     repository: 'https://github.com/Antcolombo/beliefstate-agent-integrations'
     path: skills/beliefstate-research
-    ref: 1.2.6
-    commit: 7c3c83f7aea01013188ac4fd78d7aa5e6c6ebfab
+    ref: 1.2.7
+    commit: 97b113780c3230dcff31959f4759bd353d1a614c
 ---
 
 # BeliefState
@@ -43,6 +43,14 @@ These are examples. Wait for the user’s actual question and permission before 
 - “Use one credit to find analyst research on NVIDIA. Cite the author, date, risks and any stated price target.”
 - “Use one credit to find a stock tied to AI spending. Who’s bullish, what could go wrong, and where’s the source?”
 - “What does this ETF hold, and where is its exposure concentrated? Cite the holdings date.”
+
+## If the tools are missing
+
+The skill alone cannot connect an account. Help the user enable BeliefState
+at https://beliefstate.ai/mcp using the [connection guide](https://docs.beliefstate.ai/guides/mcp-server).
+Use browser sign-in or the client’s secure key settings. Never ask for keys
+in chat. Verify access with free `get_account_status` before resuming the
+original question. If access still fails, explain the missing step and stop.
 
 ## Choose the right source
 
@@ -79,6 +87,31 @@ or leaves gaps, use the flag with the ticker on `search_news` when available.
 Use `check_counterevidence` only on those two tools when listed.
 Verify the opposing case with primary sources.
 Cite dates, sources and coverage gaps. Preserve historical cutoffs.
+
+## After a free snapshot
+
+Answer the question first. Only after a successful free `get_company_snapshot`
+for one stock, check `research_coverage.direct_next_call.offer`. Require
+`research_coverage.direct` to be `released`, no conflicting coverage flags
+and an available `get_brief` for the same ticker and exchange with
+`cost.research_requests` equal to 1.
+
+Show the server’s offer once, verbatim, only if it matches this wording for
+the returned ticker (include the exchange prefix when supplied).
+
+“Want me to check for a cited investor view on {ticker} and any risks they flagged? This uses one research credit.”
+
+Skip the offer if it is missing, during setup or connection tests, for
+batches, comparisons or free-only requests, after a decline or coverage miss,
+or if research is already approved. Never repeat the offer in this chat.
+Never claim that a recent view exists before checking.
+
+Wait for explicit approval of that one credit. Then call `get_brief` once
+with `research_coverage.direct_next_call.arguments` unchanged. Cite the
+author, date, source and risks where available. Stop even on an empty
+result or error. No retries or extra calls.
+
+## Find stock ideas
 
 For a broad request like “I need stock ideas,” offer the [free comparison](https://beliefstate.ai/guides/ai-investing#first-research)
 and ask which theme or time period to explore.
