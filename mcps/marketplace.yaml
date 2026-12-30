@@ -3813,12 +3813,19 @@ items:
       - name: Local (NPX)
         prerequisites:
           - Node.js 20 or later with npx
-          - Start the server in the project directory or set QUANTAKRYPTO_MCP_ROOT to the allowed scan directory
+          - Enter the absolute path of the project directory to allow for local scans
         content: |
           {
             "command": "npx",
-            "args": ["-y", "@quantakrypto/mcp@0.13.0"]
+            "args": ["-y", "@quantakrypto/mcp@0.13.0"],
+            "env": {
+              "QUANTAKRYPTO_MCP_ROOT": "{{QUANTAKRYPTO_MCP_ROOT}}"
+            }
           }
+        parameters:
+          - name: Allowed scan directory (absolute path)
+            key: QUANTAKRYPTO_MCP_ROOT
+            placeholder: /absolute/path/to/project
       - name: Hosted (OAuth)
         prerequisites:
           - QuantaKrypto account
