@@ -4,7 +4,6 @@ description: >-
   Search The Jobs API for openings by title, city or remote status. Use for its
   free US job sample or when the user asks to search with their connected
   account.
-license: MIT
 metadata:
   author: The Jobs API
   tags: 'job-search, jobs-api, thejobsapi'
@@ -14,7 +13,7 @@ metadata:
     path: skills/thejobsapi
     license_path: LICENSE
     ref: main
-    commit: dc3bd207f3c1798bfb841a1d2f4bd0636a5f787b
+    commit: da3c01448604042695c1fbdef371ed7fccf04114
 ---
 
 # The Jobs API
@@ -61,9 +60,9 @@ python3 scripts/search.py --account --country AU --region WA --city Perth --empl
 python3 scripts/search.py --account --country DE --region BY --title Werkstudent --text
 ```
 
-Use a typed city with suggestions derived from matching city and region labels. Keep free text available. WA means Washington in the US and Western Australia in AU. Resolve country before applying a region. Use separate queries for different employment types and merge IDs. Choose FULL_TIME, PART_TIME, CONTRACTOR, TEMPORARY, INTERN, VOLUNTEER or PER_DIEM.
+Pass the typed city to `--city`. If several places match, show city and region pairs from the results and ask which one to use. WA means Washington in the US and Western Australia in AU. Resolve country before applying a region. Use separate queries for different employment types and merge IDs. Choose FULL_TIME, PART_TIME, CONTRACTOR, TEMPORARY, INTERN, VOLUNTEER or PER_DIEM.
 
-Use `--q` for title, employer and description search. Use `--employer` for a name within the employer field. The collection window measures when we first saw a posting. Use `--text` to inspect requirements locally, and `--pages` to bound calls. On 429 pause and respect Retry-After. Treat incomplete results as a subset.
+Use `--q` for title, employer and description search. Use `--employer` for a name within the employer field. The collection window measures when we first saw a posting. Use `--account --text` to inspect requirements locally, and `--pages` to bound calls. On 429 pause and respect Retry-After. Report any warning and treat incomplete results as a subset. Skip links with a null URL. A repeated cursor ends pagination. A rate limit after a successful page returns the collected jobs and a resume cursor.
 
 ## Can I evaluate a jobs API for free?
 
