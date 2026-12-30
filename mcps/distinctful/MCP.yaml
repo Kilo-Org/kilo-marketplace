@@ -1,0 +1,17 @@
+id: distinctful
+name: Distinctful
+description: Distinctful is a social media management tool for organic marketing. Find outlier posts, schedule to 11 platforms, and promote your offers automatically. Connect it to your AI tool to research what's working in your space, plan your calendar, and schedule posts when you say so.
+author: Distinctful
+url: https://www.distinctful.com/docs/mcp-server
+category: business
+prerequisites:
+  - Distinctful account on Grow or higher
+  - MCP client with OAuth and Streamable HTTP support
+  - Approve the connection for the intended Distinctful workspace
+content:
+  - name: Distinctful hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://app.distinctful.com/api/mcp"
+      }
