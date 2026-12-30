@@ -4598,12 +4598,10 @@ items:
       requirements and a link to start listing. No sign-in, and it never takes an API key. Cash out to your bank in the
       app.
     author: tokensto.cash
-    url: https://tokensto.cash/?utm_source=kilo-marketplace&utm_medium=directory&utm_campaign=agent-directories
+    url: https://github.com/galleonlabs/tokenstocash-agent-kit
     category: business
     tags:
       - business
-    prerequisites:
-      - None. The hosted server is free, read-only and needs no sign-in.
     content:
       - name: tokensto.cash hosted remote server
         content: |
