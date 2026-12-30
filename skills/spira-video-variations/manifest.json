@@ -1,0 +1,22 @@
+{
+  "name": "spira-video-variations",
+  "version": "1.0.0",
+  "description": "Generate Video Variations on Spira through the spira CLI: Several visually distinct edits of one video, each a separate file, for posting the same clip more than once.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-video-variations",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "video-variations"
+  ]
+}

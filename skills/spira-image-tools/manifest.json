@@ -1,0 +1,22 @@
+{
+  "name": "spira-image-tools",
+  "version": "1.0.0",
+  "description": "Image Tools on Spira through the spira CLI: enhance, crop to a social size, compress or convert an image.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-image-tools",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help image enhance",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira image`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "image-tools"
+  ]
+}

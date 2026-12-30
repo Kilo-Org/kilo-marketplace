@@ -1,0 +1,22 @@
+{
+  "name": "spira-ai-podcast",
+  "version": "1.0.0",
+  "description": "AI Podcast on Spira through the spira CLI: A podcast video on the set of the show the user picks: one host reads a script, or two hosts act out a dialogue.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-ai-podcast",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "ai-podcast"
+  ]
+}

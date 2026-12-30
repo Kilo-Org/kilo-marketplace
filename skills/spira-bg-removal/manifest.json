@@ -1,0 +1,22 @@
+{
+  "name": "spira-bg-removal",
+  "version": "1.0.0",
+  "description": "Background Removal (Image / Video) on Spira through the spira CLI: Cuts the subject out of an image (transparent PNG) or removes the background from a video and replaces it with a colour or transparency.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-bg-removal",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "generate",
+    "bg-removal"
+  ]
+}

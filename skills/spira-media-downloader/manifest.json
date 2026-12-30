@@ -1,0 +1,22 @@
+{
+  "name": "spira-media-downloader",
+  "version": "1.0.0",
+  "description": "Media Downloader on Spira through the spira CLI: download a TikTok, YouTube, Instagram, X or Facebook video, or its cover image.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-media-downloader",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help media download",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira media download`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "media-downloader"
+  ]
+}

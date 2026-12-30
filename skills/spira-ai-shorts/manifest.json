@@ -1,0 +1,22 @@
+{
+  "name": "spira-ai-shorts",
+  "version": "1.0.0",
+  "description": "AI Shorts on Spira through the spira CLI: A narrated short video illustrated scene by scene from a script, in the visual style the user picks.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-ai-shorts",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "ai-shorts"
+  ]
+}

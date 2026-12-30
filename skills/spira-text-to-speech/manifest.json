@@ -1,0 +1,22 @@
+{
+  "name": "spira-text-to-speech",
+  "version": "1.0.0",
+  "description": "Text to Speech on Spira through the spira CLI: A voice-over read from a script in the voice the user picks.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-text-to-speech",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools create",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "a CLI version with `spira tools`"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "text-to-speech"
+  ]
+}
