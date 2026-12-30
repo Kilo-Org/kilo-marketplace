@@ -1,0 +1,32 @@
+id: quantakrypto-pqc-tools
+name: QuantaKrypto PQC Tools
+description: Scan local projects for cryptography, generate CycloneDX inventories and plan post-quantum migrations. Both local and hosted servers can compare qScan reports and check proposed fixes in memory.
+author: QuantaKrypto
+url: https://github.com/quantakrypto/pqc-tools
+category: development
+content:
+  - name: Local (NPX)
+    prerequisites:
+      - Node.js 20 or later with npx
+      - Enter the absolute path of the project directory to allow for local scans
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@quantakrypto/mcp@0.13.0"],
+        "env": {
+          "QUANTAKRYPTO_MCP_ROOT": "{{QUANTAKRYPTO_MCP_ROOT}}"
+        }
+      }
+    parameters:
+      - name: Allowed scan directory (absolute path)
+        key: QUANTAKRYPTO_MCP_ROOT
+        placeholder: /absolute/path/to/project
+  - name: Hosted (OAuth)
+    prerequisites:
+      - QuantaKrypto account
+      - MCP client with OAuth support
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.quantakrypto.com/mcp"
+      }
