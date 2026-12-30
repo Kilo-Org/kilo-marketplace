@@ -835,9 +835,9 @@ items:
             optional: true
   - id: close-knit
     name: Close Knit
-    description: "Find where to live in England: areas ranked for your budget, commute and schools, and how a price or
-      rent compares locally. Official open data (HM Land Registry, ONS, police.uk, Ofsted), with sources on every
-      answer. Free, no sign-in."
+    description: "Find where to live in England: areas ranked for your budget, commute and schools, and how a price or rent
+      compares locally. Official open data (HM Land Registry, ONS, police.uk, Ofsted), with sources on every answer.
+      Free, no sign-in."
     author: Close Knit
     url: https://github.com/bmsdave/close-knit-mcp
     category: search
