@@ -1,0 +1,11 @@
+id: infracircle
+name: infracircle
+description: Searches bare metal and dedicated servers from many providers by price, CPU, RAM, disks, bandwidth and location, returns each provider's plans and ratings, and posts a server request that providers answer with their own offers, often a better deal than the listed prices. No key and no account.
+author: infracircle
+url: https://github.com/Infracircle/infracircle-mcp
+category: search
+content: |
+  {
+    "type": "streamable-http",
+    "url": "https://infracircle.dev/mcp"
+  }
