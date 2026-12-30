@@ -671,8 +671,44 @@ items:
             placeholder: contoso
   - id: beliefstate
     name: BeliefState
-    description: Research stocks by ticker or company name. Check earnings and SEC filings, compare dated investor theses,
-      and examine risks and changes in the investment case.
+    description: >-
+      Analyst research with sources
+
+
+      Compare published analyst research and investor views with sources.
+
+
+      See who published a stock thesis, when it appeared and what changed. Check the reasoning behind a price target,
+      the catalysts an author expects and the risks that could change their view. Coverage varies by company and source.
+      Access to full broker reports depends on the publisher.
+
+
+      For example, Nicholas Mugalli’s September 1, 2026 Broadcom preview gave no price target. His September 3 follow-up
+      introduced a $600 target. BeliefState first recorded both posts on September 4. The saved records show no deadline
+      for the target.
+
+
+      Find stock ideas by theme, compare companies or check an ETF’s holdings. Review earnings, filings, guidance and
+      financial results. Look up returns against SPY, insider trades, institutional holdings, options activity and short
+      interest. Keep private portfolio details out of research requests.
+
+
+      A BeliefState account is required. You can check company snapshots and SEC filing links. Investor research
+      requires your permission to use a credit. BeliefState does not place trades.
+
+
+      Try these questions
+
+
+      - “Use one credit to find analyst research on NVIDIA. Cite the author, date, risks and any stated price target.”
+
+      - “Use one credit to find a stock tied to AI spending. Who’s bullish, what could go wrong, and where’s the
+      source?”
+
+      - “What does this ETF hold, and where is its exposure concentrated? Cite the holdings date.”
+
+
+      Not financial advice.
     author: BeliefState LLC
     url: https://github.com/Antcolombo/beliefstate-agent-integrations
     category: business

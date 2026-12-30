@@ -1,10 +1,12 @@
 items:
   - id: beliefstate-research
     description: >-
-      Research stocks by ticker or company name, including short questions, comparisons and follow-ups about buying or
-      selling, valuation, earnings, filings, risks, news and price moves. Find cited investor views, fund research and
-      market themes.
+      Analyst research with sources. Find stock ideas by theme or week without a ticker. Research stocks by company name
+      or ticker, including short questions, comparisons and follow-ups about buying or selling, valuation, earnings,
+      filings, risks, news and price moves. Compare cited analyst research, dated investor theses, price targets,
+      revisions, publication outcomes, fund research and private credit marks.
     category: business
+    author: BeliefState LLC
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/beliefstate-research
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/beliefstate-research/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/beliefstate-research.tar.gz
