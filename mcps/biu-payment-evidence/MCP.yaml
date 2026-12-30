@@ -1,0 +1,10 @@
+id: biu-payment-evidence
+name: BIU Payment Evidence
+author: biubrave
+url: https://github.com/biubrave/x402-settlement-verifier
+category: development
+description: Check evidence for an existing agent payment without signing or moving funds. A transfer alone does not establish order binding or service delivery.
+content:
+  - name: Remote Server
+    content: |
+      {"type":"streamable-http","url":"https://api.usebiu.com/mcp/agent"}
