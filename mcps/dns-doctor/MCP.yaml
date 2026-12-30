@@ -1,0 +1,35 @@
+id: dns-doctor
+name: DNS Doctor
+description: Checks a domain's email authentication (SPF, DKIM, DMARC), DNS records and propagation, blacklists, and domain or certificate expiry, and returns exact fix records.
+author: DNS Doctor
+url: https://github.com/dnsdoctor/mcp
+category: development
+prerequisites:
+  - No account needed for domain checks; the monitoring tools need a DNS Doctor account
+content:
+  - name: Remote
+    description: Domain checks work without signing in. The monitoring tools ask you to sign in to your DNS Doctor account in the browser (OAuth).
+    prerequisites:
+      - MCP client with OAuth support, for the monitoring tools
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://dnsdoctor.dev/mcp"
+      }
+  - name: NPX
+    description: Domain checks work without a token. The monitoring tools need an API token, created on dnsdoctor.dev under Settings > API tokens.
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@dnsdoctor/mcp"],
+        "env": {
+          "DNSDOCTOR_API_TOKEN": "{{DNSDOCTOR_API_TOKEN}}"
+        }
+      }
+parameters:
+  - name: DNS Doctor API token
+    key: DNSDOCTOR_API_TOKEN
+    placeholder: dnsd_your_token
+    optional: true
