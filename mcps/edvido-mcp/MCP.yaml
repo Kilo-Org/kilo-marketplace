@@ -1,0 +1,13 @@
+id: edvido-mcp
+name: Edvido MCP
+description: Searches and compares digital marketing, advertising and software agencies, searches advertising awards in Edvido's public directory, and creates and sends project requests to agencies.
+author: Edvido
+url: https://github.com/Edvido/edvido-mcp
+category: business
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.edvido.com/mcp"
+      }
