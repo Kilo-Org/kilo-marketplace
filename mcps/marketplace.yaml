@@ -4398,29 +4398,14 @@ items:
     prerequisites:
       - Stripe account
     content:
-      - name: NPX
-        prerequisites:
-          - Node.js
-        content: |
-          {
-            "command": "npx",
-            "args": ["-y", "@stripe/mcp", "--tools=all", "--api-key={{STRIPE_SECRET_KEY}}"]
-          }
-      - name: NPX with Environment Variable
-        prerequisites:
-          - Node.js
-        content: |
-          {
-            "command": "npx",
-            "args": ["-y", "@stripe/mcp", "--tools=all"],
-            "env": {
-              "STRIPE_SECRET_KEY": "{{STRIPE_SECRET_KEY}}"
-            }
-          }
+      - name: Remote
+        content: >
+          {"type": "streamable-http", "url": "https://mcp.stripe.com", "headers": {"Authorization": "Bearer
+          {{STRIPE_AGENT_API_KEY}}"}}
     parameters:
-      - name: Stripe Secret Key
-        key: STRIPE_SECRET_KEY
-        placeholder: sk_test_your_stripe_secret_key
+      - name: Agent API Key
+        key: STRIPE_AGENT_API_KEY
+        placeholder: rk_test_your_agent_api_key
   - id: supabase
     name: Supabase
     description: The official Supabase MCP server connects your AI tools to Supabase to perform tasks like launching
