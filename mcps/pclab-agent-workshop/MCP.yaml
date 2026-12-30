@@ -1,0 +1,13 @@
+id: pclab-agent-workshop
+name: PC LAB 24 Agent Workshop
+description: Find AI coding assistant troubleshooting checklists by symptom or open one of 34 guides by number in English or Russian. Read-only. Send only short symptoms without code, logs, credentials or personal data.
+author: PC LAB 24
+url: https://mcp.pclab-24.com/
+category: development
+content:
+  - name: Hosted service without authentication
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.pclab-24.com/mcp"
+      }
