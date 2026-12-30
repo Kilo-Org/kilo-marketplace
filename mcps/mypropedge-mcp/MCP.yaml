@@ -4,8 +4,6 @@ description: "Keyless read-only remote MCP server exposing prop-firm evaluation 
 author: Tickwire Labs
 url: https://edge.mypropguard.io
 category: data
-prerequisites:
-  - None; the endpoint is keyless and read-only
 content:
   - name: Remote server
     content: |
