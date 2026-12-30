@@ -1,0 +1,25 @@
+id: telegraph
+name: Telegraph
+description: >-
+  Connects AI agents to an open marketplace of specialist intelligence through one MCP integration. Telegraph selects providers ranked by independently measured task performance and can combine multiple specialists to fulfil objectives, returning provider attribution, costs and fulfilment gaps. Currently on public testnet.
+author: telegraphprotocol
+url: https://github.com/telegraphprotocol/telegraph-mcp
+category: search
+prerequisites:
+  - Anjoman API key
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 20 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@telegraphprotocol/telegraph-protocol-mcp@latest"],
+        "env": {
+          "TELEGRAPH_API_KEY": "{{TELEGRAPH_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Anjoman API key
+    key: TELEGRAPH_API_KEY
+    placeholder: anjoman_your_key_here
