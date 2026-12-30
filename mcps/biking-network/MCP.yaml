@@ -2,7 +2,7 @@ id: biking-network
 name: Biking Network
 description: Cycling route planner with live maps and GPX files, bike races and triathlons worldwide with their courses, and a bike catalogue with frame sizing. Free hosted remote servers, no key.
 author: Biking Network
-url: https://biking.network/mcp
+url: https://github.com/bikingnetwork/biking-network-mcp
 category: search
 content:
   - name: All in one
