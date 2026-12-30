@@ -1,0 +1,13 @@
+id: cs2sh-docs
+name: cs2.sh Docs
+description: Search and read the cs2.sh docs, the price API for Counter-Strike 2 skins. It needs no API key.
+author: Open Mesa Corporation
+url: https://cs2.sh/docs/quickstart#connect-the-docs-mcp-server
+category: search
+content:
+  - name: cs2.sh Docs
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://cs2.sh/mcp"
+      }
