@@ -1,0 +1,17 @@
+id: mureka
+name: Mureka
+description: Preview costs, create songs and soundtracks, separate stems and make music videos.
+author: Mureka
+url: https://github.com/Mureka-ai/mcp
+category: productivity
+prerequisites:
+  - Mureka account with browser sign-in via OAuth
+  - An MCP client that supports Streamable HTTP and OAuth
+  - Sufficient Mureka credits for paid generation. Preview costs first with dry_run=true.
+content:
+  - name: Mureka hosted server (OAuth)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.mureka.ai/mcp"
+      }
