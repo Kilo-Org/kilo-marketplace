@@ -1,0 +1,13 @@
+id: shiqu
+name: Shiqu MCP
+description: Discover new tech products, rankings, search, and product details via remote MCP; read-only tools need no token.
+author: reenva
+url: https://github.com/reenva/shiqu-MCP
+category: search
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.shiqu.net/api/mcp"
+      }
