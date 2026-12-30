@@ -6,6 +6,10 @@ url: https://tickwire.io/metatrader-mcp-server/
 category: business
 prerequisites:
   - A Tickwire account and an agent key (twag_...) from the dashboard; a free sandbox tier with a demo account is available
+parameters:
+  - name: Tickwire Agent Key
+    key: TICKWIRE_AGENT_KEY
+    placeholder: twag_...
 content:
   - name: Remote server
     content: |
