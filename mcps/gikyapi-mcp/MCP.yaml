@@ -1,0 +1,38 @@
+id: gikyapi-mcp
+name: GikyAPI MCP Server
+description: Unified AI video, image, music, audio and 3D generation MCP server supporting 54+ frontier models (Seedance 2.5, Kling 4.0, Veo 3.1, Sora 2, Nano Banana 3, Suno) via one API key.
+author: GikyAPI
+url: https://github.com/GikyAPI/gikyapi-mcp
+category: development
+tags:
+  - ai
+  - video-generation
+  - image-generation
+  - audio
+prerequisites:
+  - GikyAPI API key from https://gikyapi.com
+content:
+  - name: Remote Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://gikyapi.com/mcp",
+        "headers": {
+          "Authorization": "Bearer ${GIKYAPI_API_KEY}"
+        }
+      }
+  - name: Local NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "gikyapi-mcp"],
+        "env": {
+          "GIKYAPI_API_KEY": "${GIKYAPI_API_KEY}"
+        }
+      }
+parameters:
+  - name: GikyAPI API Key
+    key: GIKYAPI_API_KEY
+    placeholder: gk_live_...
