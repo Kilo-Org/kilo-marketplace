@@ -1,0 +1,13 @@
+id: runmap
+name: Runmap
+description: Running route planner with a live map. Loops by distance or time, splits for a target time, water on the way, GPX and FIT files, running races and running shoes. Free hosted remote server, no key.
+author: Runmap
+url: https://github.com/bikingnetwork/runmap-mcp
+category: search
+content:
+  - name: Remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://runmap.app/mcp"
+      }
