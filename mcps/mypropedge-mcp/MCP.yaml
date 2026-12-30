@@ -1,0 +1,15 @@
+id: mypropedge-mcp
+name: MyPropEdge MCP
+description: Keyless read-only remote MCP server exposing prop-firm evaluation rules as structured data: fees, profit targets, drawdown models, and consistency rules across 282 funded-account plans from 37 firms.
+author: Tickwire Labs
+url: https://edge.mypropguard.io
+category: data
+prerequisites:
+  - None; the endpoint is keyless and read-only
+content:
+  - name: Remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://edge.mypropguard.io/mcp"
+      }
