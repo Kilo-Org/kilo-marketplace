@@ -1,0 +1,39 @@
+id: socialmediascraper-mcp
+name: Social Media Scraper MCP Server
+description: Real-time scraping MCP server for TikTok, Instagram Reels, YouTube transcripts, X/Twitter, Meta Ad Library, LinkedIn, Reddit and 20+ platforms with 197+ structured JSON endpoints.
+author: Social Media Scraper
+url: https://github.com/socialmediascraper-org/socialmediascraper-mcp
+category: data
+tags:
+  - social-media
+  - scraping
+  - tiktok
+  - youtube
+  - instagram
+prerequisites:
+  - Social Media Scraper API key from https://socialmediascraper.org
+content:
+  - name: Remote Streamable HTTP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://socialmediascraper.org/mcp",
+        "headers": {
+          "x-api-key": "${SMS_API_KEY}"
+        }
+      }
+  - name: Local NPX
+    prerequisites:
+      - Node.js
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "socialmediascraper-mcp"],
+        "env": {
+          "SMS_API_KEY": "${SMS_API_KEY}"
+        }
+      }
+parameters:
+  - name: Social Media Scraper API Key
+    key: SMS_API_KEY
+    placeholder: sms_live_...
