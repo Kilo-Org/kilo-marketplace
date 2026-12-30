@@ -9,6 +9,8 @@ prerequisites:
 content:
   - name: Remote
     description: Domain checks work without signing in. The monitoring tools ask you to sign in to your DNS Doctor account in the browser (OAuth).
+    prerequisites:
+      - MCP client with OAuth support, for the monitoring tools
     content: |
       {
         "type": "streamable-http",
