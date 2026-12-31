@@ -5,21 +5,21 @@ description: >-
   98 capability-labeled tools for protocol research, wallet/risk analysis and simulation.
   USER_SIGNED is the default; policy-bounded automation requires separate authorization
   and live readiness. FarmDash never receives customer raw private keys. Payment or an
-  API key does not grant transaction authority. Install from public source or connect to
-  the hosted Streamable HTTP endpoint. npm is not published.
+  API key does not grant transaction authority. Use the public source build or the hosted
+  Streamable HTTP endpoint. npm is not published.
 author: FarmDash
-url: https://github.com/Parmasanandgarlic/farmdash-openclaw-skills/tree/d0b561b3a49f1e4fa414f5ada49b2ff844992a62/mcp-server
+url: https://github.com/Parmasanandgarlic/farmdash-openclaw-skills/tree/564656bc554172e49fbe2cb36192e06f98638d7a/mcp-server
 category: business
 prerequisites:
-  - Node.js 26.15.1 or later, below 27, and Git, for the local stdio build.
-  - Check out exact public-source commit d0b561b3a49f1e4fa414f5ada49b2ff844992a62 before building; do not run floating main.
-  - Review source and dependency lifecycle scripts before following the pinned README npm ci, build and smoke steps in mcp-server/.
-  - The personal-namespace public mirror is advertised by https://www.farmdash.one/.well-known/mcp.json under installation.public_source; it is not the canonical product repository.
-  - Enter the absolute path to the built mcp-server/dist/index.js file; do not use an unverified npm install command.
+  - The maintained installable source is the public repository Parmasanandgarlic/farmdash-openclaw-skills. npm is not published.
   - Check https://www.farmdash.one/execution-truth.json before wallet-affecting workflows; some rails remain preparation-only or deployment-gated.
 content:
   - name: Source build - free Scout
     prerequisites:
+      - Node.js 26.15.1 or later, below 27, and Git.
+      - Check out exact public-source commit 564656bc554172e49fbe2cb36192e06f98638d7a before building; do not run floating main.
+      - Review source and dependency lifecycle scripts before following the pinned README npm ci, build and smoke steps in mcp-server/.
+      - Enter the absolute path to the built mcp-server/dist/index.js file.
       - Keyless Scout access is quota-limited; no API key or customer private key is required for discovery.
     content: |
       {
@@ -32,7 +32,11 @@ content:
         placeholder: /absolute/path/farmdash-openclaw-skills/mcp-server/dist/index.js
   - name: Source build - paid API capacity
     prerequisites:
-      - A FarmDash Pioneer or Syndicate API key for paid request capacity, not transaction authority.
+      - Node.js 26.15.1 or later, below 27, and Git.
+      - Check out exact public-source commit 564656bc554172e49fbe2cb36192e06f98638d7a before building; do not run floating main.
+      - Review source and dependency lifecycle scripts before following the pinned README npm ci, build and smoke steps in mcp-server/.
+      - Enter the absolute path to the built mcp-server/dist/index.js file.
+      - A FarmDash Pioneer or Syndicate API key raises request capacity only. It does not grant transaction authority.
     content: |
       {
         "command": "node",
@@ -46,11 +50,26 @@ content:
       - name: FarmDash API key (never a wallet private key)
         key: FARMDASH_API_KEY
         placeholder: your_farmdash_api_key
-  - name: Hosted MCP
+  - name: Hosted MCP - free Scout
     prerequisites:
-      - Scout is keyless and quota-limited. A Bearer API key or x402 payment raises capacity only and does not grant wallet signing.
+      - No local build. Scout is keyless and quota-limited.
     content: |
       {
         "type": "streamable-http",
         "url": "https://www.farmdash.one/api/mcp"
       }
+  - name: Hosted MCP - API key capacity
+    prerequisites:
+      - No local build. The Bearer key raises hosted request capacity only and does not grant wallet signing.
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.farmdash.one/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{FARMDASH_API_KEY}}"
+        }
+      }
+    parameters:
+      - name: FarmDash API key (never a wallet private key)
+        key: FARMDASH_API_KEY
+        placeholder: your_farmdash_api_key
