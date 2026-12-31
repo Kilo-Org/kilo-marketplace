@@ -167,7 +167,7 @@ items:
     description: Enables AI assistants to interact with Apify's web scraping and automation actors, providing access to
       tools for data extraction, web searching, social media analysis, and more.
     author: apify
-    url: https://github.com/apify/actors-mcp-server
+    url: https://github.com/apify/apify-mcp-server
     category: web-automation
     tags:
       - web-automation
@@ -900,7 +900,7 @@ items:
     description: Enables parsing codebases and executing codemods through standardized model inference, supporting various
       LLM providers via integration with the Codegen SDK.
     author: codegen-sh
-    url: https://github.com/codegen-sh/codegen-sdk/tree/develop/codegen-examples/examples/codegen-mcp-server
+    url: https://github.com/codegen-sh/codegen/tree/bf5f7a087ac074fcf811cf206ebff03e708537c5/codegen-examples/examples/codegen-mcp-server
     category: development
     tags:
       - development
@@ -915,8 +915,12 @@ items:
           {
             "command": "uvx",
             "args": [
+              "--with",
+              "codegen==0.14.5",
+              "--with",
+              "mcp<2",
               "--from",
-              "git+https://github.com/codegen-sh/codegen-sdk.git#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server",
+              "git+https://github.com/codegen-sh/codegen.git@bf5f7a087ac074fcf811cf206ebff03e708537c5#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server",
               "codegen-mcp-server"
             ]
           }
@@ -927,7 +931,7 @@ items:
         content: >
           {
             "command": "uvx",
-            "args": ["--from", "git+https://github.com/codegen-sh/codegen-sdk.git#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server", "codegen-mcp-server"]
+            "args": ["--with", "codegen==0.14.5", "--with", "mcp<2", "--from", "git+https://github.com/codegen-sh/codegen.git@bf5f7a087ac074fcf811cf206ebff03e708537c5#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server", "codegen-mcp-server"]
           }
     parameters:
       - name: Prerequisites
@@ -1729,7 +1733,7 @@ items:
     description: Enables bi-directional integration with Model Context Protocol, allowing applications to both consume MCP
       tools/prompts as a client and expose Genkit tools/prompts as an MCP server.
     author: firebase
-    url: https://github.com/firebase/genkit/tree/HEAD/js/plugins/mcp
+    url: https://github.com/genkit-ai/genkit/tree/HEAD/js/plugins/mcp
     category: development
     tags:
       - development
@@ -3498,7 +3502,7 @@ items:
     description: Enables database operations on PostgreSQL through PostgREST, supporting SQL-to-REST conversion and direct
       API requests for querying and modifying data.
     author: supabase-community
-    url: https://github.com/supabase-community/mcp-supabase/tree/HEAD/packages/mcp-server-postgrest
+    url: https://github.com/supabase/mcp/tree/HEAD/packages/mcp-server-postgrest
     category: data
     tags:
       - data
@@ -4391,7 +4395,7 @@ items:
     description: Enables AI agents to interact with Stripe APIs, supporting operations like customer management, payment
       processing, product creation, and invoice handling through function calling.
     author: stripe
-    url: https://github.com/stripe/agent-toolkit
+    url: https://github.com/stripe/ai
     category: business
     tags:
       - business

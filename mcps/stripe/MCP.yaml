@@ -3,7 +3,7 @@ name: Stripe
 description: Enables AI agents to interact with Stripe APIs, supporting operations like customer management, payment
   processing, product creation, and invoice handling through function calling.
 author: stripe
-url: https://github.com/stripe/agent-toolkit
+url: https://github.com/stripe/ai
 category: business
 prerequisites:
   - Stripe account

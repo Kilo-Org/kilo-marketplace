@@ -3,7 +3,7 @@ name: Apify Actors
 description: Enables AI assistants to interact with Apify's web scraping and automation actors, providing access to
   tools for data extraction, web searching, social media analysis, and more.
 author: apify
-url: https://github.com/apify/actors-mcp-server
+url: https://github.com/apify/apify-mcp-server
 category: web-automation
 content:
   - name: NPX

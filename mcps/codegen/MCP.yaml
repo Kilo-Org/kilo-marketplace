@@ -3,7 +3,7 @@ name: Codegen
 description: Enables parsing codebases and executing codemods through standardized model inference, supporting various
   LLM providers via integration with the Codegen SDK.
 author: codegen-sh
-url: https://github.com/codegen-sh/codegen-sdk/tree/develop/codegen-examples/examples/codegen-mcp-server
+url: https://github.com/codegen-sh/codegen/tree/bf5f7a087ac074fcf811cf206ebff03e708537c5/codegen-examples/examples/codegen-mcp-server
 category: development
 prerequisites:
   - uv
@@ -16,8 +16,12 @@ content:
       {
         "command": "uvx",
         "args": [
+          "--with",
+          "codegen==0.14.5",
+          "--with",
+          "mcp<2",
           "--from",
-          "git+https://github.com/codegen-sh/codegen-sdk.git#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server",
+          "git+https://github.com/codegen-sh/codegen.git@bf5f7a087ac074fcf811cf206ebff03e708537c5#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server",
           "codegen-mcp-server"
         ]
       }
@@ -28,7 +32,7 @@ content:
     content: >
       {
         "command": "uvx",
-        "args": ["--from", "git+https://github.com/codegen-sh/codegen-sdk.git#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server", "codegen-mcp-server"]
+        "args": ["--with", "codegen==0.14.5", "--with", "mcp<2", "--from", "git+https://github.com/codegen-sh/codegen.git@bf5f7a087ac074fcf811cf206ebff03e708537c5#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server", "codegen-mcp-server"]
       }
 parameters:
   - name: Prerequisites
