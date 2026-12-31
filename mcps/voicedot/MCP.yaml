@@ -1,0 +1,16 @@
+id: voicedot
+name: Voicedot
+description: Read comments and voice transcripts pinned to a website, inspect the page context behind each request, and prepare fixes for human review.
+author: Good Sheet Sp z o.o.
+url: https://github.com/voicedot/voicedot-agent-plugin
+category: productivity
+prerequisites:
+  - A Voicedot account with access to a project (https://voicedot.ai/en/docs/mcp)
+  - Sign in with OAuth and choose the projects and permissions to share
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.voicedot.ai/mcp"
+      }
