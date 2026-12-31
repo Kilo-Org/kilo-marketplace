@@ -1,0 +1,26 @@
+id: qsg-verify-mcp
+name: QSG Verify MCP
+description: Checks downloaded software against published releases through the online QSG Weigh Station.
+author: Quorum Seal Group
+url: https://github.com/quorumsealgroup/qsg-verify-mcp
+category: development
+prerequisites:
+  - Internet connection (no account or API key required)
+content:
+  - name: Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.qsgcyber.com/mcp"
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js 18 or later
+    content: |
+      {
+        "command": "npx",
+        "args": [
+          "-y",
+          "github:quorumsealgroup/qsg-verify-mcp"
+        ]
+      }
