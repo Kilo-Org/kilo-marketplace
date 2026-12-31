@@ -1,0 +1,16 @@
+id: apimaster
+name: APIMaster MCP
+description: List available models, check existing jobs, and generate images or videos using your APIMaster balance.
+author: APIMaster
+url: https://github.com/apimaster-ai/apimaster-mcp
+category: development
+prerequisites:
+  - APIMaster account
+  - MCP client with OAuth support
+content:
+  - name: APIMaster hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://apimaster.ai/mcp"
+      }
