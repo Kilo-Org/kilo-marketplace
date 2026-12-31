@@ -4,6 +4,9 @@ description: Official Dadan MCP server. Record, edit, transcribe, translate and 
 author: Dadan
 url: https://www.dadan.io/dadan-mcp
 category: productivity
+prerequisites:
+  - Dadan account
+  - MCP client with OAuth support
 content:
   - name: Remote (Streamable HTTP)
     content: |
