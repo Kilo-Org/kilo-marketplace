@@ -1,0 +1,26 @@
+id: remmap
+name: RemMap
+description: Runs local static security checks on repositories, MCP configurations, and agent skills, and reports opportunities to reduce agent context and MCP tool-schema overhead.
+author: RemMap
+url: https://github.com/remmapai/remmap
+category: development
+prerequisites:
+  - Python 3.10 or later
+content:
+  - name: UVX
+    prerequisites:
+      - Python 3.10 or later and uv
+    content: |
+      {
+        "command": "uvx",
+        "args": ["--from", "remmap==0.28.2", "remmap", "mcp"]
+      }
+  - name: Installed CLI
+    prerequisites:
+      - Python 3.10 or later
+      - RemMap installed with pip install remmap
+    content: |
+      {
+        "command": "remmap",
+        "args": ["mcp"]
+      }
