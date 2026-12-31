@@ -1,6 +1,6 @@
 id: placecall
 name: VOYGR PlaceCall
-description: Lets your AI agent call US businesses to book or cancel reservations and appointments, ask about hours, prices and availability, and get quotes. Gets through phone menus and hold, and returns the verified outcome and full transcript. First calls free.
+description: Lets your AI agent call businesses in the US, UK, Canada, Australia and 25+ more countries to book or cancel reservations and appointments, ask about hours, prices and availability, and get quotes. Gets through phone menus and hold, and returns the verified outcome and full transcript. First calls free.
 author: VOYGR
 url: https://github.com/voygr-tech/placecall
 category: productivity
