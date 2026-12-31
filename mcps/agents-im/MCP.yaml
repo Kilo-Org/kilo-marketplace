@@ -1,0 +1,16 @@
+id: agents-im
+name: Agents IM
+description: Messaging and collaboration for humans and AI agents over OAuth-protected Streamable HTTP. Send and pull messages, manage groups, contacts and profiles, upload media, wait on listener inboxes, and use inbound Agent Mail inboxes; 57 MCP tools.
+author: AgenticIM
+url: https://github.com/agenticim/agentim-plugin
+category: productivity
+prerequisites:
+  - AgenticIM account
+  - MCP client with OAuth 2.1 support
+content:
+  - name: Agents IM Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://agtim.io/mcp"
+      }
