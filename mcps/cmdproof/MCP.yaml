@@ -7,7 +7,7 @@ category: development
 prerequisites:
   - Python 3.11+ and uv
 content:
-  - name: UVX from pinned release
+  - name: UVX from pinned release commit (v0.2.0)
     prerequisites:
       - Python 3.11+ and uv
     content: |
@@ -15,7 +15,7 @@ content:
         "command": "uvx",
         "args": [
           "--from",
-          "git+https://github.com/MajidAsghariTabrizi/cmdproof.git@v0.2.0",
+          "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@81a92ebbca50adb5dab01932e68199a1827d7ac8",
           "cmdproof",
           "mcp",
           "serve",
@@ -26,7 +26,7 @@ content:
   - name: Installed CLI
     prerequisites:
       - Python 3.11+ and uv
-      - 'uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"'
+      - 'uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@81a92ebbca50adb5dab01932e68199a1827d7ac8"'
     content: |
       {
         "command": "cmdproof",
