@@ -1,0 +1,30 @@
+id: sealroom
+name: Sealroom
+description: Share confidential documents through protected links, run data rooms, collect e-signatures and see who read
+  which page.
+author: Sealroom
+url: https://sealroom.com/docs/developer/mcp
+category: business
+prerequisites:
+  - Sealroom account on the Business plan (new teams get a 14-day trial with no card)
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sealroom.com/mcp"
+      }
+  - name: Remote API Key
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.sealroom.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SEALROOM_API_KEY}}"
+        }
+      }
+parameters:
+  - name: Sealroom API Key
+    key: SEALROOM_API_KEY
+    placeholder: sr_your_api_key
+    optional: true
