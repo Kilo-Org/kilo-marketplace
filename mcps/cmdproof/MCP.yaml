@@ -1,0 +1,34 @@
+id: cmdproof
+name: CmdProof
+description: Statically validates terminal command flags, subcommands, option values and version ranges against evidence-backed specs for nine CLIs (docker incl. compose, gh, git, kubectl, npm, pnpm, pytest, python, uv). Never executes or approves the command it checks.
+author: Majid Asghari Tabrizi
+url: https://github.com/MajidAsghariTabrizi/cmdproof
+category: development
+prerequisites:
+  - Python 3.11+ and uv
+content:
+  - name: UVX from pinned release
+    prerequisites:
+      - Python 3.11+ and uv
+    content: |
+      {
+        "command": "uvx",
+        "args": [
+          "--from",
+          "git+https://github.com/MajidAsghariTabrizi/cmdproof.git@v0.2.0",
+          "cmdproof",
+          "mcp",
+          "serve",
+          "--transport",
+          "stdio"
+        ]
+      }
+  - name: Installed CLI
+    prerequisites:
+      - Python 3.11+ and uv
+      - 'uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"'
+    content: |
+      {
+        "command": "cmdproof",
+        "args": ["mcp", "serve", "--transport", "stdio"]
+      }
