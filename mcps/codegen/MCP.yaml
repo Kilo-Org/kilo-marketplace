@@ -3,7 +3,7 @@ name: Codegen
 description: Enables parsing codebases and executing codemods through standardized model inference, supporting various
   LLM providers via integration with the Codegen SDK.
 author: codegen-sh
-url: https://github.com/codegen-sh/codegen-sdk/tree/develop/codegen-examples/examples/codegen-mcp-server
+url: https://github.com/codegen-sh/codegen/tree/bf5f7a087ac074fcf811cf206ebff03e708537c5/codegen-examples/examples/codegen-mcp-server
 category: development
 prerequisites:
   - uv

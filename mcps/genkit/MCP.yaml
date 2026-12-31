@@ -3,7 +3,7 @@ name: Genkit Integration
 description: Enables bi-directional integration with Model Context Protocol, allowing applications to both consume MCP
   tools/prompts as a client and expose Genkit tools/prompts as an MCP server.
 author: firebase
-url: https://github.com/firebase/genkit/tree/HEAD/js/plugins/mcp
+url: https://github.com/genkit-ai/genkit/tree/HEAD/js/plugins/mcp
 category: development
 prerequisites:
   - Node.js 18+
