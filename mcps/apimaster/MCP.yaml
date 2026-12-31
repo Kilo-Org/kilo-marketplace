@@ -1,6 +1,6 @@
 id: apimaster
 name: APIMaster MCP
-description: List available image and video models, generate media after price confirmation, and look up existing generation jobs.
+description: List available models, check existing jobs, and generate images or videos using your APIMaster balance.
 author: APIMaster
 url: https://github.com/apimaster-ai/apimaster-mcp
 category: development
