@@ -2,17 +2,17 @@ id: farmdash-agent-os
 name: FarmDash Agent OS
 description: >-
   Zero-custody DeFi intelligence and execution controls for AI agents. MCP v5.0.0 exposes
-  94 capability-labeled tools for protocol research, wallet/risk analysis and simulation.
+  98 capability-labeled tools for protocol research, wallet/risk analysis and simulation.
   USER_SIGNED is the default; policy-bounded automation requires separate authorization
   and live readiness. FarmDash never receives customer raw private keys. Payment or an
-  API key does not grant transaction authority. Local source-built stdio, not a hosted
-  MCP endpoint or a published npm package.
+  API key does not grant transaction authority. Install from public source or connect to
+  the hosted Streamable HTTP endpoint. npm is not published.
 author: FarmDash
-url: https://github.com/Parmasanandgarlic/farmdash-openclaw-skills/tree/23e97eb98b0c3c40028bb6cef4b7a64dd28992ae/mcp-server
+url: https://github.com/Parmasanandgarlic/farmdash-openclaw-skills/tree/d0b561b3a49f1e4fa414f5ada49b2ff844992a62/mcp-server
 category: business
 prerequisites:
-  - Node.js 18 or later and Git.
-  - Check out exact public-source commit 23e97eb98b0c3c40028bb6cef4b7a64dd28992ae before building; do not run floating main.
+  - Node.js 26.15.1 or later, below 27, and Git, for the local stdio build.
+  - Check out exact public-source commit d0b561b3a49f1e4fa414f5ada49b2ff844992a62 before building; do not run floating main.
   - Review source and dependency lifecycle scripts before following the pinned README npm ci, build and smoke steps in mcp-server/.
   - The personal-namespace public mirror is advertised by https://www.farmdash.one/.well-known/mcp.json under installation.public_source; it is not the canonical product repository.
   - Enter the absolute path to the built mcp-server/dist/index.js file; do not use an unverified npm install command.
@@ -46,3 +46,11 @@ content:
       - name: FarmDash API key (never a wallet private key)
         key: FARMDASH_API_KEY
         placeholder: your_farmdash_api_key
+  - name: Hosted MCP
+    prerequisites:
+      - Scout is keyless and quota-limited. A Bearer API key or x402 payment raises capacity only and does not grant wallet signing.
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.farmdash.one/api/mcp"
+      }
