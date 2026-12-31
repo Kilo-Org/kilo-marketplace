@@ -4020,7 +4020,7 @@ items:
         content: |
           {
             "command": "uvx",
-            "args": ["--from", "remmap==0.28.2", "remmap", "mcp"]
+            "args": ["--from", "remmap==0.28.3", "remmap", "mcp"]
           }
       - name: Installed CLI
         prerequisites:
