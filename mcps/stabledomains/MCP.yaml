@@ -1,0 +1,22 @@
+id: stabledomains
+name: StableDomains
+description: Lets AI agents search, quote, register, renew, transfer and manage DNS for domain names across 502 endings, from StableDomains, a domain registrar for people and AI agents.
+author: StableDomains
+url: https://github.com/ethancain5530/stabledomains-mcp
+category: business
+prerequisites:
+  - No account or key is needed to search and get quotes
+  - Buying or managing domains needs OAuth 2.1 sign-in or a Bearer API key with a spend cap
+content:
+  - name: Remote MCP (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://stabledomains.net/api/mcp"
+      }
+  - name: Remote MCP, no login
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://stabledomains.net/api/mcp/discover"
+      }
