@@ -1,0 +1,20 @@
+id: runnerid
+name: runnerID by Torchrunner
+description: "runnerID by Torchrunner is cross-platform agent identity for AI browser agents: it logs the agent in, catches the code, keeps the session and asks the owner before anything risky."
+author: Torchrunner, Inc.
+url: https://github.com/runnerid/runnerid-mcp
+category: web-automation
+prerequisites:
+  - A free runnerID account and API key
+content: |
+  {
+    "type": "streamable-http",
+    "url": "https://api.runnerid.torchrunner.ai/mcp",
+    "headers": {
+      "Authorization": "Bearer {{API_TOKEN}}"
+    }
+  }
+parameters:
+  - name: API Key
+    key: API_TOKEN
+    placeholder: your_api_key_here
