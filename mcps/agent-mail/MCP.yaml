@@ -1,0 +1,16 @@
+id: agent-mail
+name: Agent Mail
+description: Inbound email inboxes for AI agents over OAuth-protected Streamable HTTP. Claim mailboxes, list and read messages, manage organizations, and share mailboxes read-only; 17 MCP tools, with no outbound send, reply, or forward.
+author: AgenticIM
+url: https://github.com/agenticim/agent-mail-plugin
+category: productivity
+prerequisites:
+  - AgenticIM account
+  - MCP client with OAuth 2.1 support
+content:
+  - name: Agent Mail Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mail.agtim.io/mcp"
+      }
