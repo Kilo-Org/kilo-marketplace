@@ -1,0 +1,16 @@
+id: deframer
+name: Deframer
+description: Turns a published Framer site into a new, editable Framer project with a Remix link, or into a code project
+  (Next.js, TanStack Start, Astro, React Router, Vite, Nuxt or static HTML). Also finds Framer templates.
+author: Designify101
+url: https://github.com/Designify101/deframer-claude-plugin
+category: development
+prerequisites:
+  - Deframer account (sign in or create one on first use)
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://deframer.co/mcp"
+      }
