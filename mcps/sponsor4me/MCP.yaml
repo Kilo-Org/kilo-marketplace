@@ -1,0 +1,13 @@
+id: sponsor4me
+name: Sponsor4Me
+description: Influencer marketing guides, engagement rate and escrow fee calculators, and brand benchmarks. Provides 7 read-only tools.
+author: Sponsor4Me
+url: https://sponsor4me.app/mcp
+category: business
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://sponsor4me.app/api/mcp"
+      }
