@@ -1,0 +1,17 @@
+id: wigpricefinder
+name: Wig Price Finder
+description: Searches AliExpress for human hair wigs, toppers, closures and men's hair systems written the way sellers
+  list them (texture, length in inches, lace 13x4 / 13x6 / 5x5 / glueless, colour code 1B / 613 / 99J, density), human
+  hair first, with prices in the delivery country's currency and the date they were read; and searches and returns
+  about 35 plain wig and hair loss guides (lace, density, cap size, delivered cost with VAT and duty, wigs during
+  chemotherapy and for alopecia). Read-only, no account or API key. Listing links are affiliate links.
+author: skazi1976
+url: https://github.com/skazi1976/wigpricefinder
+category: search
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://wigpricefinder.com/mcp"
+      }
