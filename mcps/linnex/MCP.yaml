@@ -1,0 +1,16 @@
+id: linnex
+name: Linnex
+description: Search a workspace knowledge base and wiki, then compare source passages with decisions recalled from project memory.
+author: Linnex
+url: https://linnex.io/documentation/en/mcp/
+category: search
+prerequisites:
+  - Linnex account with access to the relevant workspace and knowledge sources
+  - Complete OAuth sign-in when prompted by your MCP client
+content:
+  - name: Linnex hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://linnex.io/mcp"
+      }
