@@ -1,0 +1,13 @@
+id: swaprail
+name: SwapRail
+description: Open-source, non-custodial tool for comparing token swap quotes and building unsigned swap transactions on 10 EVM chains, with pre-sign safety checks. The server does not hold keys or sign transactions. No API key required; some endpoints offer optional x402 payments.
+author: idioma
+url: https://swaprail.txguard.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://swaprail.txguard.app/mcp"
+      }
