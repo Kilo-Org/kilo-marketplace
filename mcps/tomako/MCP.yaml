@@ -1,0 +1,16 @@
+id: tomako
+name: Tomako
+description: Tomako is an all-in-one AI marketing agent that proactively discovers your next growth opportunity and executes it for you, with 100+ built-in marketing tools.
+author: Mindful Go LLC
+url: https://github.com/TomakoAI/tomako-agent-plugin
+category: business
+prerequisites:
+  - A Tomako account with an existing product
+  - Sign in on tomako.ai with Kilo OAuth and choose the product to connect. Basic access is enough to draft a launch brief from a product profile and save it on request.
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tomako.ai/api/mcp"
+      }
