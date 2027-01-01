@@ -1,11 +1,12 @@
 id: weipu-paper-check
 name: Weipu Paper Check
-description: Remote MCP for Weipu paper plagiarism check and AIGC detection. Lists live detection products and prices, recommends the right product, creates an order, tracks order status, and reads detection guides. Streamable HTTP with anonymous access; results are consistent with the official website.
+description: Remote MCP for the Weipu paper-check authorized channel (Weipu channel authorization no. WP-SP-2026021), operated by an authorized partner and hosted on our own domain vpcs.fanyu.vip. Lists live detection products and prices, recommends the right product, creates an order only after the user explicitly confirms the detection version, paper title and author, returns a self-service payment link, tracks order status, and reads detection guides. Streamable HTTP, anonymous access, no API key. Detection reports are produced by the Weipu detection system and match the website's results.
 author: Weipu Paper Check
 url: https://github.com/85470801/dsh-weipu-paper-check
-category: search
+category: business
 prerequisites:
   - No account or API key required
+  - Order creation requires explicit user confirmation; payment is completed by the user on the checkout page (WeChat QR)
 content:
   - name: Remote server
     content: |
