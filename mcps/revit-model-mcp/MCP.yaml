@@ -1,7 +1,7 @@
 id: revit-model-mcp
 name: Model MCP
 description: >-
-  Open-source MCP server for Autodesk Revit 2022 to 2027: read, audit and edit live models with 89 tools, one Undo entry per transactional model edit, and a workstation read-only lock.
+  Open-source MCP server for Autodesk Revit 2022 to 2027: read, audit and edit live models, with one Undo entry per transactional model edit and a workstation read-only lock.
 suggest_for:
   filename:
     - "*.rvt"
