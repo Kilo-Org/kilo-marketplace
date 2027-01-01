@@ -1,0 +1,24 @@
+id: geo-keywords
+name: GEO Keywords
+description: See which keywords to target first for AI search.
+author: GeoZ Inc.
+url: https://keywords.geoz.ai/docs#mcp
+category: business
+prerequisites:
+  - An active paid GEO Keywords subscription
+  - A GEO Keywords API key (setup guide at https://keywords.geoz.ai/docs#authentication)
+  - Use a read-only key for free estimates. Scoring spends credits and requires a key with scoring enabled and an approved credit limit.
+content:
+  - name: Remote server (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://keywords.geoz.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer {{GEO_API_KEY}}"
+        }
+      }
+parameters:
+  - name: GEO Keywords API key (without Bearer)
+    key: GEO_API_KEY
+    placeholder: your_geo_keywords_api_key
