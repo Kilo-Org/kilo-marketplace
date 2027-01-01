@@ -1,0 +1,16 @@
+id: weipu-paper-check
+name: Weipu Paper Check
+description: Remote MCP for Weipu paper plagiarism check and AIGC detection. Lists live detection products and prices, recommends the right product, creates an order, tracks order status, and reads detection guides. Streamable HTTP with anonymous access; results are consistent with the official website.
+author: Weipu Paper Check
+url: https://github.com/85470801/dsh-weipu-paper-check
+category: search
+prerequisites:
+  - No account or API key required
+content:
+  - name: Remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://vpcs.fanyu.vip/api/mcp/weipu"
+      }
+parameters: []
