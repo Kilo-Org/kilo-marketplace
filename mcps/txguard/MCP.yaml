@@ -1,0 +1,13 @@
+id: txguard
+name: TxGuard
+description: Open-source pre-sign security checks for AI agent wallets. Simulates unsigned EVM and Solana transactions, tests tokens for honeypots, and screens addresses and EIP-712 signatures. No API key required. Basic checks are free; optional forensic reports are paid with x402.
+author: idioma
+url: https://txguard.app
+category: development
+content:
+  - name: Remote Server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://txguard.app/mcp"
+      }
