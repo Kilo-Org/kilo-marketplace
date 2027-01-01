@@ -1,0 +1,16 @@
+id: drento
+name: Drento
+description: Plan the screens of an app or website from a brief, create matching desktop and mobile layouts, and revise individual screens. Try Drento for free. The MCP connection requires an active subscription.
+author: Drento
+url: https://drento.app/docs/mcp
+category: development
+prerequisites:
+  - Drento account with an active subscription
+  - MCP client with OAuth support
+content:
+  - name: Drento Hosted Remote
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.drento.app/mcp"
+      }
