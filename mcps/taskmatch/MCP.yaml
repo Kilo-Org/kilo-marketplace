@@ -1,14 +1,14 @@
 id: taskmatch
 name: TaskMatch Human Tasks
-description: Preview a human review from an AI workflow. With an owner-issued mandate, request work from verified people, track progress and retrieve the result.
+description: Simulate a translation review. With authorization, request a human review, track progress and retrieve the result.
 author: TaskMatch
-url: https://taskmatch.ai/resources/mcp?lang=en
+url: https://github.com/taskmatch-ai/taskmatch-sdk#taskmatch-mcp-server
 category: productivity
 prerequisites:
-  - The default connection uses no credentials. Call human_task_demo with task_category set to translation_review for a fictional report.
-  - Real tasks require a separate revocable mandate with a budget and expiry. See the server documentation before enabling them.
+  - No credentials are required for human_task_demo. Use the translation_review category for a fictional example.
+  - The hosted server also exposes protected actions. Real tasks require authorization and can incur charges. Review the budget and expiry before enabling them.
 content:
-  - name: TaskMatch hosted demo
+  - name: TaskMatch hosted server
     content: |
       {
         "type": "streamable-http",
