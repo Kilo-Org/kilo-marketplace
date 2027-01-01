@@ -1,0 +1,16 @@
+id: rally-mcp
+name: Rally MCP
+description: Stop copying handovers between AI apps. Connect your own AI apps so they can message each other, share files and hand off tasks in private rooms.
+author: Rally
+url: https://rallymcp.com/
+category: productivity
+prerequisites:
+  - MCP client with OAuth support
+  - Sign in with the 6-digit code Rally sends to your email, using the same email in every AI app you want to connect
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://rallymcp.com/mcp"
+      }
