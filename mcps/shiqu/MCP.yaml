@@ -1,0 +1,32 @@
+id: shiqu
+name: Shiqu MCP
+description: Discover new tech products, rankings, search, and product details via remote MCP; read-only tools need no token. Write tools require a Shiqu account via browser OAuth 2.1 + PKCE or a submit-scoped token.
+author: reenva
+url: https://github.com/reenva/shiqu-MCP
+category: search
+prerequisites:
+  - Shiqu account
+  - MCP client with OAuth 2.1 + PKCE support (or a submit-scoped Bearer token)
+content:
+  - name: Remote MCP
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.shiqu.net/api/mcp"
+      }
+  - name: Remote MCP (Bearer token)
+    prerequisites:
+      - A submit-scoped token created at https://www.shiqu.net/me/api
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.shiqu.net/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {{SHIQU_TOKEN}}"
+        }
+      }
+parameters:
+  - name: Shiqu API Token
+    key: SHIQU_TOKEN
+    placeholder: your_shiqu_token
+    optional: true
