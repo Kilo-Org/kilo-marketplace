@@ -5,6 +5,7 @@ author: Rally
 url: https://rallymcp.com/
 category: productivity
 prerequisites:
+  - MCP client with OAuth support
   - Sign in with the 6-digit code Rally sends to your email, using the same email in every AI app you want to connect
 content:
   - name: Remote MCP
