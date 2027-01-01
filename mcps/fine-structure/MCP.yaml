@@ -1,0 +1,15 @@
+id: fine-structure
+name: Fine Structure
+description: Creates AI agent teams from templates in the user's Fine Structure account, assigns them work and schedules their tasks. Each agent has its own email address and can message its verified owner on WhatsApp and by email. The server also builds, edits and publishes web apps, manages the data stored in them, and can send an app's new leads to TopCRM.
+author: Fine Structure
+url: https://github.com/finestructure-ai/claude-plugin
+category: business
+prerequisites:
+  - Fine Structure account (free plan available at https://finestructure.ai)
+content:
+  - name: Fine Structure hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://finestructure.ai/api/mcp"
+      }
