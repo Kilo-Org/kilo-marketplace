@@ -1,8 +1,8 @@
 id: tomako
 name: Tomako
-description: Tomako is an AI CMO for software founders and small teams. It finds growth opportunities in SEO, GEO, social and creator outreach, then does the work.
+description: Tomako is an all-in-one AI marketing agent that proactively discovers your next growth opportunity and executes it for you, with 100+ built-in marketing tools.
 author: Mindful Go LLC
-url: https://github.com/AIDiyTeams/tomako-agent-plugin
+url: https://github.com/TomakoAI/tomako-agent-plugin
 category: business
 prerequisites:
   - A Tomako account with an existing product
