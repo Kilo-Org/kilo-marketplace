@@ -1,0 +1,21 @@
+id: rowrivet
+name: RowRivet Supplier Price Check
+description: Compare supplier price lists by exact SKU before an ERP import. Flag changes in currency,
+  pack size and pricing unit for review. This read-only local tool accepts up to 100 JSON rows per list.
+author: RowRivet
+url: https://github.com/BillBear/rowrivet-mcp
+category: business
+content:
+  - name: Local checkout
+    prerequisites:
+      - Node.js 22.12 or newer on the MCP host
+      - Clone and review BillBear/rowrivet-mcp. Enter the absolute checkout directory below, using forward slashes.
+    content: |
+      {
+        "command": "node",
+        "args": ["{{ROWRIVET_PATH}}/tools/rowrivet-local.mjs", "--mcp"]
+      }
+parameters:
+  - name: Absolute path to the RowRivet checkout
+    key: ROWRIVET_PATH
+    placeholder: /absolute/path/to/rowrivet-mcp
