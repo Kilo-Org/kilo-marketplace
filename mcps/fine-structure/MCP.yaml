@@ -1,0 +1,15 @@
+id: fine-structure
+name: Fine Structure
+description: Every business gets its own AI workforce. On a system built exactly for it.
+author: Fine Structure
+url: https://github.com/finestructure-ai/claude-plugin
+category: business
+prerequisites:
+  - Fine Structure account (free plan available at https://finestructure.ai)
+content:
+  - name: Fine Structure hosted OAuth server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://finestructure.ai/api/mcp"
+      }
