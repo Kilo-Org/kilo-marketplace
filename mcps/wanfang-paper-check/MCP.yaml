@@ -1,0 +1,17 @@
+id: wanfang-paper-check
+name: Wanfang Paper Check
+description: Remote MCP for the Wanfang paper-check authorized channel (Wanfang platform agent, brand authorization valid 2026-10-01 to 2027-12-31), operated by an authorized partner and hosted on our own domain www.wanfangsvip.com. Lists live detection products and prices per thousand characters, recommends the right product, creates an order only after the user explicitly confirms the detection version, paper title and author, returns a self-service payment link, tracks order status, and reads detection guides. Streamable HTTP, anonymous access, no API key. Detection reports are produced by the Wanfang detection system and match the website's results.
+author: Wanfang Paper Check
+url: https://github.com/85470801/dsh-wanfang-paper-check
+category: business
+prerequisites:
+  - No account or API key required
+  - Order creation requires explicit user confirmation; payment is completed by the user on the checkout page (WeChat QR)
+content:
+  - name: Remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://www.wanfangsvip.com/api/mcp/wanfang"
+      }
+parameters: []
