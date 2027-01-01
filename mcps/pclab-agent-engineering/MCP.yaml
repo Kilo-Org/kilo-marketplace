@@ -1,0 +1,13 @@
+id: pclab-agent-engineering
+name: PC LAB 24 Agent Engineering
+description: Diagnose retry loops, check release evidence and estimate workflow costs. Use anonymous symptoms only. No repository access.
+author: PC LAB 24
+url: https://engineering-mcp.pclab-24.com/
+category: development
+content:
+  - name: Hosted service without authentication
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://engineering-mcp.pclab-24.com/mcp"
+      }
