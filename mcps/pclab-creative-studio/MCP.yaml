@@ -1,0 +1,13 @@
+id: pclab-creative-studio
+name: PC LAB 24 Creative Studio
+description: Compare relative scene costs and export media briefs. Creating a temporary offer requires explicit consent. Purchases require separate Telegram Stars payment.
+author: PC LAB 24
+url: https://creative-mcp.pclab-24.com/
+category: productivity
+content:
+  - name: Hosted service without authentication
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://creative-mcp.pclab-24.com/mcp"
+      }

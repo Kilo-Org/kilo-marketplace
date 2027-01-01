@@ -1,0 +1,13 @@
+id: pclab-business-services
+name: PC LAB 24 Business Services
+description: Compare Dushanbe marketing plans, calculate cost per lead and check a consultation brief. Use aggregate figures without contact details.
+author: PC LAB 24
+url: https://business-mcp.pclab-24.com/
+category: business
+content:
+  - name: Hosted service without authentication
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://business-mcp.pclab-24.com/mcp"
+      }
