@@ -1,0 +1,13 @@
+id: ishine-b2b-catalog-mcp
+name: iShine B2B Catalog MCP
+description: Official MCP server for iShine (Shenzhen iShine Technology Co., Ltd.), an OEM/ODM manufacturer of home-use IPL hair-removal devices and LED light-therapy beauty devices. Tools expose product specifications, MOQ and order terms, return policy, per-model certification scope (FDA 510(k) K222537, CE, IEC 62471) and the factory profile for B2B buyers.
+author: iShine (Shenzhen iShine Technology Co., Ltd.)
+url: https://github.com/WHONOTDESIGNIT/ishine-b2b-mcp
+category: business
+content:
+  - name: Remote (streamable-http)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.iplmanufacturer.com/mcp"
+      }
