@@ -1,0 +1,16 @@
+id: tomako
+name: Tomako
+description: Tomako is an AI CMO for software founders and small teams. It finds growth opportunities in SEO, GEO, social and creator outreach, then does the work.
+author: Mindful Go LLC
+url: https://github.com/AIDiyTeams/tomako-agent-plugin
+category: business
+prerequisites:
+  - A Tomako account with an existing product
+  - Sign in on tomako.ai with Kilo OAuth and choose the product to connect. Basic access is enough to draft a launch brief from a product profile and save it on request.
+content:
+  - name: Remote OAuth
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://tomako.ai/api/mcp"
+      }
