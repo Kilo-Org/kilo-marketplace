@@ -1,6 +1,6 @@
 id: the-beauty-api
 name: The Beauty API
-description: Search cosmetics and skincare products, compare ingredient lists and find products by barcode. Visit https://thebeautyapi.com for catalogue access and documentation.
+description: Search skincare and cosmetics products, ingredient lists and barcodes, and integrate the API into your own application.
 author: The Direct API Pte. Ltd.
 url: https://github.com/thedirectapi/beauty-api-mcp
 category: search
