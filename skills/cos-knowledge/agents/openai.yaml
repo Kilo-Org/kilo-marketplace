@@ -1,0 +1,4 @@
+interface:
+  display_name: "cos-knowledge · Knowledge Management Editor"
+  short_description: "Knowledge Management Editor workflows and outputs"
+  default_prompt: "Use $cos-knowledge to complete this task using the available materials and deliver an actionable result."
