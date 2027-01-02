@@ -1,0 +1,13 @@
+id: drivestock
+name: DriveStock
+description: Looks up industrial drive and automation parts (PLC, inverter, servo, HMI) by manufacturer part number, compares net prices by condition and sends quote requests through DriveStock's hosted MCP endpoint. No login or API key needed.
+author: DriveStock
+url: https://github.com/clemensschmid1/drivestock-mcp
+category: business
+content:
+  - name: DriveStock hosted remote server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://drivestock.eu/api/mcp"
+      }
