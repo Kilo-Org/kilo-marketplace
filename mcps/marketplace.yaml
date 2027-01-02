@@ -75,22 +75,34 @@ items:
           }
   - id: ai2root
     name: AI2ROOT
-    description: CVE, CISA KEV, EPSS and patch-state lookup for AI-stack components. Read-only, six tools; catalog lookups
-      are free and the server includes three free scans per install.
+    description: CVE, CISA KEV, EPSS and patch-state lookup for AI-stack components. Six read-only tools; catalog lookups
+      are free and the server includes three free scans per install. More scans need an AI2ROOT Pro account and
+      AI2ROOT_PRO_API_KEY.
     author: AI2ROOT
     url: https://github.com/AI2ROOT/ai2root-mcp
     category: search
     tags:
       - search
+    prerequisites:
+      - AI2ROOT Pro account (optional; needed for more than three scans per install)
     content:
       - name: NPX
         prerequisites:
           - Node.js 18+
+          - Git
         content: |
           {
             "command": "npx",
-            "args": ["-y", "github:AI2ROOT/ai2root-mcp"]
+            "args": ["-y", "github:AI2ROOT/ai2root-mcp#v0.2.1"],
+            "env": {
+              "AI2ROOT_PRO_API_KEY": "{{AI2ROOT_PRO_API_KEY}}"
+            }
           }
+    parameters:
+      - name: AI2ROOT Pro API key
+        key: AI2ROOT_PRO_API_KEY
+        placeholder: your_ai2root_pro_api_key
+        optional: true
   - id: airbyte-agent-mcp
     name: Airbyte Agent MCP
     description: Connects agents to Airbyte's hosted MCP service for inspecting data connections and operating sync
