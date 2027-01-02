@@ -1,0 +1,21 @@
+id: slovo
+name: Slovo MCP
+description: Search a single Slovo JSON transcript on your device and read matching passages with speaker labels and timestamps. The server is read-only. Your MCP client can read the selected text and may share it with a cloud model.
+author: bigcheburashka
+url: https://github.com/bigcheburashka/slovo-mcp
+category: search
+prerequisites:
+  - A JSON transcript exported from Slovo. Select only a file that the client may read.
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 24 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "@slovoai/slovo-mcp@0.1.0", "--file", "{{SLOVO_EXPORT}}"]
+      }
+parameters:
+  - name: Absolute path to one Slovo JSON export
+    key: SLOVO_EXPORT
+    placeholder: /path/to/transcript.json
