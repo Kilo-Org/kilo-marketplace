@@ -1,0 +1,33 @@
+id: form4api
+name: Form4API
+description: "SEC insider trading data: Form 4 transactions with amendments reconciled and a 10b5-1 plan flag on every trade, Form 144 sale notices, institutional 13F holdings and U.S. House STOCK Act trades. 40 read-only tools."
+author: Form4API
+url: https://github.com/theodor90/form4api-mcp
+category: business
+prerequisites:
+  - "Form4API key from https://www.form4api.com (free key: 500 requests/day, no card, 25 of the 40 tools; the rest need a paid plan)"
+content:
+  - name: Hosted (Streamable HTTP)
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://mcp.form4api.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {{FORM4API_KEY}}"
+        }
+      }
+  - name: NPX
+    prerequisites:
+      - Node.js 18 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "form4api-mcp"],
+        "env": {
+          "FORM4API_KEY": "{{FORM4API_KEY}}"
+        }
+      }
+parameters:
+  - name: Form4API Key
+    key: FORM4API_KEY
+    placeholder: your_form4api_key
