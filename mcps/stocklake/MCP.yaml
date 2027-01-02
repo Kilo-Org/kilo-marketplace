@@ -1,0 +1,16 @@
+id: stocklake
+name: Stocklake
+description: Stock market data for 3,500+ US, European and Asian stocks and ETFs, with prices delayed about 15 minutes, fundamentals, technical indicators, daily history, earnings dates, insider filings and financial statements.
+author: Stocklake
+url: https://github.com/stocklake-dev/stocklake-mcp
+category: business
+prerequisites:
+  - No account needed for 25 calls a day
+  - Free Stocklake account for 100 calls a day
+content:
+  - name: Stocklake hosted server
+    content: |
+      {
+        "type": "streamable-http",
+        "url": "https://api.stocklake.dev/mcp"
+      }
