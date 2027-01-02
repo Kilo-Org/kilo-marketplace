@@ -14,9 +14,11 @@
 // the package rather than a preference. `italic` says whether the package ships a real italic face; a
 // family without one has no italic face, and the renderer does not synthesise one.
 //
-// `FONT_PACKAGES` is the package each family resolves to; the coverage guard maps a Source face back
-// to a family with it. `FONT_BY_SCRIPT` lists the whitelist families that cover a CJK Script; a card painting that Script
-// must lead with one of them. The keys are the values `scriptOfLanguage` returns.
+// `FONT_PACKAGES` is the package each family resolves to; the stage-2 Source coverage guard maps a
+// Source face back to a family with it. `FONT_BY_SCRIPT` lists the whitelist families that cover a
+// CJK Script; a card painting that Script must lead with one of them. The keys are the values
+// `scriptOfLanguage` returns. These exports are for that guard; the local validator reads only
+// `FONTS` and `GENERIC_FAMILIES` and does not infer card script from `meta.language`.
 // Keep this file dependency-free and free of Node built-ins: the validator imports it to enforce
 // the same facts the page states.
 
@@ -34,7 +36,7 @@ export const FONTS = {
   'Noto Sans Arabic': { min: 100, max: 900, italic: false },
   'Noto Sans Thai': { min: 100, max: 900, italic: false },
   'Noto Sans Devanagari': { min: 100, max: 900, italic: false },
-  'Noto Color Emoji': { min: 400, max: 400, italic: false },
+  'Noto Color Emoji': { min: 400, max: 400, italic: false, fallbackOnly: true },
 };
 
 // Generic families carry no installed face and are not legal in a plan font stack. They stay here so
@@ -63,8 +65,8 @@ export const FONT_PACKAGES = {
   'Noto Color Emoji': '@fontsource/noto-color-emoji',
 };
 
-// The phrase a family's `scripts` column in the agent page uses for each script key. The whitelist
-// gate compares this and `FONT_BY_SCRIPT` against that column, so neither is a free-standing copy.
+// The phrase a family's `scripts` column in the agent page uses for each script key. The stage-2
+// coverage guard consumes this and `FONT_BY_SCRIPT`; the local validator does not compare them.
 export const SCRIPT_LABELS = {
   zh: 'Simplified Chinese',
   tc: 'Traditional Chinese',

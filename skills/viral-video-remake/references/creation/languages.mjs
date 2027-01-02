@@ -15,8 +15,7 @@
 //   unit   what one pronunciation unit is: a syllable for a language that spaces its words, one
 //          character for Chinese and Japanese, one syllable block for Korean.
 //   rates  authoring delivery density in units per second, slow / normal / fast. `en`, `zh`, `ja`
-//          and `es` are the four the local estimator reads directly, so a plan measured with it and
-//          a plan measured from this table agree. `de`, `fr`, `pt`, `ko`, `vi`
+//          and `es` have rates from the local estimator's own measurements. `de`, `fr`, `pt`, `ko`, `vi`
 //          and `tr` are placed from one cross-language study's ratios (Coupé et al. 2019, read-aloud
 //          articulation rate) against `en`: that study measures articulation, the estimator measures
 //          a delivery density including pauses, so its absolute numbers cannot be
@@ -57,8 +56,9 @@ export const LANGUAGES = {
 // this sequence.
 export const LANGUAGE_CODES = Object.keys(LANGUAGES);
 
-// The script family a language is set in. The validator compares a CJK typography card's leading
-// face against this family, so the mapping has one home rather than a copy beside that check.
+// The script family a language is set in. The stage-2 Source coverage guard uses this mapping for a
+// CJK typography card's leading face; the local validator does not infer card script from
+// meta.language, because one plan can carry cards in another language.
 export function scriptOfLanguage(language) {
   return { zh: 'zh', 'zh-Hant': 'tc', ja: 'ja', ko: 'ko' }[language] ?? 'latin';
 }

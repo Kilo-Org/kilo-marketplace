@@ -117,7 +117,9 @@ function audioFilter(tracks, duration) {
   if (tracks.length === 1) {
     parts.push(`${labels}apad=whole_dur=${duration},atrim=0:${duration}[aout]`);
   } else {
-    parts.push(`${labels}amix=inputs=${tracks.length}:duration=longest:dropout_transition=0,apad=whole_dur=${duration},atrim=0:${duration}[aout]`);
+    // `data-volume` is a linear gain. amix's default normalize=1 would attenuate every unity track
+    // by the active input count, so keep the sum explicit; the encoder clips if the mix exceeds full scale.
+    parts.push(`${labels}amix=inputs=${tracks.length}:duration=longest:dropout_transition=0:normalize=0,apad=whole_dur=${duration},atrim=0:${duration}[aout]`);
   }
   return parts.join(';');
 }

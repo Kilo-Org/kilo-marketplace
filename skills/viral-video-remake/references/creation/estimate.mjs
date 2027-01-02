@@ -1,28 +1,28 @@
 #!/usr/bin/env node
 // Estimate how many seconds a wording needs at a chosen language and pace.
 //
-//   node references/creation/estimate.mjs --text "<wording>" --language en|zh|ja|es|auto --pace normal --rounding ceil
-//   node references/creation/estimate.mjs --text <file|wording> --language en --rate <units per second> --json
+//   node <skill-dir>/references/creation/estimate.mjs --text "<wording>" --language en|zh|zh-Hant|ja|es|de|fr|pt|id|vi|auto --pace normal --rounding ceil
+//   node <skill-dir>/references/creation/estimate.mjs --text-file <file> --language en --rate <units per second> --json
 //
 // Stage 1 has no Source, so it measures each passage's wording. The unit counters live here; pacing
 // rates come from languages.mjs, the same table plan-values.md states. Both require only this
 // skill's JS runtime.
 //
-// The local estimator counts syllables for en/es, characters plus embedded Latin syllables for
-// zh/ja, and can be told a direct rate. Korean, Turkish and Ukrainian are counted by
-// estimate-units.mjs, which is why --language here accepts only auto|en|zh|ja|es.
+// The local estimator counts syllables for en/es and the Unicode Latin languages de/fr/pt/id; vi
+// counts one token per syllable; zh/zh-Hant/ja count characters plus embedded Latin syllables.
+// Korean, Turkish and Ukrainian are counted by estimate-units.mjs, so this tool refuses them.
 
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGUAGES } from './languages.mjs';
 import { dictionary as cmuPronouncingDictionary } from './cmu-pronouncing-dictionary.mjs';
 
 const HERE = fileURLToPath(import.meta.url);
-const ESTIMATOR_VERSION = 'local-speech-estimate@2';
-const USAGE = `usage: node references/creation/estimate.mjs --text <text|file> [--language auto|en|zh|ja|es]
+const ESTIMATOR_VERSION = 'local-speech-estimate@3';
+const USAGE = `usage: node <skill-dir>/references/creation/estimate.mjs (--text "<wording>" | --text-file <file>) [--language auto|en|zh|zh-Hant|ja|es|de|fr|pt|id|vi]
        [--pace slow|normal|fast | --rate <units/s>] [--rounding none|round|ceil] [--padding <s>] [--json]
-       node references/creation/estimate.mjs --version`;
+       node <skill-dir>/references/creation/estimate.mjs --version`;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -123,9 +123,19 @@ function spanishSyllables(word) {
   return Math.max(1, runs.reduce((sum, run) => sum + spanishVowelNuclei(run), 0));
 }
 
+// Latin-script languages other than Spanish have no local dictionary. Strip combining marks for
+// vowel runs, but keep the letters: an accent is a vowel, not a character to delete. Vietnamese is
+// counted by token below because its orthography already separates syllables with spaces.
+function latinSyllables(word) {
+  const normalized = word.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z]/gu, '');
+  if (!normalized) return 0;
+  const runs = normalized.match(/[aeiouy]+/gu) ?? [];
+  return Math.max(1, runs.length);
+}
+
 export function countSpeechEstimateUnits(text, language) {
   text = normalizeSpeechText(text);
-  if (language === 'zh' || language === 'ja') {
+  if (language === 'zh' || language === 'zh-Hant' || language === 'ja') {
     const characters = /[\p{Script=Han}\u3040-\u30ff]/gu;
     const cjk = (text.match(characters) ?? []).length;
     const latin = words(text.replace(characters, ' '))
@@ -133,11 +143,15 @@ export function countSpeechEstimateUnits(text, language) {
     return cjk + latin.reduce((sum, word) => sum + englishSyllables(word), 0);
   }
   if (language === 'es') return words(text).reduce((sum, word) => sum + spanishSyllables(word), 0);
+  if (language === 'vi') return words(text).length;
+  if (['de', 'fr', 'pt', 'id'].includes(language)) {
+    return words(text).reduce((sum, word) => sum + latinSyllables(word), 0);
+  }
   return words(text).reduce((sum, word) => sum + englishSyllables(word), 0);
 }
 
 function parse(argv) {
-  const allowed = new Set(['--text', '--language', '--pace', '--rate', '--rounding', '--padding']);
+  const allowed = new Set(['--text', '--text-file', '--language', '--pace', '--rate', '--rounding', '--padding']);
   const options = new Map();
   let json = false;
   for (let index = 0; index < argv.length; index++) {
@@ -157,16 +171,19 @@ function parse(argv) {
 
 function readText(options) {
   const raw = options.get('--text');
-  if (raw === undefined) throw new Error('--text is required');
-  const path = resolve(process.cwd(), raw);
+  const file = options.get('--text-file');
+  if (raw !== undefined && file !== undefined) throw new Error('choose --text or --text-file, not both');
+  if (raw === undefined && file === undefined) throw new Error('--text or --text-file is required');
   let text = raw;
-  try {
-    if (statSync(path).isFile()) text = readFileSync(path, 'utf8');
-  } catch {
-    // The argument is inline wording unless it names an existing file.
+  if (file !== undefined) {
+    try {
+      text = readFileSync(resolve(process.cwd(), file), 'utf8');
+    } catch (error) {
+      throw new Error(`${file}: ${error.message}`);
+    }
   }
   const trimmed = text.trim();
-  assert(trimmed.length > 0, '--text is empty');
+  assert(trimmed.length > 0, 'the wording is empty');
   return trimmed;
 }
 
@@ -183,8 +200,8 @@ function resolveRate(policy, language) {
 
 function estimate(text, options) {
   const requestedLanguage = options.get('--language') ?? 'auto';
-  assert(['auto', 'en', 'zh', 'ja', 'es'].includes(requestedLanguage),
-    '--language must be auto, en, zh, ja or es');
+  assert(['auto', 'en', 'zh', 'zh-Hant', 'ja', 'es', 'de', 'fr', 'pt', 'id', 'vi'].includes(requestedLanguage),
+    '--language must be auto, en, zh, zh-Hant, ja, es, de, fr, pt, id or vi');
   const language = requestedLanguage === 'auto' ? detectSpeechEstimateLanguage(text) : requestedLanguage;
   const rateOption = options.get('--rate');
   const pace = options.get('--pace') ?? (rateOption === undefined ? 'normal' : undefined);

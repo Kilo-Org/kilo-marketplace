@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // assemble — validate one plan's returned units and write its final MP4.
 //
-//   node assemble.mjs <plan.json> --manifest <file> --out <file> [--force] [--json]
+//   node <skill-dir>/references/creation/assemble.mjs <plan.json> --manifest <file> --out <file> [--force] [--json]
 //
 // The plan is the content authority; its timeline and segment times are targets. The manifest names
 // the files returned for this plan and the segments each file covers:
@@ -61,7 +61,7 @@ const STREAM_START_TOLERANCE = 0.002;
 // measurable shift between picture and sound.
 const AUDIO_ALIGNMENT_TOLERANCE = 0.025;
 
-const USAGE = 'usage: node assemble.mjs <plan.json> --manifest <file> --out <file> [--force] [--json]';
+const USAGE = 'usage: node <skill-dir>/references/creation/assemble.mjs <plan.json> --manifest <file> --out <file> [--force] [--json]';
 
 class UsageError extends Error {}
 class AssemblyError extends Error {}
@@ -222,7 +222,7 @@ function readManifest(path, plan) {
 function videoProbe(file) {
   return ffprobe([
     '-show_data', '-show_entries',
-    'format=duration,start_time:stream=codec_type,codec_name,profile,level,pix_fmt,width,height,r_frame_rate,avg_frame_rate,color_range,color_space,color_transfer,color_primaries,field_order,time_base,sample_rate,channels,channel_layout,duration,start_time,sample_aspect_ratio,display_aspect_ratio,chroma_location,codec_tag_string,bits_per_raw_sample,extradata:stream_side_data=rotation',
+    'format=duration,start_time:stream=codec_type,codec_name,profile,level,pix_fmt,width,height,r_frame_rate,avg_frame_rate,color_range,color_space,color_transfer,color_primaries,field_order,time_base,sample_rate,channels,channel_layout,duration,start_time,sample_aspect_ratio,display_aspect_ratio,chroma_location,codec_tag_string,bits_per_raw_sample,extradata:stream_side_data=rotation:stream_tags=rotate',
     file,
   ], `cannot probe ${file}`);
 }
@@ -288,9 +288,11 @@ function videoRotation(video) {
   for (const sideData of video.side_data_list ?? []) {
     if (sideData?.rotation === undefined) continue;
     const rotation = Number(sideData.rotation);
-    if (!Number.isFinite(rotation) || rotation !== 0) return sideData.rotation;
+    if (!Number.isFinite(rotation) || rotation !== 0) return Number.isFinite(rotation) ? rotation : sideData.rotation;
   }
-  return 0;
+  // Older returns carry only the legacy tag; the delivery rule refuses that rotation too.
+  const legacy = Number(video.tags?.rotate ?? 0);
+  return Number.isFinite(legacy) ? legacy : 0;
 }
 
 function verifyStartTimes(report, video, audio, what) {

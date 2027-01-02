@@ -1,14 +1,23 @@
 ---
 name: viral-video-remake
-description: Creates finished videos by remaking, recreating, or cloning a reference video (file or link), building from a brief or supplied media, or revising an earlier video. Use when the user wants a video planned, made, or changed, such as product or brand ads, explainers, talking-head or UGC clips, podcasts or street interviews, short dramas, listicles, clips with titles, charts, diagrams, captions, or motion graphics, screen/UI demos, or HTML/CSS animations. Also use when the request only implies a video, e.g. "make me a 30-second clip for this product", "remake this viral video with my brand", or "put this deck into a short film". Do not use for still images or audio-only work.
+description: >-
+  Creates finished videos by remaking, recreating, or cloning a reference video
+  (file or link), building from a brief or supplied media, or revising an
+  earlier video. Use when the user wants a video planned, made, or changed, such
+  as product or brand ads, explainers, talking-head or UGC clips, podcasts or
+  street interviews, short dramas, listicles, clips with titles, charts,
+  diagrams, captions, or motion graphics, screen/UI demos, or HTML/CSS
+  animations. Also use when the request only implies a video, e.g. "make me a
+  30-second clip for this product", "remake this viral video with my brand", or
+  "put this deck into a short film". Do not use for still images or audio-only
+  work.
 metadata:
-  category: design
+  category: creative-media
   source:
     repository: 'https://github.com/Didoo-AI/didoo-skill'
     path: skills/viral-video-remake
     license_path: LICENSE
-    ref: v0.2.0
-    commit: 9575144c4c687d962bd976f290ba77b7f0b72dbb
+    commit: f0138f4c284e8e6608aa4863522531e37a3dfaee
 ---
 
 # Didoo AI
@@ -85,7 +94,7 @@ Stage 1 assembles supplied material only and builds no video; it ends when the p
    For a specific format or craft question, read `references/playbooks/index.md`; it routes to the page
    that owns it.
 
-2. Gather the evidence. A supplied reference is fetched with `yt-dlp`; its words are transcribed
+2. Gather the evidence. A supplied reference is fetched with the reference fetch helper (which calls `yt-dlp`); its words are transcribed
    through the task's Didoo MCP transcription tool and its pictures are read with the local media
    tools. `references/creation/reference-video.md` owns the tools, the transcript, the measured
    picture facts from `measure-reference` and how to record a clone's four notes. With no reference,
@@ -155,14 +164,14 @@ Stage 1 assembles supplied material only and builds no video; it ends when the p
 
    1. Settle structure, wording, claims and style **before** writing; look each class up in
       `plan-values`' Fields table.
-   2. Reference plans: `measure-reference scaffold --out plan.json` then extend its skeleton; else write it.
-   3. In each command, a path beginning `references/` is relative to this skill's directory; plan and
-     evidence paths are relative to your working directory. Run
-     `node references/creation/validate-plan.mjs <plan>.json`,
-      `node references/creation/check-plan-materials.mjs <plan>.json`,
-      `node references/creation/check-plan-timing.mjs <plan>.json`,
-      `node references/creation/check-plan-transcript.mjs <plan>.json` and
-      `node references/creation/check-plan-reference.mjs <plan>.json` once for that plan file;
+   2. Reference plans: use the scaffold command in [Reference video](references/creation/reference-video.md), then extend its skeleton; else write it.
+   3. This skill's `references/...` and scripts live under `<skill-dir>/...`; `plan.json`, `materials/` and `evidence/`
+      are relative to your working directory. Run the commands from that working directory:
+      `node <skill-dir>/references/creation/validate-plan.mjs <plan>.json`,
+      `node <skill-dir>/references/creation/check-plan-materials.mjs <plan>.json`,
+      `node <skill-dir>/references/creation/check-plan-timing.mjs <plan>.json`,
+      `node <skill-dir>/references/creation/check-plan-transcript.mjs <plan>.json` and
+      `node <skill-dir>/references/creation/check-plan-reference.mjs <plan>.json` once for that plan file;
       before applying their reports as **one patch**, review the plan once against the original
       task prompt verbatim. List only material mismatches or omissions with task quotes and plan
       locations; fold sound fixes into that patch.
@@ -226,9 +235,9 @@ hand before the next edit.
 | You need | Use | Do not |
 | --- | --- | --- |
 | A missing browser, ffmpeg or ffprobe in HTML mode | Report the environment gap; the HTML mode uses system tools | Install a browser, a browser package or a third-party render CLI |
-| The reference video itself | `yt-dlp`; `references/creation/reference-video.md` reads what it returns | Substitute another fetch when `yt-dlp` fails |
+| The reference video itself | The reference fetch helper (`yt-dlp`); `references/creation/reference-video.md` reads what it returns | Substitute another fetch when `yt-dlp` fails |
 | Speech timing for a reference | The task's Didoo MCP transcription, whose word times locate phrases and cuts | Guess the timing from a grid |
-| A reference's music | A per-window level table in `evidence/` with the track's minimum, median and maximum stated, measured with `ffmpeg`'s `astats` + `ametadata`, one 0.25 s window per line for a speechless reference; for a spoken reference, listen and record whether a bed is present and can be isolated ([Reference understanding](references/creation/reference-video.md#read-the-music-track)) | Read the level off one peak and one mean, or off a compact graph you have to eyeball — a track that builds still reads as steady that way |
+| A reference's music | `media.mjs levels` writes the per-window table and min/median/max (one 0.25 s window for a speechless reference); for a spoken reference, listen and record whether a bed is present and can be isolated ([Reference understanding](references/creation/reference-video.md#read-the-music-track)) | Read the level off one peak and one mean, or off a compact graph you have to eyeball — a track that builds still reads as steady that way |
 | Which plan entries are required | `references/creation/plan-values.md`'s Fields table for requiredness, `references/creation/plan.example.json` for the shape to fill | Infer requiredness from the example or from memory; add an entry the example does not show; or read the validator's source to recover the field list |
 | A passage with no performance | Leave it empty; an empty rule contributes no picture | Fill it with a stretched still |
 | A camera move or slow motion on supplied material | `components[].motion` or `sourceTime.speed`/`loop`; [Plan values](references/creation/plan-values.md) owns them | Write it into `desc` — that is the direction for a generated take, not a supplied picture |

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-plan-materials — resolve and measure the bytes a plan's material ids name.
 //
-//   node check-plan-materials.mjs <plan.json> [--materials <dir>] [--json]
+//   node <skill-dir>/references/creation/check-plan-materials.mjs <plan.json> [--materials <dir>] [--json]
 //
 // Why this exists. A plan names materials by material id; nothing in the plan or the Source says how
 // large or fast the file behind an id is. One run uploaded a 270×480, 5 fps look-study as a model
@@ -18,10 +18,12 @@
 //
 // Exit 0 every material resolves or its gap is a warning, 1 a file the service would refuse, or an
 // excerpt past its file, fails, 2 usage/IO/dependency. A material that does not resolve is a warning,
-// not an error: the component can be left empty and the gap recorded. A file whose width, total pixels,
-// fps or short edge is out of bounds is an error — the service refuses it and trimming cannot repair
-// it. An excerpt that ends past the file is an error too: the media operation refuses a range beyond
-// the file, so a warning here would only move the stop after the build had started.
+// not an error: the component can be left empty and the gap recorded. A symlink, an unsafe id, an
+// accepted type the service does not accept, and a file whose width, total pixels, fps or short edge
+// is out of bounds are errors — the service refuses them and the local tool must not follow a link
+// or pass an unsupported file. An excerpt that ends past the file is an error too: the media
+// operation refuses a range beyond the file, so a warning here would only move the stop after the
+// build had started.
 //
 // Reads: the plan, `<materials>/<id>.<ext>`, local `probeMedia` for a clip or audio file, and
 // `ffprobe` for a still (a still can carry no duration; its format also
@@ -37,6 +39,7 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { probeMedia } from './media.mjs';
+import { materialIdProblem } from './plan-material-id.mjs';
 
 // The file facts a video reference must meet before a paid request. A provider review refused a 368×640
 // file (235,520 px) while it passed the width floor; 407,696 is the provider's stated total-pixel floor.
@@ -57,22 +60,23 @@ const VIDEO_REFERENCE = {
 // 480×854 pass, 1080×1920 does not.
 const MAX_SHORT_EDGE = 720;
 // A probe reports `hasVideo: true` for a still image too (one frame), so the extension is
-// the cheap kind guard and `ffprobe`'s format is the content guard: a video renamed `.png` must not be
-// accepted as a still, and a still renamed `.mp4` must not be accepted as a clip.
+// the cheap type guard and `ffprobe`'s format is the content guard: a video renamed `.png` must not be
+// accepted as a still, and a still renamed `.mp4` must not be accepted as a clip. The accepted
+// types are the asset store's fixed list in supplied-media.md; stage 1 prepares them.
 const EXTENSIONS = {
-  image: new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.heic', '.heif', '.bmp', '.tif', '.tiff']),
-  clip: new Set(['.mp4', '.mov', '.m4v', '.webm', '.mkv', '.avi', '.mpg', '.mpeg']),
-  audio: new Set(['.wav', '.mp3', '.aac', '.flac', '.ogg', '.opus', '.aiff', '.aif']),
+  image: new Set(['.jpg', '.jpeg', '.png']),
+  clip: new Set(['.mp4', '.mov']),
+  audio: new Set(['.wav', '.mp3', '.m4a', '.aac']),
 };
 const STILL_FORMATS = new Set([
-  'image2', 'jpeg_pipe', 'png_pipe', 'webp_pipe', 'gif', 'tiff_pipe', 'bmp_pipe', 'heif', 'avif',
+  'image2', 'jpeg_pipe', 'png_pipe',
 ]);
 
 const args = process.argv.slice(2);
 
 function usage(message) {
   console.error(message);
-  console.error('usage: node check-plan-materials.mjs <plan.json> [--materials <dir>|--materials=<dir>] [--json]');
+  console.error('usage: node <skill-dir>/references/creation/check-plan-materials.mjs <plan.json> [--materials <dir>|--materials=<dir>] [--json]');
   process.exit(2);
 }
 
@@ -138,18 +142,19 @@ function note(key, message) {
 }
 
 function findFile(id) {
-  if (typeof id !== 'string' || id === '' || id === '.' || id === '..'
-      || id.includes('/') || id.includes('\\') || id.includes('\0')) {
-    return { problem: `material id ${JSON.stringify(id)} is not a safe file name` };
-  }
-  let names;
+  const idProblem = materialIdProblem(id);
+  if (idProblem) return { error: `material id ${JSON.stringify(id)} ${idProblem}` };
+  let entries;
   try {
-    names = readdirSync(materialsDir, { withFileTypes: true })
-      .filter((entry) => (entry.isFile() || entry.isSymbolicLink()) && entry.name.startsWith(`${id}.`))
-      .map((entry) => entry.name);
+    entries = readdirSync(materialsDir, { withFileTypes: true });
   } catch {
-    names = [];
+    entries = [];
   }
+  const symlink = entries.find((entry) => entry.name.startsWith(`${id}.`) && entry.isSymbolicLink());
+  if (symlink) return { error: `material ${id} is a symlink; copy its bytes into ${materialsDir}` };
+  const names = entries
+    .filter((entry) => entry.isFile() && entry.name.startsWith(`${id}.`))
+    .map((entry) => entry.name);
   if (names.length === 0) return { problem: `unresolved: ${materialsDir}/${id}.* does not exist` };
   if (names.length > 1) return { problem: `ambiguous: ${names.join(', ')} all claim ${id}` };
   return { file: join(materialsDir, names[0]) };
@@ -299,6 +304,10 @@ function checkUse(entry, use, facts) {
 
 for (const entry of materials.values()) {
   const located = findFile(entry.id);
+  if (located.error) {
+    entry.uses.forEach((use) => report(`${entry.id}:located`, `${use.path} material ${entry.id}: ${located.error}`));
+    continue;
+  }
   if (located.problem) {
     entry.uses.forEach((use) => note(`${entry.id}:located`, `${use.path} material ${entry.id}: ${located.problem}`));
     continue;
@@ -306,7 +315,7 @@ for (const entry of materials.values()) {
   entry.file = located.file;
   const extension = extname(entry.file).toLowerCase();
   if (!EXTENSIONS[entry.kind]?.has(extension)) {
-    entry.uses.forEach((use) => note(`${entry.id}:extension`, `${use.path} material ${entry.id}: kind ${entry.kind} does not match ${extension || 'no extension'}`));
+    entry.uses.forEach((use) => report(`${entry.id}:extension`, `${use.path} material ${entry.id}: kind ${entry.kind} does not accept ${extension || 'no extension'} (accepted: ${[...EXTENSIONS[entry.kind]].join(', ')})`));
     continue;
   }
   let facts;

@@ -52,7 +52,7 @@ promising a transparent subject.
 
 The first message names every supplied file with a URL and a file name; the task may also give an
 id for it. **One flow covers every material this plan names**: take it into the working directory
-and prepare the rendition — **short edge ≤720 pixels**, and for a model video at least the
+and prepare the rendition and accepted type — **short edge ≤720 pixels**, and for a model video at least the
 provider's total-pixel floor — then write those bytes at `materials/<id>.<ext>` and write that id in
 the plan. When the task gives no id, choose a stable local id for the bytes; it must meet the
 filename constraints in [plan values](plan-values.md) and is the material's name throughout this
@@ -85,7 +85,9 @@ field.
 
 The asset service accepts these fixed types for plan materials: `image/png`, `image/jpeg`,
 `video/mp4`, `video/quicktime`, `audio/wav`, `audio/mpeg`, `audio/mp3`, `audio/mp4` and `audio/aac`.
-Convert any other type to an accepted one before upload; never rename a file to claim another type.
+Stage 1 prepares the bytes in one of these types (the accepted extensions are `.png`/`.jpg`/`.jpeg`,
+`.mp4`/`.mov`, and `.wav`/`.mp3`/`.m4a`/`.aac`); stage 2 uploads the prepared bytes without
+converting them. Convert any other type before upload; never rename a file to claim another type.
 There is currently no file-size limit, so do not downscale or split a material solely for upload.
 
 Upload creation is not idempotent, does not remove abandoned `INIT` assets and does not deduplicate

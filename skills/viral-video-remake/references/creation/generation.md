@@ -24,7 +24,7 @@ For a first generation, request every segment and keep each returned MP4 with th
 it. Measure every returned segment or dependency-group file and record its actual duration and boundary
 with those inputs in the local reuse record.
 For a revision, request only the segments whose complete render inputs changed. That includes `desc`,
-references, material bytes and their asset mapping, wording, segment target durations, typography,
+references, material bytes, wording, segment target durations, typography,
 windows, motion, audio, canvas, frame rate, the selected model and resolution, the request's target and
 renderer route. If material bytes change, upload the new bytes; do not reuse the old asset id. When the
 user asks for a new take, request that segment again even if its inputs did not change. A change to the
@@ -40,11 +40,15 @@ create a segment or group cache; its measured actual length is what is delivered
 
 ## Keep the local reuse record
 
-The local reuse record is execution state, not plan content. For each target unit it holds the plan
-file and its fingerprint, the requested segment ids, the unit's complete render-input fingerprint, the
-model, resolution, the request's version and renderer route, the asset mapping, the idempotency key,
-the returned `renderId` and status, the downloaded unit file path, the returned unit's measured
-duration and boundary, and the delivery profile version. It does not hold internal take/window timing
+The local reuse record is execution state for one requirement, not plan content; the requirement's
+complete plan files share it. For each target unit it holds the source plan file and its fingerprint as
+provenance, the requested segment ids, the unit's complete render-input fingerprint, the model,
+resolution, the request's version and renderer route, the asset mapping, the idempotency key, the
+returned `renderId` and status, the downloaded unit file path, the returned unit's measured duration and
+boundary, and the delivery profile version. The render-input fingerprint identifies material by its
+bytes, not by the uploaded assetId; the plan file name is provenance, not an input to reuse. Each
+distinct reuse identity has its own entry; identical identities share one, while the same segment ids
+with different render inputs do not overwrite one another. It does not hold internal take/window timing
 or request spans the renderer did not return, and it never writes back into the plan. The
 `didoo.assembly@1` manifest is a separate selection of unit files for one assembly.
 
@@ -54,13 +58,15 @@ Only `didoo_render_create` is billed in this flow. Before the first call for a t
 take, show the user the target, model, resolution and estimated credits, and obtain explicit consent.
 The other MCP calls used here — asset uploads and lists, the optional Brand Kit read and `didoo_render_get` —
 are free and need no separate payment approval. A retry of the same approved request with the same
-idempotency key needs no fresh consent; a different target, model or resolution, a changed plan or a
-new take does.
+idempotency key needs no fresh consent; a target that must be newly generated—because the requested
+target, content, model or resolution changed, or because the user asks for a new take—does. A unit
+reused from the local reuse record is not a new paid target.
 
 The model and resolution are the user's choices. Use the model's displayed name from the public
 pricing page's "What each video model costs" section at <https://didoo.ai/pricing>; the service resolves
-that name. Read the current published rate and estimate from the target's planned seconds. If the page
-is unavailable or the length is uncertain, say so and do not present a number as a quote. When the
+that name. Read the current published rate and estimate from the planned seconds of the target units
+that will be newly generated. If the page is unavailable or the length is uncertain, say so and do not
+present a number as a quote. When the
 user has not chosen a model, recommend one from the models currently offered at the plan's resolution,
 based on the piece's style, requirements and current rates; the user still chooses. Resolution is the
 plan's `meta.resolution`. If the user chooses another resolution, change the plan and revalidate before
@@ -70,9 +76,10 @@ the request; existing segment and group units no longer match.
 
 After the user approves, ensure every material the plan references has a current assetId before the
 request that carries the plan. The plan names local files; the request must name the user's stored
-assets. Reuse the assetId in this plan's local reuse record while the material's bytes and mapping are
-unchanged; upload only when no completed mapping exists or the bytes changed. Do not upload again
-merely because the target changed: the service does not deduplicate files.
+assets. Reuse the assetId recorded for this plan and material in the local reuse record while the
+material's bytes and mapping are unchanged; upload only when no completed mapping exists or the bytes
+changed. Do not upload again merely because the target changed: the service does not deduplicate
+files.
 
 For each material that needs an upload, call `didoo_asset_create_upload`, upload the file to the
 returned address with the returned headers, then call `didoo_asset_complete_upload`. Keep the
@@ -81,8 +88,8 @@ material id. In the request copy, replace only the local material `id` inside ea
 (`segments[].components[].material.id` and `generation[].references[].material.id`) with the
 assetId; leave component and segment ids, `placeholder.references[]`, character names and every other
 field unchanged, even when a string matches a material id. Do not add an execution field to the plan.
-The file must already have an accepted media type and the prepared rendition; [supplied media](supplied-media.md)
-owns the types and preparation.
+The file must already have an accepted media type and the prepared rendition; stage 1 owns the
+types and preparation, and [supplied media](supplied-media.md) owns the accepted list.
 
 This upload API is not idempotent. Each `didoo_asset_create_upload` makes a new asset id; a failed attempt
 leaves its id unusable and uncleaned. If create, PUT or complete fails, start that material again with
@@ -130,21 +137,24 @@ user's consent and a new key.
 
 The plan remains the content authority; its timeline and segment times are targets. Keep segment and
 dependency-group files and the local reuse record outside the plan; do not add execution fields. A
-dependency group is kept and reused as a group. Keep different plan files' returned units and local
-reuse records separate; equal segment ids in two plan files are different renders. A target is part of
-a unit's reuse inputs: the segments requested together are one unit, and their returned file is reused
-only as that unit. A whole-film result is delivered as one film and never becomes segment cache.
+dependency group is kept and reused as a group. A requirement's complete plan files share the
+returned-unit reuse record. Another plan file in the same requirement may reuse a target unit only when
+the requested target and complete render inputs match; plan filenames are provenance, and equal segment
+ids alone do not establish a match. Never reuse returned units across requirements. Each plan still
+keeps its own assembly manifest. A target is part of a unit's reuse inputs: the segments requested
+together are one unit, and their returned file is reused only as that unit. A whole-film result is
+delivered as one film and never becomes segment cache.
 
 Every returned unit must use the plan canvas and `timeline.frameRate`; previews, segment, group and
 whole-film returns share that rule, but their actual length is measured from the returned file rather
 than forced to the plan target. Do not invent a different output rate.
 
-Use the shipped `references/creation/assemble.mjs` to validate and combine the returned files. It reads
+Use the shipped `<skill-dir>/references/creation/assemble.mjs` to validate and combine the returned files. It reads
 the plan, a `didoo.assembly@1` manifest and `--out`. The manifest is an assembly input, not plan
 content: `{ "format": "didoo.assembly@1", "units": [{ "segments": ["hook"], "file": "returns/hook.mp4" }] }`.
 Each unit's `segments` is a contiguous run in plan order; together the units cover every segment once.
 File paths resolve relative to the manifest. Run it as
-`node references/creation/assemble.mjs plan.json --manifest assembly.json --out final.mp4`.
+`node <skill-dir>/references/creation/assemble.mjs plan.json --manifest assembly.json --out final.mp4`.
 
 The assembler requires each unit's container and video start at zero, sound aligned to the picture except
 for legal codec priming, square pixels and the plan canvas's display aspect, no rotation, and matching

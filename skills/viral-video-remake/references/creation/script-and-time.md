@@ -96,28 +96,29 @@ The reference timeline remains useful for understanding rhythm and relationships
 establishes their actual timing. Even unchanged words may take a different amount of time with a new
 speaker or delivery.
 
-`node references/creation/estimate.mjs` is stage 1's local speech estimator. It counts pronunciation
+`node <skill-dir>/references/creation/estimate.mjs` is stage 1's local speech estimator. It counts pronunciation
 units and estimates how many seconds they need at the chosen language and pace, using local
 computation:
 
 ```bash
-node references/creation/estimate.mjs --text "You expect me to type every coffee?" --language en --pace normal --rounding ceil
-node references/creation/estimate.mjs --text "<the wording, in its own language>" --language zh --pace fast --rounding round
+node <skill-dir>/references/creation/estimate.mjs --text "You expect me to type every coffee?" --language en --pace normal --rounding ceil
+node <skill-dir>/references/creation/estimate.mjs --text "<the wording, in its own language>" --language zh --pace fast --rounding round
 ```
 
 Stage 1 has no Source, so it measures each passage's own wording with `--text` — one call per
-passage.
+passage. `--text` is literal wording; if the wording is stored in a file, pass `--text-file <path>`
+instead.
 
 Anchors (`@name`, `@{name}`, `@/name`) are not spoken wording. Strip them before measuring, and give
 intended silence its time through `--padding` or the passage's frames; a pause is never written into
 the plan's wording.
 
 The plan's `meta.language` decides how a passage is measured. The local estimator counts `en`, `zh`,
-`ja` and `es` itself. For `de`, `fr`, `pt`, `id` and `vi`, measure with `--language en --rate <the
-normal rate in references/creation/plan-values.md>`; for `ko`, `tr` and `uk`, run
-`node references/creation/estimate-units.mjs --language ko|tr|uk --text "<the wording>"` and divide by
+`zh-Hant`, `ja`, `es`, `de`, `fr`, `pt`, `id` and `vi` itself; `vi` uses one authored token per
+syllable. For `ko`, `tr` and `uk`, run
+`node <skill-dir>/references/creation/estimate-units.mjs --language ko|tr|uk --text "<the wording>"` and divide by
 the same table's rate. Never pass `--language auto`: it guesses from the words, and a French or
-Turkish passage reads as Spanish. The estimator reports its counter's own language, not the plan's.
+Turkish passage reads as Spanish. The estimator reports the counter's language, not the plan's.
 Keep one delivery density across the piece.
 
 Choose `--pace slow|normal|fast` from the intended delivery: conversational explanation may suit
@@ -158,7 +159,7 @@ take those seconds once, convert to whole frames (`frames = round(seconds × fps
 Changing a passage's wording reopens its timing decision. Re-measure the affected wording and update
 its `duration`, the direction's stated finish and the take span together; new words with the old
 seconds are a plan defect, even when the text still fits the same segment count. Run
-`node references/creation/check-plan-timing.mjs plan.json` before handover. It is advisory: a `normal`
+`node <skill-dir>/references/creation/check-plan-timing.mjs plan.json` before handover. It is advisory: a `normal`
 warning means only fast delivery fits the estimated pace, and a fast warning means even that estimate
 is tight. Neither proves what a generated take will deliver. If the direction calls for fast delivery
 and the passage is sized for that pace, keep it; otherwise adjust the passage where you are free to.
@@ -167,7 +168,7 @@ open or choose a generation mode that can fit; do not add a fast-delivery prompt
 estimate pass.
 
 **Audio-only narration**: when the narration audio is supplied, measure the file with
-`node references/creation/media.mjs probe <file>` (or `ffprobe`) and write its real duration. When
+`node <skill-dir>/references/creation/media.mjs probe <file>` (or `ffprobe`) and write its real duration. When
 the narration is generated (VoiceDesign/VoiceClone), the local estimator sets its duration and the
 renderer resolves the actual audio length internally; the local agent records only the returned
 unit's actual duration in its local reuse record, not in the plan. **Visible speaking takes** are

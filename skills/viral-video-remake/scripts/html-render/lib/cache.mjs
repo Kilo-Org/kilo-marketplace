@@ -94,7 +94,11 @@ export function storeCached(key, outputPath) {
     renameSync(temporary, target);
     pruneCache(directory);
   } catch {
-    rmSync(temporary, { force: true });
+    try {
+      rmSync(temporary, { force: true });
+    } catch {
+      // A cache path that cannot be removed must not fail an already delivered MP4.
+    }
   }
 }
 

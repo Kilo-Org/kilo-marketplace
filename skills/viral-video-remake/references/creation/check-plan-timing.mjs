@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-plan-timing — advisory: report a speaking target that its own local estimate says may be tight.
 //
-//   node check-plan-timing.mjs <plan.json> [--segment <id>] [--json] [--strict]
+//   node <skill-dir>/references/creation/check-plan-timing.mjs <plan.json> [--segment <id>] [--json] [--strict]
 //
 // Why this exists. A plan's hook was revised from a 1.739 s line to a 3.478 s line, but its 3.0 s
 // passage target and its 2.5 s spoken finish stayed. Stage 2 spent a paid build and delivered the line
@@ -30,16 +30,16 @@
 // Exit 1: a warning under --strict, or an unusable duration value. Exit 2: usage/IO/dependency.
 //
 // Reads: the plan, `references/creation/plan-text.mjs` for the spoken wording, `languages.mjs` for the
-// language table and rates, `estimate.mjs` for en/zh/ja/es and for the counted languages through its
-// English syllable counter, and `references/creation/estimate-units.mjs` for ko/tr/uk. No network.
+// language table and rates, `estimate.mjs` for en/zh/zh-Hant/ja/es/de/fr/pt/id/vi, and
+// `references/creation/estimate-units.mjs` for ko/tr/uk. No network.
 //
-// A repeated `(language, pace, text)` reuses its estimate from a temporary cache. The cache is
-// advisory only: a miss recomputes exactly as before, and a cache error never changes the verdict.
+// A repeated `(language, pace, text)` reuses its estimate from a private per-user cache. The cache
+// is advisory only: a miss recomputes exactly as before, and a cache error never changes the verdict.
 
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGUAGES } from './languages.mjs';
@@ -48,20 +48,18 @@ import { plainWording } from './plan-text.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const UNITS = join(HERE, 'estimate-units.mjs');
 const ESTIMATE = join(HERE, 'estimate.mjs');
-const COUNTED = new Set(['en', 'zh', 'ja', 'es']);
-const ARGUMENT_LANGUAGES = new Set(['de', 'fr', 'pt', 'id', 'vi']);
+const COUNTED = new Set(['en', 'zh', 'zh-Hant', 'ja', 'es', 'de', 'fr', 'pt', 'id', 'vi']);
 const UNIT_LANGUAGES = new Set(['ko', 'tr', 'uk']);
 
 function isKnownLanguage(language) {
-  const code = language === 'zh-Hant' ? 'zh' : language;
-  return COUNTED.has(code) || ARGUMENT_LANGUAGES.has(code) || UNIT_LANGUAGES.has(code);
+  return COUNTED.has(language) || UNIT_LANGUAGES.has(language);
 }
 
 const args = process.argv.slice(2);
 
 function usage(message) {
   console.error(message);
-  console.error('usage: node check-plan-timing.mjs <plan.json> [--segment <id>|--segment=<id>] [--json] [--strict]');
+  console.error('usage: node <skill-dir>/references/creation/check-plan-timing.mjs <plan.json> [--segment <id>|--segment=<id>] [--json] [--strict]');
   process.exit(2);
 }
 
@@ -129,43 +127,34 @@ function countUnits(language, text, pace) {
 }
 
 function estimate(language, text, pace) {
-  let code = language;
-  if (language === 'zh-Hant') code = 'zh';
-  if (COUNTED.has(code)) {
+  if (COUNTED.has(language)) {
     try {
       const output = execFileSync(process.execPath, [
-        ESTIMATE, '--text', text, '--language', code, '--pace', pace, '--json',
+        ESTIMATE, '--text', text, '--language', language, '--pace', pace, '--json',
       ], { encoding: 'utf8' });
       const parsed = JSON.parse(output);
       if (!Number.isFinite(parsed.seconds)) throw new Error('no seconds in estimate output');
       return parsed.seconds;
     } catch (error) {
       const detail = error.stderr?.toString().trim() || error.message;
-      throw new Error(`${code} estimate failed: ${detail}`);
+      throw new Error(`${language} estimate failed: ${detail}`);
     }
   }
-  if (ARGUMENT_LANGUAGES.has(code)) {
-    try {
-      const output = execFileSync(process.execPath, [
-        ESTIMATE, '--text', text, '--language', 'en', '--rate',
-        String(LANGUAGES[code].rates[pace]), '--json',
-      ], { encoding: 'utf8' });
-      const parsed = JSON.parse(output);
-      if (!Number.isFinite(parsed.seconds)) throw new Error('no seconds in estimate output');
-      return parsed.seconds;
-    } catch (error) {
-      const detail = error.stderr?.toString().trim() || error.message;
-      throw new Error(`${code} estimate failed: ${detail}`);
-    }
-  }
-  if (UNIT_LANGUAGES.has(code)) return countUnits(code, text, pace);
+  if (UNIT_LANGUAGES.has(language)) return countUnits(language, text, pace);
   throw new Error(`language "${language}" is not in the plan language table`);
 }
 
 const CACHE_FORMAT = 'didoo.plan-timing-cache@1';
 const CACHE_LIMIT = 4096;
+function cacheDirectory() {
+  if (process.platform === 'darwin') return join(homedir(), 'Library', 'Caches', 'didoo');
+  if (process.platform === 'win32') {
+    return join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'didoo');
+  }
+  return join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'didoo');
+}
 const CACHE_FILE = process.env.DIDOO_PLAN_TIMING_CACHE
-  || join(tmpdir(), `didoo-plan-timing-${process.getuid?.() ?? 'user'}.json`);
+  || join(cacheDirectory(), `plan-timing-${process.getuid?.() ?? 'user'}.json`);
 const cache = new Map();
 let estimatorVersion = null;
 let cacheHits = 0;
@@ -180,6 +169,9 @@ function loadCache() {
     estimatorVersion = execFileSync(process.execPath, [ESTIMATE, '--version'], { encoding: 'utf8' })
       .split(/\r?\n/u)[0]
       .trim();
+    const info = lstatSync(CACHE_FILE);
+    if (!info.isFile()) return;
+    if (typeof process.getuid === 'function' && info.uid !== process.getuid()) return;
     const saved = JSON.parse(readFileSync(CACHE_FILE, 'utf8'));
     if (saved?.format === CACHE_FORMAT && saved?.estimator === estimatorVersion
       && saved.values && typeof saved.values === 'object') {
@@ -220,18 +212,22 @@ function cachedEstimate(language, text, pace) {
 
 function saveCache() {
   if (!cacheChanged || !estimatorVersion) return;
+  let temporary;
   try {
-    mkdirSync(dirname(CACHE_FILE), { recursive: true });
+    mkdirSync(dirname(CACHE_FILE), { recursive: true, mode: 0o700 });
     const body = JSON.stringify({
       format: CACHE_FORMAT,
       estimator: estimatorVersion,
       values: Object.fromEntries(cache),
     });
-    const temporary = `${CACHE_FILE}.${process.pid}.tmp`;
-    writeFileSync(temporary, `${body}\n`);
+    temporary = `${CACHE_FILE}.${process.pid}.${Date.now()}.tmp`;
+    writeFileSync(temporary, `${body}\n`, { mode: 0o600, flag: 'wx' });
     renameSync(temporary, CACHE_FILE);
   } catch {
     // See above: a failed write may cost time, never a verdict.
+    if (temporary !== undefined) {
+      try { rmSync(temporary, { force: true }); } catch {}
+    }
   }
 }
 

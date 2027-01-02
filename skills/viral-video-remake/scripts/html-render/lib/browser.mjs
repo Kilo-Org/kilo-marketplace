@@ -147,26 +147,28 @@ export async function launchBrowser({ width, height, browserPath }) {
     '--proxy-bypass-list=<-loopback>',
     '--hide-scrollbars',
     '--mute-audio',
-    '--allow-file-access-from-files',
+    // No --allow-file-access-from-files: the HTML contract forbids fetch/XHR, and the flag exposes every local file.
     `--window-size=${width},${height}`,
     'about:blank',
   ];
   const child = spawn(browserPath, args, { stdio: ['ignore', 'ignore', 'pipe'] });
   let stderr = '';
+  let stderrHandler;
   let cdp;
   try {
     const endpoint = await new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         reject(new Error(`browser did not expose a DevTools endpoint: ${stderr.trim() || 'no output'}`));
       }, 30_000);
-      child.stderr.on('data', (chunk) => {
-        stderr += chunk.toString();
+      stderrHandler = (chunk) => {
+        if (stderr.length < 64 * 1024) stderr += chunk.toString();
         const match = /DevTools listening on (ws:\/\/\S+)/.exec(stderr);
         if (match) {
           clearTimeout(timer);
           resolve(match[1]);
         }
-      });
+      };
+      child.stderr.on('data', stderrHandler);
       child.on('error', (error) => {
         clearTimeout(timer);
         reject(error);
@@ -176,6 +178,8 @@ export async function launchBrowser({ width, height, browserPath }) {
         reject(new Error(`browser exited before opening DevTools (status ${code}): ${stderr.trim()}`));
       });
     });
+    child.stderr.removeListener('data', stderrHandler);
+    child.stderr.resume();
 
     cdp = new CDP(endpoint);
     const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
@@ -209,7 +213,16 @@ export async function launchBrowser({ width, height, browserPath }) {
       },
     };
   } catch (error) {
-    if (child.exitCode === null) child.kill();
+    if (child.exitCode === null) {
+      child.kill();
+      await new Promise((resolve) => {
+        const timer = setTimeout(resolve, 2000);
+        child.once('exit', () => {
+          clearTimeout(timer);
+          resolve();
+        });
+      });
+    }
     cdp?.close();
     try {
       rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });

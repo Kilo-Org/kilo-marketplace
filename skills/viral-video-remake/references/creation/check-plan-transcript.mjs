@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-plan-transcript — name a transcript passage the plan no longer carries.
 //
-//   node check-plan-transcript.mjs <plan.json> [--transcript <path>]
+//   node <skill-dir>/references/creation/check-plan-transcript.mjs <plan.json> [--transcript <path>]
 //     [--fidelity <path>] [--strict] [--expect-wordless --reason <why>]
 //
 // Why this exists. A clone run read a nine-passage transcript, wrote eight turns, and handed over;
@@ -13,7 +13,7 @@
 // order, performance, whether a deliberate rewrite is intended, or whether the passage is audible;
 // those are the plan's or reader's judgement. An intended speech change is declared once in the
 // evidence/fidelity.json `speech` entry with the user's quote, not repeated as a gate flag.
-// A transcript left under references/ outside the checked name is named, not silently ignored.
+// A transcript left under evidence/ outside the checked name is named, not silently ignored.
 // `--expect-wordless` is an explicit author assertion for a plan that carries no
 // turns; it never applies when a turn exists, and it prints the skip it is asserting.
 //
@@ -21,18 +21,17 @@
 //
 // Reads: the plan, the optional fidelity ledger (`--fidelity`, default <planDir>/evidence/fidelity.json)
 // for a declared speech change, and, unless --expect-wordless, the transcript under the single
-// `references/<ref>/transcript.json`, or `<planDir>/evidence/transcript.json` when the tree has none
-// (or --transcript). No network, CLI, or project source.
+// `evidence/<ref>/transcript.json` (or --transcript). No network, CLI, or project source.
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
-import { countOccurrences, normalizeTranscriptText as normalize } from './transcript-match.mjs';
+import { countOccurrences, normalizePlanText, normalizeTranscriptText } from './transcript-match.mjs';
 
 const args = process.argv.slice(2);
 
 function usage(message) {
   console.error(message);
-  console.error('usage: node check-plan-transcript.mjs <plan.json> [--transcript <path>|--transcript=<path>] [--fidelity <path>|--fidelity=<path>] [--strict] [--expect-wordless --reason <why>]');
+  console.error('usage: node <skill-dir>/references/creation/check-plan-transcript.mjs <plan.json> [--transcript <path>|--transcript=<path>] [--fidelity <path>|--fidelity=<path>] [--strict] [--expect-wordless --reason <why>]');
   process.exit(2);
 }
 
@@ -122,27 +121,22 @@ if (expectWordless) {
   process.exit(0);
 }
 
-// The tree keeps a reference's transcript under references/<ref>/transcript.json; the older
-// examples also wrote evidence/transcript.json. Prefer the direct evidence file, then accept exactly
-// one reference transcript; multiple references are ambiguous, so say which one to pass.
+// The tree keeps a reference's transcript under evidence/<ref>/transcript.json. Accept exactly one
+// reference transcript; multiple references are ambiguous, so say which one to pass.
 function defaultTranscript() {
-  const referencesDir = join(planDir, 'references');
+  const evidenceDir = join(planDir, 'evidence');
   const found = [];
-  const direct = join(referencesDir, 'transcript.json');
-  if (existsSync(direct)) found.push(direct);
   try {
-    for (const entry of readdirSync(referencesDir, { withFileTypes: true })) {
+    for (const entry of readdirSync(evidenceDir, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
-      const candidate = join(referencesDir, entry.name, 'transcript.json');
+      const candidate = join(evidenceDir, entry.name, 'transcript.json');
       if (existsSync(candidate)) found.push(candidate);
     }
   } catch {
-    // No references directory: the evidence fallback below may still have the transcript.
+    // No evidence directory: the caller reports the missing transcript.
   }
   if (found.length === 1) return { path: found[0] };
   if (found.length > 1) return { multiple: found };
-  const evidence = join(planDir, 'evidence', 'transcript.json');
-  if (existsSync(evidence)) return { path: evidence };
   return {};
 }
 
@@ -159,7 +153,7 @@ function looseTranscripts() {
       else if (entry.isFile() && /^transcript.*\.json$/iu.test(entry.name)) loose.push(full);
     }
   };
-  walk(join(planDir, 'references'));
+  walk(join(planDir, 'evidence'));
   return loose;
 }
 
@@ -191,6 +185,9 @@ try {
   transcript = JSON.parse(readFileSync(transcriptPath, 'utf8'));
 } catch (error) {
   if (error.code === 'ENOENT') {
+    if (transcriptArg !== undefined) {
+      usage(`${transcriptPath}: transcript file not found`);
+    }
     console.log(`plan-transcript — ${planPath}`);
     console.log(`  skip  no transcript at ${transcriptPath}`);
     process.exit(0);
@@ -219,11 +216,11 @@ const turnText = plan.segments
   .map((turn) => turn?.text)
   .filter((text) => typeof text === 'string')
   .join(' ');
-const spoken = normalize(turnText);
+const spoken = normalizePlanText(turnText);
 
 const byWording = new Map();
 for (const passage of transcript.passages) {
-  const key = normalize(passage.text);
+  const key = normalizeTranscriptText(passage.text);
   if (key === '') continue;
   if (!byWording.has(key)) byWording.set(key, []);
   byWording.get(key).push(passage);

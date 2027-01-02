@@ -24,7 +24,7 @@ const BLOCKED_BROWSER_FEATURES = `(() => {
       return false;
     }
   };
-  for (const name of ['Worker', 'SharedWorker']) {
+  for (const name of ['Worker', 'SharedWorker', 'RTCPeerConnection', 'webkitRTCPeerConnection']) {
     const constructor = function () { fail(name); };
     if (!block(window, name, constructor)) {
       try { window[name] = constructor; } catch {}
@@ -63,7 +63,7 @@ async function main() {
     allowPositionals: true,
   });
   if (positionals.length !== 1) {
-    throw new Error('usage: node render.mjs <project-dir> --out <file.mp4> [--entry index.html] [--width N --height N --fps N --duration S] [--check] [--no-cache]');
+    throw new Error('usage: node <skill-dir>/scripts/html-render/render.mjs <project-dir> --out <file.mp4> [--entry index.html] [--width N --height N --fps N --duration S] [--check] [--no-cache]');
   }
 
   const projectDir = resolve(positionals[0]);
@@ -247,7 +247,13 @@ async function main() {
         cacheKeyValue = null;
       }
     }
-    if (cacheKeyValue) storeCached(cacheKeyValue, outputPath);
+    if (cacheKeyValue) {
+      try {
+        storeCached(cacheKeyValue, outputPath);
+      } catch {
+        // The cache is optional; a successful MP4 must still be delivered.
+      }
+    }
     process.stdout.write(`${JSON.stringify({
       ok: true,
       cached: false,
@@ -396,7 +402,7 @@ async function collectAudioTracks(cdp, sessionId, projectDir, projectRoot) {
         url: source ? new URL(source, document.baseURI).href : null,
         start: number(element.dataset.start, 0),
         volume: number(element.dataset.volume, 1),
-        duration: number(element.dataset.duration, null),
+        duration: element.dataset.duration ?? null,
         muted: element.muted || element.hasAttribute('muted'),
       };
     });
@@ -408,7 +414,8 @@ async function collectAudioTracks(cdp, sessionId, projectDir, projectRoot) {
     if (item.start === null || item.start < 0) throw new Error(`invalid data-start on <${item.tag}>`);
     if (item.volume === null || item.volume < 0) throw new Error(`invalid data-volume on <${item.tag}>`);
     if (item.volume === 0) continue;
-    if (item.duration !== null && (!Number.isFinite(item.duration) || item.duration <= 0)) {
+    const duration = item.duration === null ? null : Number(item.duration);
+    if (duration !== null && (!Number.isFinite(duration) || duration <= 0)) {
       throw new Error(`invalid data-duration on <${item.tag}>`);
     }
     if (!item.url.startsWith('file:')) throw new Error(`media must be local: ${item.url}`);
@@ -422,7 +429,7 @@ async function collectAudioTracks(cdp, sessionId, projectDir, projectRoot) {
       path,
       start: item.start,
       volume: item.volume,
-      duration: item.duration ?? undefined,
+      duration: duration ?? undefined,
     });
   }
   return tracks;

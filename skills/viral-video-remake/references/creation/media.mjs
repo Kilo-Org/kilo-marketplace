@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Local media evidence for reading a reference in stage 1.
 //
-//   node references/creation/media.mjs probe <file> [--json]
-//   node references/creation/media.mjs cut <file> --start <s> --end <s> --to <clip.mp4>
-//   node references/creation/media.mjs frames <file> (--at <s,...> | --start <s> --end <s> [--every <s> | --frames <n>]) --to <dir>
-//   node references/creation/media.mjs tile <file> (--at <s,...> | --start <s> --end <s> [--every <s> | --frames <n>]) --columns <n> --to <grid.jpg>
-//   node references/creation/media.mjs tiles <file> (--at <s,...> | --start <s> --end <s> [--every <s> | --frames <n>]) --columns <n> --rows <n> --to <dir>
+//   node <skill-dir>/references/creation/media.mjs probe <file> [--json]
+//   node <skill-dir>/references/creation/media.mjs cut <file> --start <s> --end <s> --to <clip.mp4>
+//   node <skill-dir>/references/creation/media.mjs frames <file> (--at <s,...> | --start <s> --end <s> [--every <s> | --frames <n>]) --to <dir>
+//   node <skill-dir>/references/creation/media.mjs tile <file> (--at <s,...> | --start <s> --end <s> [--every <s> | --frames <n>]) --columns <n> --to <grid.jpg>
+//   node <skill-dir>/references/creation/media.mjs tiles <file> (--at <s,...> | --start <s> --end <s> [--every <s> | --frames <n>]) --columns <n> --rows <n> --to <dir>
+//   node <skill-dir>/references/creation/media.mjs levels <file> --out <levels.txt>
 //
 // Reads: the file through ffprobe/ffmpeg, which must be on PATH. File-writing commands write only
 // their --to path, plus a time manifest for frames, tile and tiles, and temporary files; each refuses
@@ -74,7 +75,7 @@ export function probeMedia(file) {
   try {
     raw = run('ffprobe', [
       '-v', 'error',
-      '-show_entries', 'format=duration,start_time:stream=codec_type,width,height,r_frame_rate:stream_disposition=attached_pic',
+      '-show_entries', 'format=duration,start_time:stream=codec_type,width,height,r_frame_rate:stream_disposition=attached_pic:stream_side_data=rotation:stream_tags=rotate',
       '-of', 'json',
       source,
     ]);
@@ -97,6 +98,12 @@ export function probeMedia(file) {
   if (video === undefined && !audio) fail(`${source}: no audio or video stream`);
   if (video === undefined) return { path: source, duration: round(duration), startTime, hasVideo: false, hasAudio: audio };
   if (video.width === undefined || video.height === undefined) fail(`${source}: video dimensions are unavailable`);
+  // The decoder applies a display matrix; report the dimensions the viewer sees, as measure-reference does.
+  const sideRotation = (video.side_data_list ?? []).find((entry) => entry && entry.rotation !== undefined)?.rotation;
+  const rotation = Number(sideRotation ?? video.tags?.rotate ?? 0);
+  let width = video.width;
+  let height = video.height;
+  if (Number.isFinite(rotation) && Math.abs(Math.round(rotation)) % 180 === 90) [width, height] = [height, width];
   const ratio = String(video.r_frame_rate ?? '').split('/');
   const rate = Number(ratio[0]) / Number(ratio[1] ?? 1);
   return {
@@ -104,8 +111,8 @@ export function probeMedia(file) {
     duration: round(duration),
     startTime,
     hasVideo: true,
-    width: video.width,
-    height: video.height,
+    width,
+    height,
     frameRate: Number.isFinite(rate) && rate > 0 ? round(rate) : 0,
     hasAudio: audio,
   };
@@ -311,17 +318,63 @@ function cut(source, facts, argv) {
   return target;
 }
 
+function levels(source, facts, argv) {
+  if (!facts.hasAudio) fail(`${source}: no audio stream to measure`);
+  const target = option(argv, '--out');
+  if (target === undefined) fail('--out is required');
+  const windowSamples = 11025; // 0.25 s at 44.1 kHz
+  const result = spawnSync('ffmpeg', [
+    '-hide_banner', '-nostats', '-i', source, '-vn', '-ac', '1', '-ar', '44100',
+    '-af', `aresample=44100,asetnsamples=${windowSamples},astats=metadata=1:reset=1,ametadata=mode=print:key=lavfi.astats.Overall.RMS_level`,
+    '-f', 'null', '-',
+  ], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (result.error) {
+    const failure = new Error(`ffmpeg failed: ${result.error.message}`);
+    failure.code = result.error.code;
+    throw failure;
+  }
+  const log = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+  if (result.status !== 0) {
+    const detail = log.trim().split('\n').slice(-2).join(' | ') || `exit ${result.status}`;
+    fail(`ffmpeg failed to measure levels: ${detail}`);
+  }
+  const rows = [];
+  let time;
+  for (const line of log.split(/\r?\n/u)) {
+    const pts = /\bpts_time:([+-]?\d+(?:\.\d+)?)/u.exec(line);
+    if (pts) {
+      time = Number(pts[1]);
+      continue;
+    }
+    const rms = /lavfi\.astats\.Overall\.RMS_level=([^\s]+)/u.exec(line);
+    if (rms === null) continue;
+    const value = /^-inf$/iu.test(rms[1]) ? -120 : Number(rms[1]);
+    if (!Number.isFinite(value)) fail(`ffmpeg reported an unusable RMS level: ${rms[1]}`);
+    rows.push({ time: Number.isFinite(time) ? time : rows.length * 0.25, value });
+    time = undefined;
+  }
+  if (rows.length === 0) fail('ffmpeg produced no RMS windows');
+  const sorted = rows.map((row) => row.value).sort((a, b) => a - b);
+  const median = sorted[Math.floor((sorted.length - 1) / 2)];
+  const outPath = resolve(target);
+  mkdirSync(dirname(outPath), { recursive: true });
+  const body = ['time_s\trms_dbfs', ...rows.map((row) => `${row.time.toFixed(3)}\t${row.value.toFixed(3)}`)].join('\n');
+  writeFileSync(outPath, `${body}\n`);
+  console.log(`min ${sorted[0]}  median ${median}  max ${sorted.at(-1)}  (${rows.length} windows) → ${outPath}`);
+  return outPath;
+}
+
 function main(argv) {
   if (argv.length === 0 || argv[0] === '--help' || argv[0] === '-h') {
-    console.log(`node references/creation/media.mjs <probe|cut|frames|tile|tiles> <file> [options]`);
+    console.log(`node <skill-dir>/references/creation/media.mjs <probe|cut|frames|tile|tiles|levels> <file> [options]`);
     return;
   }
   const [command, ...rest] = argv;
-  const source = rest.find((value, index) => !value.startsWith('--') && !['--start', '--end', '--every', '--frames', '--at', '--to', '--cell', '--columns', '--rows', '--json'].includes(rest[index - 1]));
+  const source = rest.find((value, index) => !value.startsWith('--') && !['--start', '--end', '--every', '--frames', '--at', '--to', '--out', '--cell', '--columns', '--rows', '--json'].includes(rest[index - 1]));
   if (source === undefined) fail('name the media file');
   const file = resolve(source);
   if (!existsSync(file)) fail(`cannot read ${file}`);
-  const facts = command === 'cut' || command === 'tile' || command === 'tiles' || command === 'frames' || command === 'probe'
+  const facts = command === 'cut' || command === 'tile' || command === 'tiles' || command === 'frames' || command === 'probe' || command === 'levels'
     ? probeMedia(file) : fail(`unknown command ${command}`);
   if (command === 'probe') {
     if (has(rest, '--json')) {
@@ -331,6 +384,10 @@ function main(argv) {
     else {
       console.log(`${facts.duration}s${facts.hasVideo ? ` · ${facts.width}×${facts.height} · ${facts.frameRate} fps` : ''}${facts.hasAudio ? ' · audio' : ''}`);
     }
+    return;
+  }
+  if (command === 'levels') {
+    levels(file, facts, rest);
     return;
   }
   if ((command === 'frames' || command === 'tile' || command === 'tiles') && !facts.hasVideo) {

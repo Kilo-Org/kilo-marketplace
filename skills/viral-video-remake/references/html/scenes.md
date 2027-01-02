@@ -47,7 +47,7 @@ scene size depend on the viewport in a way that changes after a resize.
 - The renderer blocks network requests and rejects files outside the project directory.
   Any attempted external request fails the render.
 - Do not use `fetch`, XHR, WebSockets, Web Workers, Shared Workers, service workers,
-  `window.open`, remote stylesheets, remote scripts, remote media, live pages, webcams or
+  `RTCPeerConnection`, `window.open`, remote stylesheets, remote scripts, remote media, live pages, webcams or
   browser extensions. Worker and window creation is blocked.
 - Do not read the clock or generate randomness in the frame state. Express the complete
   result as a function of the frame number and local inputs.
@@ -72,6 +72,7 @@ frame by frame when present, and mixes audio from local media files with ffmpeg.
   needed.
 - A muted `<audio>` or `<video>` contributes no audio. A non-muted `<video>` with an audio stream
   contributes its source audio at `data-start` and `data-volume`.
+- A muted or zero-volume element contributes no audio; its file is not required to exist.
 - Visibility and audio contribution are independent: hiding a video or changing its opacity does
   not mute it. Use `muted`, `data-volume` or `data-duration` to control its audio.
 - Web Audio graphs, looping and browser audio capture are not part of the contract. Use

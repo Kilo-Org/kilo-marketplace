@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // validate-plan — check one stage-1 plan.json against the plan's rule checklist.
 //
-//   node validate-plan.mjs <plan.json> [--template] [--json]
+//   node <skill-dir>/references/creation/validate-plan.mjs <plan.json> [--template] [--json]
 //
 // Deterministic, offline, dependency-free. It checks the rule checklist (its length is `CONTRACT_CHECKS`), the closed value sets and the
 // notation and marker-placement rules, so a plan can be checked with one command instead of a
@@ -78,6 +78,9 @@ import { ASPECT_VALUE, RESOLUTION_SHORT_EDGE } from './plan-canvas.mjs';
 // Where a marker may sit: the plan's wording is copied into a Script verbatim, so the compiler's
 // lexical units decide. One reader answers both the marker inventory and its placement.
 import { ANCHOR_NAME_SOURCE, anchorsIn, boundaryBreaks, maskEscapes, plainWording } from './plan-text.mjs';
+// The material id is a file stem under materials/; the validator and the materials gate share
+// this test so neither can accept an id the other rejects.
+import { materialIdProblem } from './plan-material-id.mjs';
 
 const GEOMETRY = /^-?\d+(?:\.\d+)?%,\s*-?\d+(?:\.\d+)?%$/;
 const PERCENT = /^-?\d+(?:\.\d+)?%$/;   // one canvas-relative axis, as `motion` states it
@@ -186,7 +189,7 @@ for (const arg of args) {
   file = arg;
 }
 if (!file) {
-  console.error('usage: node validate-plan.mjs <plan.json> [--template] [--json]');
+  console.error('usage: node <skill-dir>/references/creation/validate-plan.mjs <plan.json> [--template] [--json]');
   process.exit(2);
 }
 
@@ -347,6 +350,7 @@ if (!isScript) {
   // ── 3 segment timing
   {
     const problems = [];
+    if (segments.length === 0) problems.push('segments must contain at least one segment');
     let cursor = 0;
     let sum = 0;
     segments.forEach((s, i) => {
@@ -387,8 +391,8 @@ if (!isScript) {
           problems.push(`${`${where}.material`} must be {kind, id}`);
         } else {
           if (!MATERIAL_KINDS.includes(kind)) problems.push(`${`${where}.material.kind`} ${JSON.stringify(kind)} must be one of ${MATERIAL_KINDS.join(', ')}`);
-          if (typeof c.material.id !== 'string' || c.material.id.trim() === '') problems.push(`${`${where}.material.id`} must be a non-empty string`);
-          else if (c.material.id.includes('://')) problems.push(`${`${where}.material.id`} looks like a URL — write the material id, not the URL`);
+          const idProblem = materialIdProblem(c.material.id);
+          if (idProblem) problems.push(`${`${where}.material.id`} ${idProblem}`);
         }
       }
       for (const key of RETIRED_MATERIAL_FIELDS) {
@@ -411,6 +415,7 @@ if (!isScript) {
         problems.push(`${`${where}.sourceTime`} needs numeric start and end, got ${JSON.stringify(st)}`);
         return;
       }
+      if (st.start < 0) problems.push(`${`${where}.sourceTime.start`} must not be negative`);
       if (!(st.end > st.start)) problems.push(`${`${where}.sourceTime`} [${st.start}, ${st.end}] does not increase`);
       if (st.speed !== undefined && !(Number.isFinite(st.speed) && st.speed > 0)) {
         problems.push(`${`${where}.sourceTime.speed`} ${JSON.stringify(st.speed)} must be a positive number`);
@@ -573,7 +578,7 @@ if (!isScript) {
         if (!(start.frames >= 0)) problems.push(`${`${where}.start`} must not be negative`);
         const segmentFrames = found.segment?.duration?.frames;
         const lastSegment = found.i === segments.length - 1;
-        if (Number.isFinite(segmentFrames) && start.frames > segmentFrames + 1) {
+        if (Number.isFinite(segmentFrames) && start.frames > segmentFrames) {
           problems.push(`${`${where}.start`} ${start.frames} runs past its segment's ${segmentFrames} frames`);
         }
         // Canonical boundary form: from uses the next segment's 0; to uses the previous segment's end.
@@ -790,11 +795,8 @@ if (!isScript) {
           if (kind !== 'image' && kind !== 'clip') {
             problems.push(`${`${where}.material.kind`} ${JSON.stringify(kind)} must be image or clip — a sound is not a model input`);
           }
-          if (typeof material.id !== 'string' || material.id.trim() === '') {
-            problems.push(`${`${where}.material.id`} must be a non-empty string`);
-          } else if (material.id.includes('://')) {
-            problems.push(`${`${where}.material.id`} looks like a URL — write the material id, not the URL`);
-          }
+          const idProblem = materialIdProblem(material.id);
+          if (idProblem) problems.push(`${`${where}.material.id`} ${idProblem}`);
           if (kind === 'clip') {
             clipCount += 1;
             const range = reference.sourceTime;
@@ -1390,6 +1392,9 @@ if (!isScript) {
       }
       if (known) {
         const face = FONTS[family];
+        if (face.fallbackOnly) {
+          problems.push(`${where('font')} ${JSON.stringify(family)} is fallback-only and cannot be the primary family`);
+        }
         if (!Number.isInteger(style.weight) || style.weight < face.min || style.weight > face.max) {
           problems.push(`${where('weight')} ${JSON.stringify(style.weight)} must be an integer in ${face.min}–${face.max} for ${family}`);
         }

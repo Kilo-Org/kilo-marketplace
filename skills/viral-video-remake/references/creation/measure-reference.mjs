@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // measure-reference — measure a reference video's picture facts and write the plan's time skeleton.
 //
-//   node measure-reference.mjs measure <reference.mp4> --out FILE [--transcript FILE]
-//   node measure-reference.mjs scaffold --measure FILE --segments <a-b,c-d,...> --out FILE
+//   node <skill-dir>/references/creation/measure-reference.mjs measure <reference.mp4> --out FILE [--transcript FILE]
+//   node <skill-dir>/references/creation/measure-reference.mjs scaffold --measure FILE --segments <a-b,c-d,...> --out FILE
 //                              [--duration SECONDS] [--fps N] [--aspect W:H] [--force]
 //
 // Why it exists. Stage 1 sizes each passage from the reference's cut-or-beat index and decides
@@ -49,14 +49,23 @@ const STILL_SHARE = 0.1;
 
 function usage(message) {
   if (message) console.error(`${TOOL}: ${message}`);
-  console.error('usage: node measure-reference.mjs measure <reference.mp4> --out FILE [--transcript FILE]');
-  console.error('       node measure-reference.mjs scaffold --measure FILE --segments <a-b,c-d,...> --out FILE [--duration SECONDS] [--fps N] [--aspect W:H] [--force]');
+  console.error('usage: node <skill-dir>/references/creation/measure-reference.mjs measure <reference.mp4> --out FILE [--transcript FILE]');
+  console.error('       node <skill-dir>/references/creation/measure-reference.mjs scaffold --measure FILE --segments <a-b,c-d,...> --out FILE [--duration SECONDS] [--fps N] [--aspect W:H] [--force]');
   process.exit(2);
 }
 
 function fail(message) {
   console.error(`${TOOL}: ${message}`);
   process.exit(2);
+}
+
+function writeJson(path, value) {
+  try {
+    mkdirSync(dirname(resolve(path)), { recursive: true });
+    writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+  } catch (error) {
+    fail(`cannot write ${path}: ${error.message}`);
+  }
 }
 
 const round = (value, places) => Number(value.toFixed(places));
@@ -202,6 +211,9 @@ function readTranscriptWords(path) {
     parsed = JSON.parse(readFileSync(path, 'utf8'));
   } catch (error) {
     fail(`cannot read transcript ${path}: ${error.message}`);
+  }
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    fail(`${path}: transcript must be a JSON object`);
   }
   const words = [];
   const add = (list) => {
@@ -420,9 +432,12 @@ async function measureCommand(argv) {
     let activity = 'unknown';
     if (values.length > 0) {
       amount = values.reduce((a, b) => a + b, 0) / values.length;
-      const moving = values.filter((v) => v >= MOVING_FLOOR);
+      // Keep the original value index: filtering moving frames must not compress the shot's time position.
+      const moving = values
+        .map((value, index) => ({ value, index }))
+        .filter((entry) => entry.value >= MOVING_FLOOR);
       movingShare = moving.length / values.length;
-      const early = moving.filter((_, k) => (k * step) < 0.4 * length).length;
+      const early = moving.filter((entry) => (entry.index * step) < 0.4 * length).length;
       activity = activityOf(movingShare, moving.length ? early / moving.length : 0, values.length);
     }
     const shot = {
@@ -467,8 +482,7 @@ async function measureCommand(argv) {
     };
   }
 
-  mkdirSync(dirname(resolve(out)), { recursive: true });
-  writeFileSync(out, `${JSON.stringify(result, null, 2)}\n`);
+  writeJson(out, result);
   console.log(`${TOOL}: ${frames} frames at ${round(info.fps, 3)} fps → ${shots.length} shot(s), written to ${out}`);
   if (boundaries.length > 0) {
     console.log(`  boundaries at frames ${boundaries.map((boundary) => `${boundary.frame}:${boundary.type}`).join(', ')}`);
@@ -604,7 +618,7 @@ function scaffoldCommand(argv) {
       });
     }
   });
-  const aspect = options.aspect === undefined ? source.aspect : String(options.aspect);
+  const aspect = options.aspect === undefined ? source.aspect : String(options.aspect).replace(/\s+/gu, '');
   if (!/^\d+(?:\.\d+)?\s*[:/]\s*\d+(?:\.\d+)?$/.test(aspect) || aspect.split(/[:/]/).some((part) => !(Number(part.trim()) > 0))) {
     fail(`--aspect "${aspect}" is not a ratio of two positive numbers`);
   }
@@ -614,8 +628,7 @@ function scaffoldCommand(argv) {
     segments,
     windows,
   };
-  mkdirSync(dirname(resolve(options.out)), { recursive: true });
-  writeFileSync(options.out, `${JSON.stringify(plan, null, 2)}\n`);
+  writeJson(options.out, plan);
   const summary = {
     ok: true, out: options.out, frameRate: fps, endFrames,
     endSeconds: sec(endFrames), segments: segments.length, windows: windows.length, merged,

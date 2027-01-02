@@ -103,8 +103,8 @@ exact user-supplied phrases; Treatment can describe what each passage must accom
 
 These are working memory, not deliverables; Stage 1's only content deliverable is `plan.json`, and the material bytes beside it are `materials/`.
 Write any of them only when a later step in this same session or a continuation will read it: a fixed
-five-document set is not required, and an unread note is just cost. `transcript.json` and `evidence/`
-stay as evidence the gates read. `BRIEF.md` and `TREATMENT.md` are the two sections above; these are
+five-document set is not required, and an unread note is just cost. The reference transcript under
+`evidence/<reference>/` and the rest of `evidence/` stay as evidence the gates read. `BRIEF.md` and `TREATMENT.md` are the two sections above; these are
 the rest.
 
 - `ANALYSIS.md` is the current whole-piece understanding of a reference, or — when the work has no
@@ -115,7 +115,7 @@ the rest.
   action relationships, source times and useful evidence paths; without one, the same account covers
   the user's material and the target's intended pacing. Concurrent picture, speech, Typography,
   MG, Effect and Audio behavior belong to the same connected account.
-- `transcript.json` is word-level speech evidence. It is evidence, not the director's interpretation.
+- `evidence/<reference>/transcript.json` is word-level speech evidence. It is evidence, not the director's interpretation.
 - `evidence/` holds evidence worth reopening: observation media, measurement records, gate inputs and
   failed-attempt records. It is working evidence, not a deliverable; use ordinary human-readable names.
 - `PROGRESS.md` is a short photograph of the work now: the live question, what remains to examine or

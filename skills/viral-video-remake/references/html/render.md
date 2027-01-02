@@ -1,9 +1,9 @@
 # Rendering an HTML project
 
-Run the Skill-owned renderer from the skill directory:
+Run the Skill-owned renderer from your working directory; the skill's own path is `<skill-dir>/...`:
 
 ```bash
-node scripts/html-render/render.mjs <project-dir> --out <file.mp4>
+node <skill-dir>/scripts/html-render/render.mjs <project-dir> --out <file.mp4>
 ```
 
 The project defaults to `index.html`. Use `--entry` only for another HTML file inside the
@@ -44,7 +44,8 @@ scene passes validation; a hit copies the MP4 and skips frame capture and encodi
 run that loads a new file while drawing frames is not cached. The cache is not part of
 the delivered project. Use `--no-cache` to bypass it, or set
 `DIDOO_HTML_RENDER_CACHE` to choose another cache directory. The cache keeps a bounded
-recent set; remove that directory to reclaim space.
+recent set; remove that directory to reclaim space. A cache write failure does not fail an
+already produced MP4.
 
 The renderer refuses network requests and files outside the project directory, and
 validates the scene specification and declared media. [Quality](quality.md) lists the

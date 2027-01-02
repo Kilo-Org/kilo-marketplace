@@ -1,6 +1,6 @@
 // Text matching shared by the plan and delivery transcript gates.
 //
-//   import { normalizeTranscriptText, countOccurrences, transcriptTokens, missingTokens }
+//   import { normalizePlanText, normalizeTranscriptText, countOccurrences, transcriptTokens, missingTokens }
 //     from './transcript-match.mjs';
 //
 // Why this exists. Both gates compare the same plan wording with a transcript, but one asks
@@ -8,21 +8,25 @@
 // reached the delivered audio. Keeping the normalization here means a punctuation or marker fix
 // cannot make the two gates disagree about what a word is.
 
-// Plan turns carry anchor notation and escapes the transcript cannot. The words are the authority;
-// the notation is not. The same normalization applies to transcript text, whose punctuation ASR may
-// vary.
+// Plan turns carry anchor notation and escapes the transcript cannot. `normalizePlanText` removes
+// that notation through the wording owner; `normalizeTranscriptText` reads ASR text, which never
+// has plan notation. Keeping the two paths separate means a literal `\@acme` in a turn keeps its
+// word instead of being mistaken for an anchor.
+import { plainWording } from './plan-text.mjs';
+
 export function normalizeTranscriptText(value) {
   return String(value)
     .normalize('NFKC')
-    .replace(/@\{[^}]*\}/g, ' ')
-    .replace(/@\/?[a-z][a-z0-9_-]*/gi, ' ')
-    .replace(/\\(.)/g, '$1')
     // ASR often drops the apostrophe in a contraction; "Don't" and "Dont" are the same word.
     .replace(/['’]/g, '')
     .toLowerCase()
     .replace(/[\p{P}\p{S}]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+export function normalizePlanText(value) {
+  return normalizeTranscriptText(plainWording(value));
 }
 
 // Count non-overlapping occurrences. Latin/Russian phrases are matched with a space on both sides

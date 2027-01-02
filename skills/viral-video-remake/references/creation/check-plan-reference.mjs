@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-plan-reference — name where a plan drops the reference span, aspect or measured shot coverage.
 //
-//   node check-plan-reference.mjs <plan.json> [--measure <path>] [--fidelity <path>]
+//   node <skill-dir>/references/creation/check-plan-reference.mjs <plan.json> [--measure <path>] [--fidelity <path>]
 //        [--json]
 //
 // Why it exists. A stage-1 plan for a 17-shot EzLife reference carried 8 passages and 9 picture
@@ -93,6 +93,9 @@ function parseArgs(args) {
 }
 
 function checkLedger(ledger, planKey) {
+  if (ledger === null || typeof ledger !== 'object' || Array.isArray(ledger)) {
+    throw new UsageError('fidelity file must be a JSON object');
+  }
   if (ledger.format !== 'didoo.fidelity@1') throw new UsageError('fidelity file must say format "didoo.fidelity@1"');
   if (ledger.variants !== undefined && (ledger.variants === null || typeof ledger.variants !== 'object' || Array.isArray(ledger.variants))) {
     throw new UsageError('fidelity file: variants must be an object keyed by plan file name');
@@ -178,6 +181,9 @@ function main() {
     return 0;
   }
   const measure = readJson(measurePath, 'measure');
+  if (measure === null || typeof measure !== 'object' || Array.isArray(measure)) {
+    throw new UsageError(`${measurePath}: measure must be a JSON object`);
+  }
   if (measure.format !== 'didoo.ref-measure@2' || !measure.video || !Array.isArray(measure.shots)) {
     throw new UsageError(`${measurePath}: not a didoo.ref-measure@2 file with video and shots; measure the reference again`);
   }
@@ -461,7 +467,7 @@ try {
 } catch (error) {
   if (error instanceof UsageError) {
     console.error(`check-plan-reference: ${error.message}`);
-    console.error('usage: node check-plan-reference.mjs <plan.json> [--measure <path>] [--fidelity <path>] [--json]');
+    console.error('usage: node <skill-dir>/references/creation/check-plan-reference.mjs <plan.json> [--measure <path>] [--fidelity <path>] [--json]');
     process.exitCode = 2;
   } else {
     throw error;

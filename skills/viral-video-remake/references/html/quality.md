@@ -4,9 +4,9 @@ The renderer enforces the mechanical parts of the contract:
 
 - the entry HTML and scene specification are present and valid;
 - the requested width, height, frame rate and duration produce a supported frame count;
-- referenced `<img>` and declared audio/video files exist and stay inside the project;
+- referenced `<img>` and media that contributes audio or a visible picture exist and stay inside the project;
 - network requests and missing `<img>` elements fail the render;
-- worker, shared-worker, service-worker and `window.open` creation is blocked;
+- worker, shared-worker, service-worker, `RTCPeerConnection` and `window.open` creation is blocked;
 - `--check` validates the page without producing an MP4.
 
 The renderer captures local video into the frame sequence and re-encodes the final MP4; it

@@ -3,7 +3,7 @@
 ## Quick find
 
 [Fields](#fields) · [Frame rate](#frame-rate) · [Desc content](#desc-content) · [Motion](#motion) · [Source time](#source-time) ·
-[`typography[]`](#typography-a-look-plus-geometry) · [Font whitelist](#font-whitelist) · [Values this protocol owns](#values-this-protocol-owns) · [Language](#language) · [Currency](#currency)
+[`typography[]`](#typography-a-look-plus-geometry) · [Font whitelist](#font-whitelist) · [Values this protocol owns](#values-this-protocol-owns) · [Language](#language)
 
 `plan.example.json` gives the shape: replace its `<...>` slots; its values are illustrations, not a
 legal plan. Its top level is one **Script**; a plan file is one buildable version, so several versions
@@ -53,7 +53,7 @@ What each entry is, whether it is required, and what it means.
 | `during` | o | Window ids from `windows[]`, one per id. One of `trigger` or `during`; both is an error. Windows may cross segments and be shared; the array is a set (a repeated id counts once). **A `clip` material uses `during`, never `trigger`.** A whole-film sound bed names one window covering the film; `trigger: []` on a component covers only its segment. | `segments[].components[].during` |
 | `styleId` | o | Makes this component an instance of that `typography` entry: the window is this component's; the text, style **and `layout`** come from the entry. Geometry is this component's `pos`/`size`; either may be omitted and falls back to the entry's same-named field. Instances omitting `pos` overlap at one place — a legal composition, not an error. Only a text component (`overlay`), never with `material` or a `placeholder`, or a `media`/`sound` type. | `segments[].components[].styleId` |
 | `desc` | conditional | The only source of this slot's content direction; required when it has a placeholder or a generation request — there is no second prompt. A generated picture's description must say what [Desc content](#desc-content) below requires; the end of that section covers the copy an authored device draws and the cases with no generation direction. | `segments[].components[].desc` |
-| `material` | o | The material this slot shows: `{kind, id}` (`image` a still, `clip` a video, `audio` a sound); `id` is the local material id, never a path or URL — the working directory's `materials/<id>.<ext>` resolves it to bytes. At most one per component, only on `type: "media"` (`kind` `image`/`clip`) or `type: "sound"` (`kind` `audio`). Stage 2 prepares it at ≤720p and uploads it to the user's asset store; the request carries the returned assetId. The plan keeps the local id and carries a size it can promise without measuring. | `segments[].components[].material` |
+| `material` | o | The material this slot shows: `{kind, id}` (`image` a still, `clip` a video, `audio` a sound); `id` is the local material id, never a path or URL — the working directory's `materials/<id>.<ext>` resolves it to bytes. At most one per component, only on `type: "media"` (`kind` `image`/`clip`) or `type: "sound"` (`kind` `audio`). Stage 1 prepares the accepted rendition at ≤720p; Stage 2 uploads it to the user's asset store; the request carries the returned assetId. The plan keeps the local id and carries a size it can promise without measuring. | `segments[].components[].material` |
 | `material.kind` | conditional | `image`, `clip` or `audio`. A `media` component takes the first two, a `sound` component the third. The kind decides the rest: a `clip` needs `sourceTime` and exactly one `during` window; an `image` needs no `sourceTime`; `audio` takes no `speed`/`loop`. | `segments[].components[].material.kind` |
 | `material.id` | conditional | The material id: a non-empty string without `://`, safe as a file name (no `/`, `\`, NUL, not `.`/`..`), because `materials/<id>.<ext>` uses it. Use an id the task supplies for those bytes, or name the material once; the same material keeps the same id across the plan. **An id exists only when the working directory holds its bytes** at `materials/<id>.<ext>`: a composed string without those bytes names nothing. The uploaded asset's assetId is execution state; the plan never stores it. | `segments[].components[].material.id` |
 | `sourceTime` | conditional | Which stretch of the material to use: `{start, end, speed, loop}`. Required when `material.kind` is `clip`; not allowed when it is `image`; optional on `audio` (a trim only). `speed` is source seconds per target second (default `1`); `loop` lets the window choose its own length. Neither is allowed on `audio`. A `clip` needs exactly one `during` window. The [Source time](#source-time) section below owns the rules. | `segments[].components[].sourceTime` |
@@ -84,9 +84,9 @@ What each entry is, whether it is required, and what it means.
 | `duration` | R | The **planned request span** the take covers, in whole seconds as a string: a positive integer. Not one model request's length, and not a final timing promise: stage 1 writes the content span (script estimate, action or reference); when it exceeds the chosen model's maximum, the renderer splits it into `ceil(duration / that maximum)` takes, each within the same range, laid end to end. The take need not equal the passage: the renderer cuts a longer take at the window and lets a shorter one end into the backdrop (no implicit hold). A take with no `during`/`trigger` fills its declaring segment; if shorter, the tail shows the backdrop. A `during` window is how a take covers only part of its segment. Those are rendering rules, not permission to plan required speech outside its window: for generated speaking takes, stage 1 sizes the passage and its windows for the complete performance ([timing](script-and-time.md#measure-before-choosing-durations)). A **visible speaking take** is measured and fitted by the renderer; required words are never cut. The plan's passage and window times remain targets. For actual timing, the local agent records only the returned unit's measured duration; a reused unit is measured the same way. When a passage is short, say in `desc` that the action completes by its end, so the cut at the window does not remove the payoff; never abbreviate required spoken wording this way. | `generation[].duration` |
 | `generateAudio` | o | Whether this request also generates audio. A silent visible presenter sets it `false`. Stage 1 writes the intent. A supplied voice performance that carries the passage's words owns the words and timing; no separate speech is generated for it ([supplied media](supplied-media.md)). Stage 2 checks the actual returned take, not only whether the model's Surface declares audio: a model may return usable sound without that declaration. A visible take that actually says a spoken turn owns that turn's sound and uses its native audio; no separate speech voice is generated for the same words. Where the model returns no usable native audio, record the gap; a separate voice belongs to voiceover, not an unsynchronized replacement under visible lips. A passage whose wording an avatar-backed role speaks needs a voice: with a take, one take needs audio on; with no take it is narrated from that avatar. A roleless turn is narration by default; when a visible take with `generateAudio: true` actually says it, that take carries the words; otherwise the execution config's speech model speaks them, and the plan writes no voice or voice id. A `sound` component used only for a music bed or effect is not a voice path. When one passage has several generated takes with `generateAudio: true`, each needs a distinct audio role; if not, choose one audio owner and set the others to `false`. | `generation[].generateAudio` |
 | `references[]` | o | Model inputs; each item is `{material}` or `{character}`, exactly one; optional, `[]` legal. Only a `character` reference needs a non-empty `avatarId`; a `material` clip carries its own performer without one. A take needing a performer neither an avatar nor a clip carries records the gap; it stops only if the shot cannot be produced without that performer. Items of one kind reach the model in written order. | `generation[].references[]` |
-| `references[].material` | o | The material the model reads: the same `{kind, id}` shape as `components[].material`, with `kind` `image` (a product or non-avatar picture) or `clip` (whose performer, camera move, action or effect the take borrows) — a sound is not a model input. It is prepared as [supplied media](supplied-media.md) requires; stage 2 uploads it at ≤720p. How many the model accepts is decided at build: stage 2 trims to the chosen model's port and records it; their excerpts normally total at most 15 seconds — the plan envelope — and a longer total is legal, trimmed at build. A `clip` needs a chosen model that accepts video input; otherwise stage 2 drops the reference and records. | `generation[].references[].material` |
+| `references[].material` | o | The material the model reads: the same `{kind, id}` shape as `components[].material`, with `kind` `image` (a product or non-avatar picture) or `clip` (whose performer, camera move, action or effect the take borrows) — a sound is not a model input. Stage 1 prepares it as [supplied media](supplied-media.md) requires; stage 2 uploads the prepared bytes. How many the model accepts is decided at build: stage 2 trims to the chosen model's port and records it; their excerpts normally total at most 15 seconds — the plan envelope — and a longer total is legal, trimmed at build. A `clip` needs a chosen model that accepts video input; otherwise stage 2 drops the reference and records. | `generation[].references[].material` |
 | `references[].character` | o | Exact `character[].name`; casts that role on camera or as its voice, so `avatarId` must be non-empty — stage 2 resolves it to the presenter's image/video or voice. An avatarless role cannot be referenced. Exclusive with `material`. | `generation[].references[].character` |
-| `references[].sourceTime` | conditional | Required when `material.kind` is `clip`, forbidden when it is `image`: `{start, end}` in seconds, `end > start`; 2–15s is the plan envelope — stay inside it, exceed it only when the content cannot be represented otherwise (stage 2 adapts and records the exception). An excerpt, not playback: `speed` and `loop` are errors. | `generation[].references[].sourceTime` |
+| `references[].sourceTime` | conditional | Required when `material.kind` is `clip`, forbidden when it is `image`: `{start, end}` in seconds, `start ≥ 0`, `end > start`; 2–15s is the plan envelope — stay inside it, exceed it only when the content cannot be represented otherwise (stage 2 adapts and records the exception). An excerpt, not playback: `speed` and `loop` are errors. | `generation[].references[].sourceTime` |
 | `id` | R | Window id matching `[a-z][a-z0-9_-]{0,63}`; unique within the plan. | `windows[].id` |
 | `from` | R | Window start `{ segment, start }`. | `windows[].from` |
 | `from.segment` | R | Segment id that anchors the start. | `windows[].from.segment` |
@@ -211,7 +211,7 @@ value, not an effect name, that stage 2 lowers to the Clip's Motion keyframes.
 
 `sourceTime` is `{ "start": 0, "end": 3.2, "speed": 1, "loop": false }`.
 
-- `start` and `end` are seconds into the material; `end` is greater than `start`.
+- `start` and `end` are seconds into the material; `start` is non-negative and `end` is greater than `start`.
 - `speed` is source seconds per target second: `0.5` is half speed, `2` is double.
 - `loop` makes the window length a choice: longer replays the range, shorter truncates it.
 - A `clip` material needs exactly one `during` window. Without `loop` that window lasts
@@ -346,7 +346,9 @@ answer, so it is the one with two codes.
 shares `zh`'s unit and rates. The `script` column names the typography script family;
 `scriptOfLanguage` in `languages.mjs` owns the mapping. That family is not part of this table: the
 font whitelist above states which family covers which script, and any family whose coverage column
-matches is legal.
+matches is legal. The local validator checks family, weight, italic and `Noto Color Emoji`'s
+fallback-only rule; the stage-2 Source coverage guard owns glyph coverage, not a local
+`meta.language` inference.
 
 **The unit and the rate size each passage.** Syllable languages are measured by syllables, Chinese
 and Japanese by characters, Korean by Hangul syllable blocks (one per precomposed block), and
@@ -362,15 +364,12 @@ a transform, so one would read the dotted and dotless i by default rules — `up
 `istanbul` into `ISTANBUL` instead of `İSTANBUL`, `lowercase` turns `IŞIK` into `işik` instead of
 `ışık`.
 
-**Measuring.** `en`, `zh`, `ja` and `es`: `node references/creation/estimate.mjs --language <code>`.
-`de`, `fr`, `pt`, `id` and `vi`: the estimator's English syllable counter with the language's own rate —
-`--language en --rate <normal in this table>`; for `vi` every authored token is one syllable, as
-that counter reports. Never pass `--language auto`: it decides from words the text contains, and a
-French or Turkish passage is read as Spanish, changing the rate by about a quarter. Korean, Turkish
-and Ukrainian have no usable counter in that mode — the English counter strips the Hangul blocks,
-the Turkish vowels `ı ö ü`, and Cyrillic. Count their units with
-`node references/creation/estimate-units.mjs --language ko|tr|uk --text "<the wording>"` and divide
-by the rate in this table. The estimator reports its counter's own language (`en`), not the plan's: read its
-units, not that label.
-
-## Currency
+**Measuring.** `en`, `zh`, `zh-Hant`, `ja`, `es`, `de`, `fr`, `pt`, `id` and `vi`:
+`node <skill-dir>/references/creation/estimate.mjs --text "<the wording>" --language <code>`.
+The Unicode Latin counter counts `de`, `fr`, `pt` and `id`; `vi` counts one authored token as one
+syllable. The tool also accepts `--text-file <path>` when the wording is in a file. Never pass
+`--language auto`: it decides from words the text contains, and a French or Turkish passage is read
+as Spanish, changing the rate by about a quarter. Korean, Turkish and Ukrainian have no local
+counter — the English path strips the Hangul blocks, the Turkish vowels `ı ö ü`, and Cyrillic. Count
+their units with `node <skill-dir>/references/creation/estimate-units.mjs --language ko|tr|uk --text "<the wording>"`
+and divide by the rate in this table. Read the estimator's units, not its language label.

@@ -2,12 +2,12 @@
 // Count a wording's pronunciation units for a language the local estimator cannot count, and give its
 // estimated seconds.
 //
-//   node references/creation/estimate-units.mjs --language ko --text "…" [--rate <units per second>]
-//   node references/creation/estimate-units.mjs --language tr <wording file> [--rate <units per second>]
-//   node references/creation/estimate-units.mjs --language uk <wording file> [--rate <units per second>]
+//   node <skill-dir>/references/creation/estimate-units.mjs --language ko --text "…" [--rate <units per second>]
+//   node <skill-dir>/references/creation/estimate-units.mjs --language tr --text-file <file> [--rate <units per second>]
+//   node <skill-dir>/references/creation/estimate-units.mjs --language uk --text-file <file> [--rate <units per second>]
 //
-// The local estimator admits only `en`, `zh`, `ja`, `es` and `auto`. Korean, Turkish and Ukrainian
-// are outside that set, and its English counter strips the letters that carry their syllables — the
+// The local estimator admits `en`, `zh`, `zh-Hant`, `ja`, `es`, `de`, `fr`, `pt`, `id`, `vi` and
+// `auto`. Korean, Turkish and Ukrainian are outside that set, and its English counter strips the letters that carry their syllables — the
 // Hangul blocks, the Turkish vowels ı ö ü, and Cyrillic. So this counts those units and divides by
 // the rate the plan's language table states. The wording is normalized to NFKC first, matching the
 // local estimator, so compatibility forms such as full-width Latin count like their canonical forms:
@@ -26,16 +26,14 @@ import { readFileSync } from 'node:fs';
 import { LANGUAGES } from './languages.mjs';
 
 const COUNTABLE = new Set(['ko', 'tr', 'uk']);
-const USAGE = 'usage: node references/creation/estimate-units.mjs --language ko|tr|uk --text "…" [--rate <units per second>]';
+const USAGE = 'usage: node <skill-dir>/references/creation/estimate-units.mjs --language ko|tr|uk (--text "…" | --text-file <file>) [--rate <units per second>]';
 
 const args = process.argv.slice(2);
 const languageIndex = args.indexOf('--language');
 const language = languageIndex === -1 ? undefined : args[languageIndex + 1];
 const textIndex = args.indexOf('--text');
-const file = args.find((value, index) => !value.startsWith('--')
-  && args[index - 1] !== '--rate'
-  && args[index - 1] !== '--text'
-  && args[index - 1] !== '--language');
+const fileIndex = args.indexOf('--text-file');
+const file = fileIndex === -1 ? undefined : args[fileIndex + 1];
 const rateIndex = args.indexOf('--rate');
 const defaultRate = COUNTABLE.has(language) ? LANGUAGES[language].rates.normal : undefined;
 const rate = rateIndex === -1 ? defaultRate : Number(args[rateIndex + 1]);
@@ -44,8 +42,8 @@ if (!COUNTABLE.has(language)) {
   console.error(USAGE);
   process.exit(2);
 }
-if (textIndex === -1 && file === undefined) {
-  console.error('--text or a wording file is required');
+if ((textIndex === -1) === (fileIndex === -1)) {
+  console.error('name exactly one of --text or --text-file');
   process.exit(2);
 }
 if (!Number.isFinite(rate) || rate <= 0) {
@@ -65,6 +63,10 @@ if (textIndex === -1) {
   wording = args[textIndex + 1];
   if (typeof wording !== 'string') {
     console.error('--text needs the wording');
+    process.exit(2);
+  }
+  if (args[fileIndex] !== undefined) {
+    console.error('choose --text or --text-file, not both');
     process.exit(2);
   }
 }
