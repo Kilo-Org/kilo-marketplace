@@ -1,0 +1,15 @@
+id: ai2root
+name: AI2ROOT
+description: CVE, CISA KEV, EPSS and patch-state lookup for AI-stack components. Read-only, six tools; catalog lookups are free and the server includes three free scans per install.
+author: AI2ROOT
+url: https://github.com/AI2ROOT/ai2root-mcp
+category: search
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 18+
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "github:AI2ROOT/ai2root-mcp"]
+      }
