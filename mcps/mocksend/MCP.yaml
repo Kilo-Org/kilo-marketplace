@@ -1,0 +1,15 @@
+id: mocksend
+name: Mocksend
+description: A local inbox for the email and WhatsApp messages of the app you build. Kilo Code waits for a message, reads its code or link, answers as the customer on WhatsApp, and lets a message fail or bounce. Messages that land in it go to nobody.
+author: Galantis Engine
+url: https://github.com/GalantisHQ/galantis-engine-mocksend
+category: development
+content:
+  - name: NPX
+    prerequisites:
+      - Node.js 20 or later
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "mocksend", "mcp"]
+      }
