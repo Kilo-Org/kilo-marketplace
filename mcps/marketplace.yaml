@@ -93,7 +93,7 @@ items:
         content: |
           {
             "command": "npx",
-            "args": ["-y", "github:AI2ROOT/ai2root-mcp#v0.2.1"],
+            "args": ["-y", "github:AI2ROOT/ai2root-mcp#45e3777d1152fe2d905b4641bc11717b2d51bf8e"],
             "env": {
               "AI2ROOT_PRO_API_KEY": "{{AI2ROOT_PRO_API_KEY}}"
             }
