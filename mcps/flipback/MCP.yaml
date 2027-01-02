@@ -1,0 +1,16 @@
+id: flipback
+name: Flipback
+description: Flashcards and spaced repetition. Makes cards from a chat or file, brings each one back before you're likely to forget it, and keeps them as files on your computer.
+author: 6D-pixel
+url: https://github.com/6D-pixel/flipback-flashcards
+category: productivity
+prerequisites:
+  - Node.js 18 or newer
+  - Git
+content:
+  - name: NPX
+    content: |
+      {
+        "command": "npx",
+        "args": ["-y", "--allow-git=root", "github:6D-pixel/flipback-flashcards", "mcp"]
+      }
