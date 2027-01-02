@@ -86,6 +86,19 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/theme-factory
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/theme-factory/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/theme-factory.tar.gz
+  - id: viral-video-remake
+    description: >-
+      Creates finished videos by remaking, recreating, or cloning a reference video (file or link), building from a
+      brief or supplied media, or revising an earlier video. Use when the user wants a video planned, made, or changed,
+      such as product or brand ads, explainers, talking-head or UGC clips, podcasts or street interviews, short dramas,
+      listicles, clips with titles, charts, diagrams, captions, or motion graphics, screen/UI demos, or HTML/CSS
+      animations. Also use when the request only implies a video, e.g. "make me a 30-second clip for this product",
+      "remake this viral video with my brand", or "put this deck into a short film". Do not use for still images or
+      audio-only work.
+    category: creative-media
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/viral-video-remake
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/viral-video-remake/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/viral-video-remake.tar.gz
   - id: youtube-downloader
     description: >-
       Download YouTube videos with customizable quality and format options. Use this skill when the user asks to
