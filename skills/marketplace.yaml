@@ -16,6 +16,16 @@ items:
     githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/content-research-writer
     rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/content-research-writer/SKILL.md
     content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/content-research-writer.tar.gz
+  - id: cos-knowledge
+    description: >-
+      Turn scattered documents into task-based guides, searchable troubleshooting indexes, and onboarding materials. Use
+      for knowledge management, SOPs, lessons learned, training, and documentation governance, especially when sources
+      conflict.
+    category: business
+    author: wuyanxin
+    githubUrl: https://github.com/Kilo-Org/kilo-marketplace/tree/main/skills/cos-knowledge
+    rawUrl: https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/skills/cos-knowledge/SKILL.md
+    content: https://github.com/Kilo-Org/kilo-marketplace/releases/download/skills-latest/cos-knowledge.tar.gz
   - id: domain-name-brainstormer
     description: >-
       Generates creative domain name ideas for your project and checks availability across multiple TLDs (.com, .io,
