@@ -2,9 +2,6 @@
 name: relayshield-screen-before-tool-call
 description: Screen an MCP server, tool, skill, link, wallet, or counterparty with RelayShield before an agent calls it, installs it, or pays it.
 license: MIT
-metadata:
-  requires:
-    mcps: [relayshield]
 ---
 # RelayShield screen before tool call
 Setup: add RelayShield MCP server https://mcp.relayshield.net/mcp or set RELAYSHIELD_API_KEY. If RelayShield is unreachable or errors, BLOCK the action, fail closed.
